@@ -273,18 +273,6 @@ pre code {
   filter: brightness(1.08);
 }
 
-.btn-green {
-  border-color: #a6d31e;
-  background: linear-gradient(180deg, #b1dd2e 0%, #82af04 100%);
-  color: #0c1703;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-
-.btn-green:hover {
-  color: #0c1703;
-  filter: brightness(1.08);
-}
-
 .btn-ghost {
   border-color: #3b6380;
   background: rgba(42, 71, 94, 0.26);

@@ -20,7 +20,7 @@ The Steam store was opened in Chrome on 2026-12-18. The reference and the origin
 | GREC original card surface | `#1a232d` |
 | GREC original border | `#316282` |
 
-The page uses Steam's dark navy hierarchy and cyan actions, retains the original GREC cyan, and adds the Steam-like lime CTA for the "部署实例" (deployment) action.
+The page uses Steam's dark navy hierarchy and cyan actions and retains the original GREC cyan. The earlier lime deployment CTA was removed because the deployment instance is internal-only; `--green` remains in use as the brand-mark accent.
 
 ## 2. Final colour tokens
 
@@ -39,7 +39,7 @@ The page uses Steam's dark navy hierarchy and cyan actions, retains the original
 | Muted text | `--text-muted` | `#8fa6b8` |
 | Primary accent | `--accent` | `#66c0f4` |
 | Accent hover | `--accent-bright` | `#9bd9ff` |
-| Steam-style CTA | `--green` | `#a4d007` |
+| Brand accent | `--green` | `#a4d007` |
 | Success / positive label | `--green-yellow` | `#c3e66a` |
 | Positive price / warning | `--amber` | `#ffcb6b` |
 | Negative / warning text | `--red` | `#ff8e8e` |

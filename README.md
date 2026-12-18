@@ -37,7 +37,7 @@ python3 -m http.server 8080
 
 ## 实测与测试
 
-本项目针对部署实例 `http://172.18.20.118:5001` 执行了接口与页面测试，测试日期为 2026-12-18。所有原始状态码与耗时均来自实际请求。
+本项目针对内网部署实例 `http://172.18.20.118:5001` 执行了接口与页面测试，测试日期为 2026-12-18。所有原始状态码与耗时均来自实际请求。
 
 ### 推荐结果与复现
 
@@ -87,13 +87,13 @@ python3 -m http.server 8080
 - axe-core 4.10.2 审计：主页面在 1440×960 与 390×844 下均无违规；六个内嵌快照均无违规。
 - 控制台未捕获错误；首次加载的外部资源为 0，所有 CSS、JS、字体、封面与截图都来自本地。
 - 桌面灯箱的 Escape、按钮关闭、ArrowRight 切换与焦点返回均通过；移动端灯箱完整位于视口内。
-- `scripts/check_site.py` 通过 566 项静态引用、结构、跨页锚点、数据一致性与可访问性检查。
+- `scripts/check_site.py` 通过 565 项静态引用、结构、跨页锚点、数据一致性与可访问性检查。
 - 合并后的测试记录页本身也在 1440×960 与 390×844 下通过布局与 axe-core 检查；详情见 [测试记录 · 页面展示测试](test-record.html#page-display)。
 
 ## 设计与参考
 
 - 设计系统由 [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 的 `--design-system` 流程生成，原始输出保存在 [`design-system/grec-showcase/MASTER.md`](design-system/grec-showcase/MASTER.md)。
-- 实际页面使用 Steam 商店的深蓝配色、原 GREC 的青色主操作色和 Steam 风格的黄绿部署按钮。此次覆盖规则记录在 [`design-system/grec-showcase/pages/home.md`](design-system/grec-showcase/pages/home.md)。
+- 实际页面使用 Steam 商店的深蓝配色与原 GREC 的青色主操作色；部署实例入口已移除。此次覆盖规则记录在 [`design-system/grec-showcase/pages/home.md`](design-system/grec-showcase/pages/home.md)。
 - 2026-12-18 的 Steam 商店浏览器检查记录见 [`docs/visual-reference.md`](docs/visual-reference.md)。
 - 字体为 Noto Sans SC、Barlow Condensed 和 JetBrains Mono，均采用 SIL Open Font License，许可文本在 [`assets/fonts/licenses/`](assets/fonts/licenses/)。
 
@@ -146,7 +146,7 @@ python3 scripts/check_site.py
 ## 来源与许可
 
 - 原项目：[YsLtr/GREC](https://github.com/YsLtr/GREC)，检查版本 v2.7，提交 `f888880`。
-- 部署实例：<http://172.18.20.118:5001/>
+- 测试目标（内网实例，不对外开放）：`http://172.18.20.118:5001`
 - 数据集：[Steam Dataset 2025](https://www.kaggle.com/datasets/crainbramp/steam-dataset-2025-multi-modal-gaming-analytics)，CC BY 4.0。
 - 游戏封面、游戏名称和游戏截图的权利归各自权利人所有；封面与截图的来源记录在 [`docs/image-credits.md`](docs/image-credits.md)。
 - 展示页与 Valve 或 Steam 没有关联。

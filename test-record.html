@@ -264,18 +264,7 @@
             <span>批量详情请求耗时范围；平均 12,998.4 ms，中位数 12,925.1 ms。</span>
           </div>
         </div>
-        <figure class="record-chart">
-          <figcaption>六组批量详情请求耗时（毫秒）。条形长度按线性比例显示。</figcaption>
-          <div class="bar-chart" role="group" aria-label="六组批量详情请求耗时柱状图">
-            <div class="bar-row"><span class="bar-label">恋爱冒险</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.03%"></span></span><span class="bar-value">8.5 ms</span></div>
-            <div class="bar-row"><span class="bar-label">恐怖合作</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.02%"></span></span><span class="bar-value">6.4 ms</span></div>
-            <div class="bar-row"><span class="bar-label">经营模拟</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:28.26%"></span></span><span class="bar-value">7,513.8 ms</span></div>
-            <div class="bar-row"><span class="bar-label">生存建造</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:68.97%"></span></span><span class="bar-value">18,336.5 ms</span></div>
-            <div class="bar-row"><span class="bar-label">动作角色扮演</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:96.07%"></span></span><span class="bar-value">25,540.2 ms</span></div>
-            <div class="bar-row"><span class="bar-label">卡牌策略</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span><span class="bar-value">26,585.0 ms</span></div>
-          </div>
-          <p class="chart-note">每条耗时对应第一页 12 个 appid 的批量详情请求。补充测试已确认服务端存在可跨会话复用的详情缓存。</p>
-        </figure>
+        <p class="record-prose">详情耗时来自 <code>/api/game-details</code> 的批量请求。接口先查进程内缓存；缓存未命中时再访问 Steam StoreBrowse。主展示页保留六组详情耗时的柱状图，本页保留数值表与统计摘要。</p>
 
         <details class="record-details">
           <summary>查看六组第一页返回的 appid 顺序</summary>
@@ -358,7 +347,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
         <ul class="bullet-list">
           <li>六组响应的 total 都是 100，total_pages 都是 9；第 9 页最后一页包含 4 条推荐。</li>
           <li>推荐响应先给出基础字段。价格、评价与评论数由详情接口补充。例如 romance 组 appid 583090 的详情返回价格“¥38.00”、评价“好评如潮”、评论数 1049。</li>
-          <li>详情请求耗时在组间波动很大。补充测试确认服务端存在缓存，前两组在 10 ms 内返回；补充测试已确认该端点存在跨会话缓存。</li>
+          <li>详情请求耗时在组间波动很大，前两组均在 10 ms 内返回；补充测试确认该端点存在可跨会话复用的服务端缓存。</li>
           <li>限流按 device_id Cookie 计数。每个全新 Session 的首个推荐请求返回 200，同一会话内紧接着的第二个请求才可能返回 429。</li>
           <li>首轮采集的六组推荐、六组详情、分页与限流请求都收到了 JSON 响应。除预期的 429 外，没有出现其他 4xx 或 5xx 响应。</li>
           <li>限流验证与突发验证共使用 15 个请求；六组采集的推荐请求之间均保持大于 1.2 秒的间隔。</li>
@@ -565,7 +554,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
             </thead>
             <tbody>
               <tr><td><code>PD-01</code></td><td>资源与字体</td><td>四个字体文件全部加载完成；首次加载的外部资源数量为 0。</td><td>读取 <code>document.fonts</code> 与 <code>performance.getEntriesByType('resource')</code>。</td><td><span class="status status--ok">通过</span></td></tr>
-              <tr><td><code>PD-02</code></td><td>静态检查</td><td>本地引用、重复 ID、图片 alt、按钮 type、标题层级、页面数据与 JSON 的一致性。</td><td><code>python3 scripts/check_site.py</code></td><td><span class="status status--ok">通过</span>（566 项）</td></tr>
+              <tr><td><code>PD-02</code></td><td>静态检查</td><td>本地引用、重复 ID、图片 alt、按钮 type、标题层级、页面数据与 JSON 的一致性。</td><td><code>python3 scripts/check_site.py</code></td><td><span class="status status--ok">通过</span>（565 项）</td></tr>
               <tr><td><code>PD-03</code></td><td>标签与快照</td><td>六个标签依次切换；每个面板显示 12 张卡片、12 张本地封面与一条静态提示条；破损封面为 0。</td><td>逐项点击标签并检查 iframe 文档。</td><td><span class="status status--ok">通过</span></td></tr>
               <tr><td><code>PD-04</code></td><td>标签键盘</td><td>按 ArrowRight 后，焦点与选中项从 romance 切换到 horror。</td><td>键盘事件与 DOM 检查。</td><td><span class="status status--ok">通过</span></td></tr>
               <tr><td><code>PD-05</code></td><td>首屏封面跳转</td><td>点击 management 封面后，选中项与面板切换，页面滚动到 <code>#live-test</code>。</td><td>点击、滚动位置与导航高亮检查。</td><td><span class="status status--ok">通过</span></td></tr>
@@ -668,7 +657,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
           <article class="record-finding">
             <span class="finding-index">05</span>
             <h3>静态检查与本地资源通过</h3>
-            <p>静态检查覆盖本地引用、结构、可访问属性与数据一致性，共 566 项通过。首次加载的外部资源为 0，字体、封面、截图、CSS 与 JavaScript 都来自仓库。</p>
+            <p>静态检查覆盖本地引用、结构、可访问属性与数据一致性，共 565 项通过。首次加载的外部资源为 0，字体、封面、截图、CSS 与 JavaScript 都来自仓库。</p>
             <p>这张测试记录页本身也通过结构、锚点、响应式与无障碍检查。</p>
           </article>
           <article class="record-finding record-finding--warn">

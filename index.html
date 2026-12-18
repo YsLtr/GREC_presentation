@@ -56,10 +56,6 @@
           <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
           <span class="header-link-label">原项目 GitHub</span>
         </a>
-        <a class="btn btn-green btn-small" href="http://172.18.20.118:5001/" target="_blank" rel="noopener noreferrer" aria-label="打开已部署的 GREC 实例（新窗口）">
-          <span>部署实例</span>
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
-        </a>
       </div>
     </div>
   </header>
@@ -772,7 +768,7 @@
         </div>
 
         <h3 class="subhead">外部价格与评价</h3>
-        <p class="subhead-lead">详情接口从 Steam StoreBrowse WebAPI 获取价格与评价。应用在一次请求中同时取两类数据，失败时按区域顺序回退，结果进入进程内缓存。</p>
+        <p class="subhead-lead">缓存未命中时，详情接口从 Steam StoreBrowse WebAPI 获取价格与评价。应用在一次请求中同时取两类数据，失败时按区域顺序回退，结果进入进程内缓存。</p>
 
         <div class="external-grid">
           <article class="panel external-card">
@@ -813,6 +809,7 @@
               <li>评价优先读取 <code>summary_unfiltered</code>，其次读取 <code>summary_filtered</code> 与 <code>summary_language_specific</code>。英文标签通过映射表转成中文，缺失时按评论数与好评率近似生成。</li>
               <li>价格解析失败的兜底值是数据集中的 <code>mat_final_price</code> 与 <code>mat_currency</code>；仍然失败时返回“暂无价格”。评价失败的默认值为“评价不足”，各项计数为 0。</li>
               <li>外部请求超时默认 15 秒；可以通过环境变量 <code>STEAM_PROXY</code> 指定代理。应用为评价与价格各解析一次，并共享同一个单项缓存。</li>
+              <li>本地数据集包含价格与评价原始数据。当前 <code>DataLoader</code> 把 <code>appid_to_user_score</code> 初始化为空字典，详情接口不从本地表汇总评价；本地价格只在 StoreBrowse 失败时兜底。</li>
             </ul>
           </div>
         </div>
@@ -822,6 +819,7 @@
           <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L106-L191" target="_blank" rel="noopener noreferrer">app.py:106–191</a>
           <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L17-L36" target="_blank" rel="noopener noreferrer">app.py:17–36</a>
           <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L194-L352" target="_blank" rel="noopener noreferrer">app.py:194–352</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/data_loader.py#L339-L340" target="_blank" rel="noopener noreferrer">data_loader.py:339–340</a>
           <a href="https://github.com/YsLtr/GREC/blob/f888880/config.py#L4-L20" target="_blank" rel="noopener noreferrer">config.py:4–20</a>
         </footer>
       </div>
@@ -938,7 +936,7 @@
         </div>
 
         <h3 class="subhead">整页详情请求耗时</h3>
-        <p class="subhead-lead">推荐接口返回后，详情需要访问 Steam StoreBrowse。采集时对每组第一页的 12 个 appid 做了一次批量请求，耗时差异如下。</p>
+        <p class="subhead-lead">推荐接口返回后，详情接口先查进程内缓存；缓存未命中时再访问 Steam StoreBrowse。采集时对每组第一页的 12 个 appid 做了一次批量请求，耗时差异如下。</p>
         <div class="timing-layout">
           <figure class="panel timing-figure">
             <figcaption>批量详情请求耗时（毫秒）</figcaption>
@@ -1181,10 +1179,6 @@
               <li>
                 <a href="https://github.com/YsLtr/GREC" target="_blank" rel="noopener noreferrer">原项目 GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
                 <span>源码、README 与数据集说明</span>
-              </li>
-              <li>
-                <a href="http://172.18.20.118:5001/" target="_blank" rel="noopener noreferrer">已部署的 GREC 实例 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-                <span>实时运行的后端与前端页面</span>
               </li>
               <li>
                 <a href="https://www.kaggle.com/datasets/crainbramp/steam-dataset-2025-multi-modal-gaming-analytics" target="_blank" rel="noopener noreferrer">Steam Dataset 2025 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
