@@ -564,7 +564,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
             </thead>
             <tbody>
               <tr><td><code>PD-01</code></td><td>资源与字体</td><td>四个字体文件全部加载完成；首次加载的外部资源数量为 0。</td><td>读取 <code>document.fonts</code> 与 <code>performance.getEntriesByType('resource')</code>。</td><td><span class="status status--ok">通过</span></td></tr>
-              <tr><td><code>PD-02</code></td><td>静态检查</td><td>本地引用、重复 ID、图片 alt、按钮 type、标题层级、页面数据与 JSON 的一致性。</td><td><code>python3 scripts/check_site.py</code></td><td><span class="status status--ok">通过</span>（563 项检查）</td></tr>
+              <tr><td><code>PD-02</code></td><td>静态检查</td><td>本地引用、重复 ID、图片 alt、按钮 type、标题层级、页面数据与 JSON 的一致性。</td><td><code>python3 scripts/check_site.py</code></td><td><span class="status status--ok">通过</span>（557 项检查）</td></tr>
               <tr><td><code>PD-03</code></td><td>标签与快照</td><td>六个标签依次切换；每个面板显示 12 张卡片、12 张本地封面与一条静态提示条；破损封面为 0。</td><td>逐项点击标签并检查 iframe 文档。</td><td><span class="status status--ok">通过</span></td></tr>
               <tr><td><code>PD-04</code></td><td>标签键盘</td><td>按 ArrowRight 后，焦点与选中项从 romance 切换到 horror。</td><td>键盘事件与 DOM 检查。</td><td><span class="status status--ok">通过</span></td></tr>
               <tr><td><code>PD-05</code></td><td>首屏封面跳转</td><td>点击 management 封面后，选中项与面板切换，页面滚动到 <code>#live-test</code>。</td><td>点击、滚动位置与导航高亮检查。</td><td><span class="status status--ok">通过</span></td></tr>
@@ -667,7 +667,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
           <article class="record-finding">
             <span class="finding-index">05</span>
             <h3>静态检查与本地资源通过</h3>
-            <p>静态检查覆盖本地引用、结构、可访问属性与数据一致性，共 563 项检查通过。首次加载的外部资源为 0，字体、封面、截图、CSS 与 JavaScript 都来自仓库。</p>
+            <p>静态检查覆盖本地引用、结构、可访问属性与数据一致性，共 557 项检查通过。首次加载的外部资源为 0，字体、封面、截图、CSS 与 JavaScript 都来自仓库。</p>
             <p>这张测试记录页本身也通过结构、锚点、响应式与无障碍检查。</p>
           </article>
           <article class="record-finding record-finding--warn">
