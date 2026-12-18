@@ -1,7 +1,7 @@
 {
   "captured_at": "2026-12-18T11:33:32+08:00",
   "finished_at": "2026-12-18T11:35:21+08:00",
-  "base_url": "http://172.18.20.118:5001",
+  "base_url": "http://deployment-host:5001",
   "reference_file": "data/recommendations.json",
   "method": "Python requests 直接调用已部署 HTTP API；A 组缓存测试用新会话调用同一组 appid 两次并间隔 1.2 秒；B 组六类复现各用全新 requests.Session 请求 page=1/per_page=12，与参考 JSON 逐项比较；C 组各边界请求使用独立会话（连续详情测试除外）；所有 /api/recommend 请求之间保持至少 1.3 秒间隔。",
   "cache": {
@@ -39,7 +39,7 @@
             "session": "cache_A_games_lookup",
             "request": {
               "method": "GET",
-              "url": "http://172.18.20.118:5001/api/games",
+              "url": "http://deployment-host:5001/api/games",
               "params": {
                 "q": "570"
               }
@@ -66,7 +66,7 @@
             "session": "cache_A_games_lookup",
             "request": {
               "method": "GET",
-              "url": "http://172.18.20.118:5001/api/games",
+              "url": "http://deployment-host:5001/api/games",
               "params": {
                 "q": "730"
               }
@@ -93,7 +93,7 @@
             "session": "cache_A_games_lookup",
             "request": {
               "method": "GET",
-              "url": "http://172.18.20.118:5001/api/games",
+              "url": "http://deployment-host:5001/api/games",
               "params": {
                 "q": "440"
               }
@@ -121,7 +121,7 @@
           "session": "cache_A",
           "request": {
             "method": "POST",
-            "url": "http://172.18.20.118:5001/api/game-details",
+            "url": "http://deployment-host:5001/api/game-details",
             "json": {
               "appids": [
                 570,
@@ -174,7 +174,7 @@
           "session": "cache_A",
           "request": {
             "method": "POST",
-            "url": "http://172.18.20.118:5001/api/game-details",
+            "url": "http://deployment-host:5001/api/game-details",
             "json": {
               "appids": [
                 570,
@@ -239,7 +239,7 @@
       "session": "fresh_cross_session",
       "request": {
         "method": "POST",
-        "url": "http://172.18.20.118:5001/api/game-details",
+        "url": "http://deployment-host:5001/api/game-details",
         "json": {
           "appids": [
             570,
@@ -328,7 +328,7 @@
         "label": "恋爱冒险",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/recommend",
+          "url": "http://deployment-host:5001/api/recommend",
           "json": {
             "games": [
               {
@@ -627,7 +627,7 @@
         "label": "恐怖合作",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/recommend",
+          "url": "http://deployment-host:5001/api/recommend",
           "json": {
             "games": [
               {
@@ -942,7 +942,7 @@
         "label": "经营模拟",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/recommend",
+          "url": "http://deployment-host:5001/api/recommend",
           "json": {
             "games": [
               {
@@ -1258,7 +1258,7 @@
         "label": "生存建造",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/recommend",
+          "url": "http://deployment-host:5001/api/recommend",
           "json": {
             "games": [
               {
@@ -1579,7 +1579,7 @@
         "label": "动作角色扮演",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/recommend",
+          "url": "http://deployment-host:5001/api/recommend",
           "json": {
             "games": [
               {
@@ -1885,7 +1885,7 @@
         "label": "卡牌策略",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/recommend",
+          "url": "http://deployment-host:5001/api/recommend",
           "json": {
             "games": [
               {
@@ -2201,7 +2201,7 @@
       "session": "boundary_games_exact",
       "request": {
         "method": "GET",
-        "url": "http://172.18.20.118:5001/api/games",
+        "url": "http://deployment-host:5001/api/games",
         "params": {
           "q": "324160"
         }
@@ -2231,7 +2231,7 @@
       "session": "boundary_games_empty",
       "request": {
         "method": "GET",
-        "url": "http://172.18.20.118:5001/api/games",
+        "url": "http://deployment-host:5001/api/games",
         "params": {
           "q": ""
         }
@@ -2306,7 +2306,7 @@
       "session": "boundary_recommend_empty_games",
       "request": {
         "method": "POST",
-        "url": "http://172.18.20.118:5001/api/recommend",
+        "url": "http://deployment-host:5001/api/recommend",
         "json": {
           "games": [],
           "page": 1,
@@ -2334,7 +2334,7 @@
       "session": "boundary_recommend_missing_weight",
       "request": {
         "method": "POST",
-        "url": "http://172.18.20.118:5001/api/recommend",
+        "url": "http://deployment-host:5001/api/recommend",
         "json": {
           "games": [
             {
@@ -2366,7 +2366,7 @@
       "session": "boundary_recommend_zero_weights",
       "request": {
         "method": "POST",
-        "url": "http://172.18.20.118:5001/api/recommend",
+        "url": "http://deployment-host:5001/api/recommend",
         "json": {
           "games": [
             {
@@ -2404,7 +2404,7 @@
       "session": "boundary_details_empty",
       "request": {
         "method": "POST",
-        "url": "http://172.18.20.118:5001/api/game-details",
+        "url": "http://deployment-host:5001/api/game-details",
         "json": {
           "appids": []
         }
@@ -2428,7 +2428,7 @@
       "session": "boundary_cors_preflight",
       "request": {
         "method": "OPTIONS",
-        "url": "http://172.18.20.118:5001/api/recommend",
+        "url": "http://deployment-host:5001/api/recommend",
         "headers": {
           "Origin": "http://example.test",
           "Access-Control-Request-Method": "POST"
@@ -2453,7 +2453,7 @@
       "session": "boundary_cors_preflight_content_type",
       "request": {
         "method": "OPTIONS",
-        "url": "http://172.18.20.118:5001/api/recommend",
+        "url": "http://deployment-host:5001/api/recommend",
         "headers": {
           "Origin": "http://example.test",
           "Access-Control-Request-Method": "POST",
@@ -2486,7 +2486,7 @@
         "session": "boundary_details_consecutive_same_session",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/game-details",
+          "url": "http://deployment-host:5001/api/game-details",
           "json": {
             "appids": [
               570,
@@ -2530,7 +2530,7 @@
         "session": "boundary_details_consecutive_same_session",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/game-details",
+          "url": "http://deployment-host:5001/api/game-details",
           "json": {
             "appids": [
               570,
@@ -2574,7 +2574,7 @@
         "session": "boundary_details_consecutive_same_session",
         "request": {
           "method": "POST",
-          "url": "http://172.18.20.118:5001/api/game-details",
+          "url": "http://deployment-host:5001/api/game-details",
           "json": {
             "appids": [
               570,

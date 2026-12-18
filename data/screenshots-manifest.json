@@ -1,6 +1,6 @@
 {
   "captured_at": "2026-12-18",
-  "base_url": "http://172.18.20.118:5001/",
+  "base_url": "内部部署实例（不对外开放）",
   "capture_tool": "agent-browser-cli + Chrome",
   "items": [
     {
@@ -186,22 +186,22 @@
     {
       "title": "完整结果长页",
       "file": "survival-full.png",
-      "viewport": "1440 CSS px 视口（整页输出 1781 × 2273 px）",
+      "viewport": "1440 CSS px 视口（整页输出 1440 × 1822 px）",
       "device": "桌面",
       "group": "interaction",
-      "caption": "生存建造样本的整页截图。桌面视口宽 1440 CSS 像素，整页输出 1781 × 2273 像素，包含第一页 12 张卡片。",
+      "caption": "生存建造样本的整页截图。桌面视口宽 1440 CSS 像素，整页输出 1440 × 1822 像素，包含第一页 12 张卡片。",
       "slug": "full-page",
       "source_png": "raw/survival-full.png",
       "full": "assets/img/screens/full/full-page.webp",
       "thumb": "assets/img/screens/thumb/full-page.webp",
       "full_width": 1280,
-      "full_height": 1634,
+      "full_height": 1620,
       "thumb_width": 640,
-      "thumb_height": 817,
-      "full_bytes": 157334,
-      "thumb_bytes": 48538,
-      "source_width": 1781,
-      "source_height": 2273
+      "thumb_height": 810,
+      "full_bytes": 239094,
+      "thumb_bytes": 82030,
+      "source_width": 1440,
+      "source_height": 1822
     }
   ]
 }

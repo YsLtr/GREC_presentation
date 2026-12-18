@@ -2,7 +2,7 @@
   "739630": {
     "request": {
       "method": "GET",
-      "url": "http://172.18.20.118:5001/api/games",
+      "url": "http://deployment-host:5001/api/games",
       "params": {
         "q": "739630",
         "limit": 10
@@ -23,7 +23,7 @@
   "1966720": {
     "request": {
       "method": "GET",
-      "url": "http://172.18.20.118:5001/api/games",
+      "url": "http://deployment-host:5001/api/games",
       "params": {
         "q": "1966720",
         "limit": 10

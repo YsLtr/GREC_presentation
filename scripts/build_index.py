@@ -80,7 +80,7 @@ def build_tabs() -> str:
 def top_result_html(rec: dict, details: dict) -> str:
     appid = rec["appid"]
     detail = details.get(str(appid), {})
-    genres = " / ".join(rec.get("genres", [])[:4]) or "未标注"
+    genres = " / ".join(rec.get("genres", [])[:3]) or "未标注"
     price = detail.get("price") or "暂无价格"
     label = detail.get("user_score_label") or "评价不足"
     title = esc(rec["name"])
@@ -161,13 +161,14 @@ def build_panel(category: dict, index: int) -> str:
         '</article>'
         '<article class="sample-card">'
         f'<header class="sample-card-head"><h3>前 5 名结果</h3><span class="sample-badge">第 1 / {response["total_pages"]} 页 · 共 {response["total"]} 条</span></header>'
+        '<p class="top-results-note">按综合分排序；百分比为混合相似度，名次还受评论数量影响。</p>'
         '<ol class="top-results">' + "\n".join(top_recs) + '</ol>'
         '</article>'
         '<article class="sample-card sample-observation">'
-        '<header class="sample-card-head"><h3>本次观察</h3><span class="sample-badge">Top 12</span></header>'
+        '<header class="sample-card-head"><h3>本次观察</h3><span class="sample-badge">第 1 页 · 12 条</span></header>'
         f'<p class="obs-text">{esc(OBSERVATIONS[slug])}</p>'
         '<div class="genre-bars" role="group" aria-label="前 12 条结果的类型标签出现次数">' + "\n".join(bars) + '</div>'
-        '<p class="obs-note">前 12 条结果均已补全价格与评价。</p>'
+        '<p class="obs-note">前 12 条结果均已补全价格与评价，完整列表见下方快照。</p>'
         '</article>'
         '</div>'
     )
@@ -176,7 +177,7 @@ def build_panel(category: dict, index: int) -> str:
         '<div class="embed-shell">'
         '<div class="embed-toolbar">'
         '<span class="embed-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
-        '<span class="embed-url">172.18.20.118:5001/ · 第 1 页结果快照</span>'
+        '<span class="embed-url">部署实例 · 第 1 页结果快照</span>'
         '<span class="embed-badge">静态快照</span>'
         f'<a class="embed-open" href="embeds/{slug}.html" target="_blank" rel="noopener noreferrer">独立打开 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>'
         '</div>'

@@ -2,7 +2,7 @@
 
 GREC 是一个基于向量嵌入与评论信号的 Steam 游戏推荐系统。这个仓库是它的独立静态展示页，用来呈现六类真实推荐结果、接口与数据实现细节、部署实测记录，以及界面与截图。
 
-展示页本身不需要后端，也不需要构建工具。所有游戏封面、截图、静态嵌入页面和字体都保存在仓库内。首轮接口、补充接口与页面展示测试已合并为 [测试记录](test-record.html)。
+展示页本身不需要后端，也不需要构建工具。所有游戏封面、截图、静态嵌入页面和字体都保存在仓库内。首轮接口、补充接口与页面展示测试统一记录在 [测试记录](test-record.html)。
 
 ![GREC 展示页桌面端首屏](docs/preview/desktop-top.png)
 
@@ -22,12 +22,12 @@ python3 -m http.server 8080
 3. **数据读取**：CSV/NPY 文件、1024 维嵌入、`np.fromfile`、校验与归一化、映射 pickle、索引文件与评论向量聚合。
 4. **前后端对接**：搜索、推荐、详情、价格接口，500 ms 防抖，每页 12 条，滚动加载，异步详情补充，CORS。
 5. **限流与外部数据**：设备 Cookie、1 秒间隔、5 秒 10 次、单请求在途、5 秒冷却、Steam StoreBrowse 区域回退、TTL 与兜底。
-6. **加速与实测**：预构建索引、内存常驻、映射缓存、HNSW 参数、候选漏斗、端到端耗时和详情缓存命中记录。
+6. **性能与实测**：预构建索引、内存常驻、映射缓存、HNSW 参数、候选漏斗、端到端耗时和详情缓存命中记录。
 7. **截图记录**：六张桌面结果截图、两张移动端截图、搜索下拉和整页长图；支持筛选、放大、键盘切换。
 8. **实现观察**：按提交 `f888880` 核对源码，列出文档差异、实测边界与继续迭代的方向。
 9. **复现与来源**：本地运行方式、项目链接、数据来源和素材说明。
 
-合并后的 [测试记录](test-record.html) 包含首轮接口实测、补充接口实测、页面展示测试、结论与复现命令。原首轮、补充与页面自检 Markdown 页面已合并到该页。
+[测试记录](test-record.html) 包含首轮接口实测、补充接口实测、页面展示测试、结论与复现命令。
 
 ![六类实测区域](docs/preview/desktop-samples.png)
 
@@ -37,7 +37,7 @@ python3 -m http.server 8080
 
 ## 实测与测试
 
-本项目针对内网部署实例 `http://172.18.20.118:5001` 执行了接口与页面测试，测试日期为 2026-12-18。所有原始状态码与耗时均来自实际请求。
+本项目针对一个内部部署实例执行了接口与页面测试，测试日期为 2026-12-18。该实例不对外开放。所有原始状态码与耗时均来自实际请求；原始数据中的部署地址已替换为 `deployment-host` 占位符。
 
 ### 推荐结果与复现
 
@@ -68,11 +68,12 @@ python3 -m http.server 8080
 
 可重复执行的验证脚本与原始记录：
 
-- [`test-record.html`](test-record.html)：合并后的测试记录，包含首轮接口实测、补充接口实测、页面展示测试、结论与复现步骤。
+- [`test-record.html`](test-record.html)：测试记录，包含首轮接口实测、补充接口实测、页面展示测试、结论与复现步骤。
 - [`scripts/verify_deployment.py`](scripts/verify_deployment.py)：自动核对六组复现性、详情缓存、边界响应、CORS、连续详情请求与 1 秒限流序列。运行方式：
 
   ```bash
   python3 -m pip install -r requirements-dev.txt
+  export GREC_BASE_URL="部署实例地址"
   python3 scripts/verify_deployment.py
   ```
 
@@ -87,8 +88,8 @@ python3 -m http.server 8080
 - axe-core 4.10.2 审计：主页面在 1440×960 与 390×844 下均无违规；六个内嵌快照均无违规。
 - 控制台未捕获错误；首次加载的外部资源为 0，所有 CSS、JS、字体、封面与截图都来自本地。
 - 桌面灯箱的 Escape、按钮关闭、ArrowRight 切换与焦点返回均通过；移动端灯箱完整位于视口内。
-- `scripts/check_site.py` 通过 565 项静态引用、结构、跨页锚点、数据一致性与可访问性检查。
-- 合并后的测试记录页本身也在 1440×960 与 390×844 下通过布局与 axe-core 检查；详情见 [测试记录 · 页面展示测试](test-record.html#page-display)。
+- `scripts/check_site.py` 通过 564 项静态引用、结构、跨页锚点、数据一致性与可访问性检查。
+- 测试记录页本身也在 1440×960 与 390×844 下通过布局与 axe-core 检查；详情见 [测试记录 · 页面展示测试](test-record.html#page-display)。
 
 ## 设计与参考
 
@@ -102,7 +103,7 @@ python3 -m http.server 8080
 ```text
 GREC_presentation/
 ├── index.html                    # 展示页入口
-├── test-record.html              # 合并后的测试记录页
+├── test-record.html              # 测试记录页
 ├── src/index.template.html       # 展示页模板
 ├── scripts/
 │   ├── build_index.py            # 从模板与数据生成 index.html
@@ -146,7 +147,7 @@ python3 scripts/check_site.py
 ## 来源与许可
 
 - 原项目：[YsLtr/GREC](https://github.com/YsLtr/GREC)，检查版本 v2.7，提交 `f888880`。
-- 测试目标（内网实例，不对外开放）：`http://172.18.20.118:5001`
+- 测试目标：内部部署实例，不对外开放。
 - 数据集：[Steam Dataset 2025](https://www.kaggle.com/datasets/crainbramp/steam-dataset-2025-multi-modal-gaming-analytics)，CC BY 4.0。
 - 游戏封面、游戏名称和游戏截图的权利归各自权利人所有；封面与截图的来源记录在 [`docs/image-credits.md`](docs/image-credits.md)。
 - 展示页与 Valve 或 Steam 没有关联。

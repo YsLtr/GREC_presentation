@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171a21">
-  <meta name="description" content="GREC 合并测试记录：首轮接口实测、补充接口实测与页面展示测试，包含六类推荐、限流、缓存、复现性、边界请求、交互、响应式与无障碍检查结果。">
+  <meta name="description" content="GREC 测试记录：首轮接口实测、补充接口实测与页面展示测试，包含六类推荐、限流、缓存、复现性、边界请求、交互、响应式与无障碍检查结果。">
   <title>GREC 测试记录 · 接口、缓存、限流与页面展示</title>
   <link rel="icon" href="favicon.ico">
   <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,21 +48,24 @@
       <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container record-cover-inner">
         <div class="record-cover-copy">
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> TEST RECORD <span class="eyebrow-version">V2.7 · f888880</span></p>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> TEST RECORD · f888880</p>
           <h1 id="record-title">
-            <span class="record-title-grec">GREC</span>
+            <span class="title-row">
+              <span class="record-title-grec">GREC</span>
+              <span class="title-version">v2.7</span>
+            </span>
             <span class="record-title-cn">测试记录</span>
           </h1>
-          <p class="record-lead">本页合并 2026-12-18 执行的首轮接口实测、补充接口实测与页面展示测试。接口测试对象是部署实例 http://172.18.20.118:5001。页面测试对象是本地静态展示页。下面的状态码、耗时、复现结果、截图与无障碍检查都来自实际执行。</p>
+          <p class="record-lead">本页记录 2026-12-18 完成的首轮接口实测、补充接口实测、页面展示测试与静态检查。接口测试对象是内部部署实例，页面测试对象是本地静态展示页。下面的状态码、耗时、复现结果、截图与无障碍检查都来自实际执行。</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-large" href="#api-first">查看首轮接口实测</a>
             <a class="btn btn-ghost btn-large" href="#page-display">查看页面展示测试</a>
           </div>
         </div>
 
-        <div class="record-board" role="group" aria-label="测试轮次与结果">
+        <div class="record-board" role="group" aria-label="测试与检查结果">
           <div class="record-board-head">
-            <span>测试轮次</span>
+            <span>测试与检查</span>
             <span>结果</span>
           </div>
           <div class="record-board-row">
@@ -128,14 +131,14 @@
         <header class="section-head">
           <p class="section-kicker"><span>01</span> TEST ENVIRONMENT</p>
           <h2 id="environment-title">测试环境与范围</h2>
-          <p class="section-lead">本记录覆盖三类测试。接口测试验证部署实例的返回、限流、缓存与边界。页面测试验证静态展示页的渲染、交互与可访问性。三类测试在同一天执行，结果在本页统一记录。</p>
+          <p class="section-lead">本记录覆盖首轮接口、补充接口与页面展示三类实测，以及静态与数据检查。接口测试验证部署实例的返回、限流、缓存与边界；页面测试验证静态展示页的渲染、交互与可访问性；静态检查核对引用、结构与数据一致性。所有检查在同一天执行，结果在本页统一记录。</p>
         </header>
 
-        <div class="table-wrap" tabindex="0" role="region" aria-label="测试轮次">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="测试与检查">
           <table class="data-table record-table">
             <thead>
               <tr>
-                <th scope="col">轮次</th>
+                <th scope="col">检查</th>
                 <th scope="col">时间</th>
                 <th scope="col">对象</th>
                 <th scope="col">方法</th>
@@ -161,7 +164,14 @@
                 <td>页面展示测试</td>
                 <td>2026-12-18</td>
                 <td>本地展示页与内嵌快照</td>
-                <td>Chrome、agent-browser-cli、axe-core 与 check_site.py</td>
+                <td>Chrome、agent-browser-cli 与 axe-core</td>
+                <td><span class="status status--ok">通过</span></td>
+              </tr>
+              <tr>
+                <td>静态与数据检查</td>
+                <td>2026-12-18</td>
+                <td>本地展示页与数据文件</td>
+                <td>Python、scripts/check_site.py</td>
                 <td><span class="status status--ok">通过</span></td>
               </tr>
             </tbody>
@@ -172,7 +182,7 @@
           <article class="record-card">
             <h3>接口测试环境</h3>
             <ul class="bullet-list bullet-list--tight">
-              <li>接口测试对象是已部署实例 <code>http://172.18.20.118:5001</code>，项目版本为 v2.7，提交为 f888880。</li>
+              <li>接口测试对象是内部部署实例，项目版本为 v2.7，提交为 f888880。</li>
               <li>客户端使用 Python requests。耗时由 <code>time.perf_counter</code> 在请求前后计时，单位为毫秒，包含完整 HTTP 往返与服务器处理。</li>
               <li>六组样本与六组复现请求各自使用独立 Session；<code>/api/recommend</code> 请求之间至少间隔 1.3 秒。</li>
               <li>测试脚本只调用公开接口，没有修改部署服务与数据集。</li>
@@ -185,7 +195,7 @@
               <li>页面测试对象是本地 <code>http://127.0.0.1:8091/</code>。入口为 <code>index.html</code>，测试记录为本页 <code>test-record.html</code>。</li>
               <li>浏览器为 Chrome，通过 <code>agent-browser-cli</code> 驱动。测试使用 CDP 设备指标覆盖视口，视口包括 1440×960、1024×768、768×1024、390×844、375×812 与 320×700。</li>
               <li>移动端视口使用 DPR 2。无障碍审计使用 axe-core 4.10.2，静态检查使用 <code>scripts/check_site.py</code>。</li>
-              <li>浏览器自动化扩展与翻译扩展注入的悬浮层在审计前隐藏。这些悬浮层不属于站点代码，也不随站点分发。</li>
+              <li>审计前排除了浏览器自动化与翻译扩展注入的悬浮层。</li>
             </ul>
           </article>
         </div>
@@ -345,7 +355,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
 
         <h3 class="record-subhead">首轮观察</h3>
         <ul class="bullet-list">
-          <li>六组响应的 total 都是 100，total_pages 都是 9；第 9 页最后一页包含 4 条推荐。</li>
+          <li>六组响应的 total 都是 100，total_pages 都是 9；第 9 页（最后一页）包含 4 条推荐。</li>
           <li>推荐响应先给出基础字段。价格、评价与评论数由详情接口补充。例如 romance 组 appid 583090 的详情返回价格“¥38.00”、评价“好评如潮”、评论数 1049。</li>
           <li>详情请求耗时在组间波动很大，前两组均在 10 ms 内返回；补充测试确认该端点存在可跨会话复用的服务端缓存。</li>
           <li>限流按 device_id Cookie 计数。每个全新 Session 的首个推荐请求返回 200，同一会话内紧接着的第二个请求才可能返回 429。</li>
@@ -465,7 +475,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
               <tr><td>C6</td><td><code>POST /api/game-details</code></td><td><code>{"appids":[]}</code></td><td><span class="status status--warn">400</span></td><td>14.7</td><td><code>No appids provided</code></td></tr>
               <tr><td>C7</td><td><code>OPTIONS /api/recommend</code></td><td>Origin 与 Access-Control-Request-Method</td><td><span class="status status--ok">200</span></td><td>8.3</td><td>预检成功，响应体为空</td></tr>
               <tr><td>C8</td><td><code>OPTIONS /api/recommend</code></td><td>追加 content-type 请求头</td><td><span class="status status--ok">200</span></td><td>24.1</td><td>返回 Allow-Headers</td></tr>
-              <tr><td>C9</td><td><code>POST /api/game-details</code> ×3</td><td>同一会话连续请求 <code>[570,730]</code></td><td><span class="status status--ok">200</span> ×3</td><td>6.1 / 11.2 / 8.7</td><td>两次均返回详情，没有 429</td></tr>
+              <tr><td>C9</td><td><code>POST /api/game-details</code> ×3</td><td>同一会话连续请求 <code>[570,730]</code></td><td><span class="status status--ok">200</span> ×3</td><td>6.1 / 11.2 / 8.7</td><td>三次均返回详情，没有 429</td></tr>
             </tbody>
           </table>
         </div>
@@ -538,7 +548,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
             </tbody>
           </table>
         </div>
-        <p class="record-prose">页面交互使用浏览器自动化执行。标签切换、键盘操作、图库筛选、灯箱关闭与焦点返回都通过点击或键盘事件触发。视口检查读取页面内容宽度与视口宽度，确认没有页面级横向滚动。测试前隐藏浏览器自动化扩展与翻译扩展注入的悬浮层；这些悬浮层不属于站点代码。</p>
+        <p class="record-prose">页面交互使用浏览器自动化执行。标签切换、键盘操作、图库筛选、灯箱关闭与焦点返回都通过点击或键盘事件触发。视口检查读取页面内容宽度与视口宽度，确认没有页面级横向滚动。</p>
 
         <h3 class="record-subhead">页面测试用例</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-label="页面展示测试用例与结果">
@@ -554,7 +564,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
             </thead>
             <tbody>
               <tr><td><code>PD-01</code></td><td>资源与字体</td><td>四个字体文件全部加载完成；首次加载的外部资源数量为 0。</td><td>读取 <code>document.fonts</code> 与 <code>performance.getEntriesByType('resource')</code>。</td><td><span class="status status--ok">通过</span></td></tr>
-              <tr><td><code>PD-02</code></td><td>静态检查</td><td>本地引用、重复 ID、图片 alt、按钮 type、标题层级、页面数据与 JSON 的一致性。</td><td><code>python3 scripts/check_site.py</code></td><td><span class="status status--ok">通过</span>（565 项）</td></tr>
+              <tr><td><code>PD-02</code></td><td>静态检查</td><td>本地引用、重复 ID、图片 alt、按钮 type、标题层级、页面数据与 JSON 的一致性。</td><td><code>python3 scripts/check_site.py</code></td><td><span class="status status--ok">通过</span>（564 项检查）</td></tr>
               <tr><td><code>PD-03</code></td><td>标签与快照</td><td>六个标签依次切换；每个面板显示 12 张卡片、12 张本地封面与一条静态提示条；破损封面为 0。</td><td>逐项点击标签并检查 iframe 文档。</td><td><span class="status status--ok">通过</span></td></tr>
               <tr><td><code>PD-04</code></td><td>标签键盘</td><td>按 ArrowRight 后，焦点与选中项从 romance 切换到 horror。</td><td>键盘事件与 DOM 检查。</td><td><span class="status status--ok">通过</span></td></tr>
               <tr><td><code>PD-05</code></td><td>首屏封面跳转</td><td>点击 management 封面后，选中项与面板切换，页面滚动到 <code>#live-test</code>。</td><td>点击、滚动位置与导航高亮检查。</td><td><span class="status status--ok">通过</span></td></tr>
@@ -568,7 +578,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
               <tr><td><code>PD-13</code></td><td>主页面无障碍</td><td>axe-core 在 1440×960 与 390×844 下均为 0 违规。</td><td>axe-core 4.10.2。</td><td><span class="status status--ok">通过</span></td></tr>
               <tr><td><code>PD-14</code></td><td>内嵌快照无障碍</td><td>六个 iframe 快照分别审计，违规数均为 0。</td><td>对每个 iframe 文档注入 axe 并执行审计。</td><td><span class="status status--ok">通过</span></td></tr>
               <tr><td><code>PD-15</code></td><td>测试记录页</td><td>本页在桌面与移动端无横向滚动，TOC 锚点定位有效，首次外部资源为 0，axe 违规为 0。</td><td>浏览器自动化、锚点检查与 axe-core。</td><td><span class="status status--ok">通过</span></td></tr>
-              <tr><td><code>PD-16</code></td><td>测试记录入口</td><td>主导航与正文中的测试记录链接都指向 <code>test-record.html</code>；旧 Markdown 记录链接已替换。</td><td>DOM 与 <code>check_site.py</code> 检查。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-16</code></td><td>测试记录入口</td><td>主导航与正文中的测试记录入口都指向 <code>test-record.html</code>，入口可达且无死链。</td><td>DOM 与 <code>check_site.py</code> 检查。</td><td><span class="status status--ok">通过</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -585,8 +595,8 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
             <figcaption><strong>六类实测区域</strong>1440×960；输入、前 5 名结果、观察、动态标签与静态快照。</figcaption>
           </figure>
           <figure class="record-shot">
-            <a href="docs/preview/record-desktop.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/record-desktop.png" alt="GREC 测试记录页面桌面端首屏，包含测试轮次面板与关键结果" width="1440" height="960" loading="lazy" decoding="async"></a>
-            <figcaption><strong>测试记录页桌面首屏</strong>1440×960；三轮测试状态、关键指标与目录入口。</figcaption>
+            <a href="docs/preview/record-desktop.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/record-desktop.png" alt="GREC 测试记录页面桌面端首屏，包含测试与检查面板和关键结果" width="1440" height="960" loading="lazy" decoding="async"></a>
+            <figcaption><strong>测试记录页桌面首屏</strong>1440×960；测试与检查状态、关键指标和目录入口。</figcaption>
           </figure>
         </div>
         <div class="record-gallery record-gallery--mobile">
@@ -595,8 +605,8 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
             <figcaption><strong>展示页移动端首屏</strong>390×844，DPR 2；两列封面与纵向操作按钮。</figcaption>
           </figure>
           <figure class="record-shot">
-            <a href="docs/preview/record-mobile.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/record-mobile.png" alt="GREC 测试记录页移动端首屏，测试轮次面板纵向排列" width="780" height="1688" loading="lazy" decoding="async"></a>
-            <figcaption><strong>测试记录页移动端首屏</strong>390×844，DPR 2；测试轮次面板与关键指标纵向排列。</figcaption>
+            <a href="docs/preview/record-mobile.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/record-mobile.png" alt="GREC 测试记录页移动端首屏，测试与检查面板纵向排列" width="780" height="1688" loading="lazy" decoding="async"></a>
+            <figcaption><strong>测试记录页移动端首屏</strong>390×844，DPR 2；测试与检查面板和关键指标纵向排列。</figcaption>
           </figure>
         </div>
 
@@ -626,7 +636,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
         <header class="section-head">
           <p class="section-kicker"><span>05</span> FINDINGS</p>
           <h2 id="findings-title">结论与发现</h2>
-          <p class="section-lead">三轮测试覆盖了推荐接口、缓存、限流、边界输入与展示页呈现。主要结论如下。</p>
+          <p class="section-lead">首轮接口、补充接口、页面展示与静态检查覆盖了推荐接口、缓存、限流、边界输入与展示页呈现。主要结论如下。</p>
         </header>
 
         <div class="record-findings">
@@ -657,7 +667,7 @@ page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3
           <article class="record-finding">
             <span class="finding-index">05</span>
             <h3>静态检查与本地资源通过</h3>
-            <p>静态检查覆盖本地引用、结构、可访问属性与数据一致性，共 565 项通过。首次加载的外部资源为 0，字体、封面、截图、CSS 与 JavaScript 都来自仓库。</p>
+            <p>静态检查覆盖本地引用、结构、可访问属性与数据一致性，共 564 项检查通过。首次加载的外部资源为 0，字体、封面、截图、CSS 与 JavaScript 都来自仓库。</p>
             <p>这张测试记录页本身也通过结构、锚点、响应式与无障碍检查。</p>
           </article>
           <article class="record-finding record-finding--warn">
@@ -703,8 +713,9 @@ python3 -m pip install -r requirements-dev.txt
 # 静态检查（本地文件，无需网络）
 python3 scripts/check_site.py
 
-# 部署实例实测（访问 http://172.18.20.118:5001）
-python3 scripts/verify_deployment.py --base-url http://172.18.20.118:5001</code></pre>
+# 部署实例实测（地址由环境变量提供）
+export GREC_BASE_URL="部署实例地址"
+python3 scripts/verify_deployment.py</code></pre>
 
         <h3 class="record-subhead">文件索引</h3>
         <div class="record-link-grid">
@@ -742,8 +753,8 @@ python3 scripts/verify_deployment.py --base-url http://172.18.20.118:5001</code>
           </a>
         </div>
 
-        <p class="record-source-note">原 docs/data-test-notes.md 与 docs/additional-api-tests.md 已合并到本页。原 docs/site-qa.md 的页面自检内容也已并入页面展示测试章节。原始 JSON 数据、浏览器抓取文件与测试脚本继续保留在仓库中。</p>
-        <p class="record-footer-note">测试记录版本：2026-12-18。接口目标：http://172.18.20.118:5001。展示页入口：index.html。</p>
+        <p class="record-source-note">本页由接口测试与页面检查结果汇总而成。原始 JSON 数据、浏览器抓取文件与测试脚本继续保留在仓库中。</p>
+        <p class="record-footer-note">测试记录版本：2026-12-18。接口目标：内部部署实例。展示页入口：index.html。</p>
       </div>
     </section>
   </main>
@@ -763,8 +774,8 @@ python3 scripts/verify_deployment.py --base-url http://172.18.20.118:5001</code>
       </div>
     </div>
     <div class="container footer-legal">
-      <p>GREC 测试记录 · 2026-12-18 · 接口目标 http://172.18.20.118:5001</p>
-      <p>本页合并首轮接口、补充接口与页面展示测试。原始数据与测试脚本保留在仓库中。</p>
+      <p>GREC 测试记录 · 2026-12-18 · 接口目标：内部部署实例</p>
+      <p>本页记录首轮接口、补充接口与页面展示测试。原始数据与测试脚本保留在仓库中。</p>
     </div>
   </footer>
 

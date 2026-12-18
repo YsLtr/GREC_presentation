@@ -52,9 +52,8 @@
         </span>
       </a>
       <div class="header-actions">
-        <a class="header-link" href="https://github.com/YsLtr/GREC" target="_blank" rel="noopener noreferrer" aria-label="打开原项目 GitHub 仓库（新窗口）">
+        <a class="header-link" href="https://github.com/YsLtr/GREC" target="_blank" rel="noopener noreferrer" aria-label="打开原项目 GitHub 仓库（新窗口）" title="原项目 GitHub（新窗口）">
           <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
-          <span class="header-link-label">原项目 GitHub</span>
         </a>
       </div>
     </div>
@@ -81,12 +80,14 @@
       <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> GAME RECOMMENDATION ENGINE <span class="eyebrow-version">V2.7</span></p>
           <h1 id="hero-title">
-            <span class="hero-title-grec">GREC</span>
+            <span class="title-row">
+              <span class="hero-title-grec">GREC</span>
+              <span class="title-version">v2.7</span>
+            </span>
             <span class="hero-title-cn">Steam 游戏推荐系统</span>
           </h1>
-          <p class="hero-lead">GREC 接收一个或多个游戏及其权重，先计算 1024 维游戏嵌入与评论嵌入的混合相似度，再按评论数量和评分重排，最后分页返回结果。这个展示页用六组部署实测、静态嵌入页面和多张截图，说明推荐如何产生，以及每个环节如何被加速。</p>
+          <p class="hero-lead">输入一个或多个游戏及权重，GREC 会从 239,664 条游戏记录中找出相似游戏，按评论数量调整顺序，再分页返回结果。这个展示页用六组实测结果、静态快照与源码节选，拆解推荐过程、接口响应与耗时构成。</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-large" href="#live-test">
               <span>查看六类实测</span>
@@ -95,10 +96,10 @@
             <a class="btn btn-ghost btn-large" href="#how-it-works">阅读推荐实现</a>
           </div>
           <ul class="hero-chips" aria-label="关键参数">
-            <li>内容 0.3 / 评论 0.7</li>
-            <li>HNSW / 1024 维</li>
-            <li>Top 100 / 每页 12</li>
-            <li>异步补全价格与评价</li>
+            <li>融合：内容 0.3 / 评论 0.7</li>
+            <li>索引：HNSW · 1024 维</li>
+            <li>结果：Top 100 · 每页 12</li>
+            <li>先返回推荐，再补价格与评价</li>
           </ul>
         </div>
 
@@ -140,7 +141,7 @@
       <div class="container hero-stats-wrap">
         <dl class="hero-stats">
           <div class="hero-stat">
-            <dt>应用记录</dt>
+            <dt>游戏记录</dt>
             <dd>239,664</dd>
           </div>
           <div class="hero-stat">
@@ -156,7 +157,7 @@
             <dd>546.4<span class="stat-unit">ms</span></dd>
           </div>
         </dl>
-        <p class="hero-footnote">数据规模来自 Steam Dataset 2025 分析报告；推荐耗时来自 2026-12-18 对部署实例的六次客户端测量。本页是独立静态项目，不参与部署服务的运行。</p>
+        <p class="hero-footnote">数据规模来自 Steam Dataset 2025 分析报告；推荐耗时来自 2026-12-18 对部署实例的六次客户端测量。本页是独立静态项目，不随后端服务更新。</p>
       </div>
     </section>
 
@@ -165,11 +166,11 @@
         <header class="section-head">
           <p class="section-kicker"><span>01</span> LIVE SAMPLES</p>
           <h2 id="live-test-title">六类输入，六组实际结果</h2>
-          <p class="section-lead">六组样本均通过部署实例的网页完成。每组选择两个游戏并设置权重，页面显示第一页 12 条结果，随后异步补充价格与评价。下面的面板和截图来自 2026-12-18 的测试，静态快照不会随部署服务更新。</p>
+          <p class="section-lead">六组样本来自 2026-12-18 对内部部署实例的实测。每组选择两个游戏并设置权重，第一页显示 12 条结果，随后异步补充价格与评价。部署实例不对外开放；下方结果面板与截图都是静态快照，搜索和按钮不会请求后端。</p>
         </header>
 
         <dl class="meta-strip">
-          <div><dt>部署地址</dt><dd><code>http://172.18.20.118:5001/</code></dd></div>
+          <div><dt>测试对象</dt><dd>内部部署实例（不对外开放）</dd></div>
           <div><dt>采集日期</dt><dd>2026-12-18（UTC+08:00）</dd></div>
           <div><dt>样本规模</dt><dd>6 类，每组 12 条</dd></div>
           <div><dt>接口返回</dt><dd>HTTP 200，total 100，total_pages 9</dd></div>
@@ -187,7 +188,7 @@
         <div class="verify-band">
           <div class="verify-intro">
             <p class="panel-kicker">ADDITIONAL VERIFICATION</p>
-            <p>补充测试覆盖了结果复现、详情缓存、跨会话复用与限流序列。<span class="nowrap">边界请求</span>的完整状态码与页面展示测试记录在 <a href="test-record.html">测试记录</a> 中。</p>
+            <p>补充测试覆盖结果复现、详情缓存、跨会话复用、<span class="nowrap">边界请求</span>与限流序列。四格是主要数值，完整过程见下方说明与<a href="test-record.html">测试记录</a>。</p>
           </div>
           <dl class="verify-grid">
             <div><dt>推荐结果复现</dt><dd>6 / 6 组一致</dd></div>
@@ -195,9 +196,8 @@
             <div><dt>跨会话缓存命中</dt><dd>10.1<span class="unit">ms</span></dd></div>
             <div><dt>限流验证</dt><dd>200 / 429 / 200</dd></div>
           </dl>
+          <p class="verify-summary">六组推荐请求与详情请求都返回 HTTP 200。每组响应的 total 为 100，total_pages 为 9；分页验证使用恋爱冒险样本，第 1 页与第 2 页没有重叠的 appid。六组输入使用全新会话再次请求后，每组 12 个 appid 的顺序与首次记录逐项一致。完整的请求耗时、限流验证、原始响应与页面展示测试见<a href="test-record.html">测试记录</a>。</p>
         </div>
-
-        <p class="section-footnote">六组推荐请求与详情请求都返回 HTTP 200。每组响应的 total 为 100，total_pages 为 9；分页验证中，第 1 页与第 2 页没有重叠的 appid。六组输入使用全新会话再次请求后，12 个 appid 的顺序与首次记录逐项一致。完整的请求耗时、限流验证、原始响应与页面展示测试见 <a href="test-record.html">测试记录</a>。</p>
       </div>
     </section>
 
@@ -233,7 +233,7 @@
           <li class="pipeline-step">
             <span class="pipeline-index">05</span>
             <h3>质量重排</h3>
-            <p>系统对 100 条候选计算加权分数。评论数量先用对数函数归一化到 0 到 1，再乘入相似度。评论数量与用户评分的系数都是 0.5。</p>
+            <p>系统对 100 条候选计算加权分数。评论数量先用对数函数归一化到 0 到 1，再乘入相似度。评论数量与用户评分的系数都是 0.5；当前评分数据没有接入，实际生效的只有评论数量项。</p>
           </li>
           <li class="pipeline-step">
             <span class="pipeline-index">06</span>
@@ -319,7 +319,7 @@
         </header>
 
         <dl class="stat-band" aria-label="数据集规模">
-          <div class="stat"><dt>应用记录</dt><dd>239,664</dd></div>
+          <div class="stat"><dt>游戏记录</dt><dd>239,664</dd></div>
           <div class="stat"><dt>评论记录</dt><dd>1,048,148</dd></div>
           <div class="stat"><dt>向量维度</dt><dd>1,024</dd></div>
           <div class="stat"><dt>数据集总大小</dt><dd>11.621<span class="unit">GB</span></dd></div>
@@ -717,7 +717,7 @@
       <div class="container">
         <header class="section-head">
           <p class="section-kicker"><span>06</span> SPEED</p>
-          <h2 id="performance-title">推荐如何提速：<span class="nowrap">预计算</span>、<span class="nowrap">内存常驻</span>与<span class="nowrap">异步补全</span></h2>
+          <h2 id="performance-title">性能从哪里来：<span class="nowrap">预计算</span>、<span class="nowrap">内存常驻</span>与<span class="nowrap">异步补全</span></h2>
           <p class="section-lead">六组推荐请求的客户端耗时在 529.6 至 580.1 ms 之间，平均值为 546.4 ms，中位数为 540.8 ms。这个耗时包含 HTTP 往返、Flask 处理、索引检索、融合与重排，不包含价格与评价的获取。</p>
         </header>
 
@@ -818,7 +818,7 @@
           </div>
         </div>
 
-        <h3 class="subhead">整页详情请求耗时</h3>
+        <h3 class="subhead">第一页 12 条详情请求耗时</h3>
         <p class="subhead-lead">推荐接口返回后，详情接口先查进程内缓存；缓存未命中时再访问 Steam StoreBrowse。采集时对每组第一页的 12 个 appid 做了一次批量请求，耗时差异如下。</p>
         <div class="timing-layout">
           <figure class="panel timing-figure">
@@ -872,7 +872,7 @@
           {{GALLERY_ITEMS}}
         </div>
 
-        <p class="section-footnote">六张桌面视口截图为 1440×960，移动端视口为 390×844，设备像素比为 2。整页截图是 1781×2273 像素，内容排版宽度为 1440 CSS 像素。截图通过 Chrome 中的浏览器自动化工具采集。</p>
+        <p class="section-footnote">六张桌面视口截图为 1440×960，移动端视口为 390×844，设备像素比为 2。整页截图为 1440×1822 像素，展示第一页全部 12 张卡片。截图通过 Chrome 中的浏览器自动化工具采集。</p>
       </div>
     </section>
 
@@ -892,7 +892,7 @@
               <div><dt>原项目版本</dt><dd>v2.7</dd></div>
               <div><dt>Git 提交</dt><dd><code>f888880</code></dd></div>
               <div><dt>融合权重</dt><dd><code>0.3</code> 内容 / <code>0.7</code> 评论</dd></div>
-              <div><dt>重排系数</dt><dd><code>0.5</code> 评论 / <code>0.5</code> 评分</dd></div>
+              <div><dt>重排系数</dt><dd><code>0.5</code> 评论 / <code>0.5</code> 评分（评分项当前为 0）</dd></div>
               <div><dt>索引类型</dt><dd>HNSW × 2</dd></div>
               <div><dt>候选规模</dt><dd>400 + 200 → 100</dd></div>
             </dl>
@@ -920,11 +920,11 @@
                   <tr>
                     <td>融合与重排参数</td>
                     <td>写有“0.7 相似度 + 0.3 评论权重”。</td>
-                    <td>双通道融合权重为 0.3 与 0.7；重排使用乘法修正，评论数量与评分的系数为 0.5 与 0.5。</td>
+                    <td>双通道融合权重为 0.3 与 0.7；重排使用乘法修正，评论数量与评分的系数为 0.5 与 0.5，评分项当前为 0。</td>
                   </tr>
                   <tr>
                     <td>搜索范围</td>
-                    <td>使用方法称可以输入游戏名或游戏描述。</td>
+                    <td>README 称可以输入游戏名称或游戏描述。</td>
                     <td>只匹配 appid 与 name_lower，没有使用 short_description 等描述字段。</td>
                   </tr>
                   <tr>
@@ -1059,15 +1059,11 @@
               </li>
               <li>
                 <a href="test-record.html">测试记录 <span class="file-tag">HTML</span></a>
-                <span>首轮接口、补充接口与页面展示测试的合并记录</span>
+                <span>首轮接口、补充接口与页面展示测试的记录</span>
               </li>
               <li>
                 <a href="data/screenshots-manifest.json">截图清单 <span class="file-tag">JSON</span></a>
                 <span>每张截图的来源、视口和说明</span>
-              </li>
-              <li>
-                <a href="design-system/grec-showcase/pages/home.md">设计系统 <span class="file-tag">MD</span></a>
-                <span>ui-ux-pro-max 生成结果与 Steam 覆盖项</span>
               </li>
             </ul>
           </div>
@@ -1077,7 +1073,7 @@
           <h3>来源与许可</h3>
           <p>Steam 名称、游戏封面和页面截图归 Valve 与各游戏权利人所有。本展示页用于项目说明，与 Valve 或 Steam 没有关联。</p>
           <p>数据集来自 CrainBramp 的 Steam Dataset 2025，许可为 CC BY 4.0。字体使用 SIL Open Font License 下的 Noto Sans SC、Barlow Condensed 与 JetBrains Mono，许可文本保存在 <code>assets/fonts/licenses/</code>。</p>
-          <p>设计系统由 ui-ux-pro-max skill 的 <code>--design-system</code> 流程生成，并结合 Steam 商店的配色与布局参考调整。设计依据记录在 <code>design-system/grec-showcase/</code>。原项目代码的许可信息以 YsLtr/GREC 仓库中的文件为准。</p>
+          <p>原项目代码的许可信息以 YsLtr/GREC 仓库中的文件为准。</p>
         </div>
       </div>
     </section>
@@ -1095,7 +1091,7 @@
       <a class="footer-top-link" href="#top">返回顶部 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
     </div>
     <div class="container footer-legal">
-      <p>独立静态展示项目 · 数据采集于 2026-12-18 · 视觉参考：Steam 商店 · 设计系统：ui-ux-pro-max</p>
+      <p>独立静态展示项目 · 数据采集于 2026-12-18 · 视觉参考：Steam 商店</p>
       <p>Steam 名称、游戏封面与截图归各自权利人所有。本页与 Valve 或 Steam 没有关联。</p>
     </div>
   </footer>

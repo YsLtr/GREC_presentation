@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "POST",
-    "url": "http://172.18.20.118:5001/api/recommend",
+    "url": "http://deployment-host:5001/api/recommend",
     "json": {
       "games": [
         {

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -16,7 +17,6 @@ from typing import Any
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_BASE = "http://172.18.20.118:5001"
 FAILURES: list[str] = []
 
 
@@ -159,9 +159,15 @@ def check_rate_limit(base: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base-url", default=DEFAULT_BASE)
+    parser.add_argument(
+        "--base-url",
+        default=None,
+        help="部署实例地址，也可以通过环境变量 GREC_BASE_URL 提供。",
+    )
     args = parser.parse_args()
-    base = args.base_url.rstrip("/")
+    base = (args.base_url or os.environ.get("GREC_BASE_URL") or "").rstrip("/")
+    if not base:
+        parser.error("请通过 --base-url 或环境变量 GREC_BASE_URL 指定部署实例地址。")
     print(f"GREC deployment checks: {base}")
     try:
         check_reproducibility(base)
