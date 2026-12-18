@@ -1,0 +1,4509 @@
+{
+  "captured_at": "2026-12-18T10:49:03+08:00",
+  "base_url": "http://172.18.20.118:5001",
+  "capture_finished_at": "2026-12-18T10:50:45+08:00",
+  "method": "Python requests；六组各用独立 requests.Session；POST /api/recommend（page=1, per_page=12），组间推荐请求间隔 1.3 秒；GET /api/games?q=<appid>&limit=10 获取输入名称/封面；POST /api/game-details 批量获取第一页详情（该端点不限流）；另有独立会话的限流验证与分页验证。",
+  "categories": [
+    {
+      "slug": "romance",
+      "label": "恋爱冒险",
+      "inputs": [
+        {
+          "appid": 324160,
+          "weight": 0.7,
+          "name": "CLANNAD",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/324160/header.jpg?t=1711546691"
+        },
+        {
+          "appid": 1144400,
+          "weight": 0.3,
+          "name": "Senren＊Banka",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144400/header.jpg?t=1752128014"
+        }
+      ],
+      "recommend": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/recommend",
+          "json": {
+            "games": [
+              {
+                "appid": 324160,
+                "weight": 0.7
+              },
+              {
+                "appid": 1144400,
+                "weight": 0.3
+              }
+            ],
+            "page": 1,
+            "per_page": 12
+          }
+        },
+        "status": 200,
+        "latency_ms": 536.7,
+        "response": {
+          "page": 1,
+          "per_page": 12,
+          "recommendations": [
+            {
+              "appid": 1230140,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/header.jpg?t=1736225576",
+              "genres": [
+                "Casual",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "ATRI -My Dear Moments-",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2020-06-18",
+              "short_description": "&quot;As the world sank, I found you.&quot; In the near future, a sudden and unexplained sea rise has left much of human civilization underwater. In a little town slowly being enveloped by the ocean, an unforgettable summer is about to begin for a boy and a mysterious robot girl...",
+              "similarity": 0.8572566509246826,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1829980,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1829980/77ebfe9ad2a36c9d9c27c3cfa2832250295fd85e/header.jpg?t=1752127870",
+              "genres": [
+                "Casual",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Café Stella and the Reaper's Butterflies",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2022-03-25",
+              "short_description": "Takamine Kousei was living a carefree college life until, one day, he tragically died in an accident. But then, the bizarre happened: Takamine Kousei opened his eyes again. And what's more, when he woke up, it was the morning of the very day, he had died.",
+              "similarity": 0.8739588856697083,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2786680,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2786680/header.jpg?t=1756116902",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "Adventure",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Knowledge, or know Lady",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-03-28",
+              "short_description": "You, the &quot;sole male student&quot; at a women's university, are about to embark on a sweet and laughter-filled campus love journey from a first-person perspective! How will you resist the temptations of the beauties and create your own legend in this girls' school?",
+              "similarity": 0.8535295724868774,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 897220,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/897220/header.jpg?t=1732683225",
+              "genres": [
+                "Casual",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Summer Pockets",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2020-02-05",
+              "short_description": "From the creators of Angel Beats! and CLANNAD, Key, comes their latest emotional, award-winning journey. Follow protagonist Takahara Hairi as he travels to the secluded island Torishirojima, where he rediscovers what it means to enjoy summer vacation.",
+              "similarity": 0.8650333285331726,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2399220,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399220/51723d97e4699bb656d2b82095a9aaf19c0ac81e/header.jpg?t=1754042988",
+              "genres": [
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "NUKITASHI",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-06-23",
+              "short_description": "Seiran Island. Even here in paradise, there are those who work in the shadows to bring it down... Confront the tyranny of a twisted system in this long-awaited visual novel adventure.",
+              "similarity": 0.8689569234848022,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2614070,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2614070/header.jpg?t=1754042989",
+              "genres": [
+                "Casual",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "NUKITASHI 2",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-02-15",
+              "short_description": "A new battle begins for Junnosuke—backed by the FS Big Three! “This is what it truly means for the minority to get vengeance.”",
+              "similarity": 0.8731809854507446,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 615530,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/615530/header.jpg?t=1748442614",
+              "genres": [
+                "Indie",
+                "Casual",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Love, Money, Rock'n'Roll",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2022-08-04",
+              "short_description": "Love, Money, Rock'n'Roll: the romanticism of the Eighties, mystery and intrigues, betrayal and sacrifice, hatred and passion — all this and more in the new game from the creators of the legendary visual novel Everlasting Summer!",
+              "similarity": 0.8564823865890503,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1277930,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1277930/header.jpg?t=1752127901",
+              "genres": [
+                "Casual",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Riddle Joker",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2020-12-18",
+              "short_description": "For decades, superpowers and psychic abilities were thought to be mere science fiction, but the discovery of a certain particle called the &quot;Astron&quot; at the end of the 20th century proved to the world that these wondrous phenomena were real.",
+              "similarity": 0.8470629453659058,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1156990,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1156990/header.jpg?t=1743423069",
+              "genres": [
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Return to Shironagasu Island",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2020-03-02",
+              "short_description": "A mystery adventure game and visual novel set on solitary Shironagasu Island. Discover its secrets, solve its mysteries, and escape from the ominous island!",
+              "similarity": 0.8553774952888489,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 583090,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/583090/header.jpg?t=1732731242",
+              "genres": [
+                "Indie",
+                "Casual",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "SeaBed",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2017-12-19",
+              "short_description": "SeaBed is a yuri-themed mystery visual novel told through the perspectives of three separate characters: Sachiko, Takako and Narasaki.",
+              "similarity": 0.8759614825248718,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 589530,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/589530/header.jpg?t=1730839650",
+              "genres": [
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Hakuoki: Kyoto Winds",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2017-08-24",
+              "short_description": "Romance 12 handsome warriors and the samurai of the Shinsengumi, uncover their dark secrets, and conquer your demons in this historical fantasy visual novel! Your narrative choices unlock multiple branching storylines and 30 different endings!",
+              "similarity": 0.8543699979782104,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2258770,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2258770/header.jpg?t=1737508970",
+              "genres": [
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "The Shell Part I: Inferno",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-07-27",
+              "short_description": "Unravel a string of gruesome murders terrorizing Tokyo in this mystery-thriller visual novel. The secrets of a case from six years prior may just be the key to the current unending cycle of tragedy—and the thing that cracks this woeful world’s shell may be one girl’s smile.",
+              "similarity": 0.8630337715148926,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            }
+          ],
+          "total": 100,
+          "total_pages": 9
+        }
+      },
+      "details": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/game-details",
+          "json": {
+            "appids": [
+              1230140,
+              1829980,
+              2786680,
+              897220,
+              2399220,
+              2614070,
+              615530,
+              1277930,
+              1156990,
+              583090,
+              589530,
+              2258770
+            ]
+          }
+        },
+        "status": 200,
+        "latency_ms": 8.5,
+        "response": {
+          "details": {
+            "583090": {
+              "is_free": false,
+              "negative_reviews": 42,
+              "positive_reviews": 1007,
+              "price": "¥38.00",
+              "total_reviews": 1049,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.96
+            },
+            "589530": {
+              "is_free": false,
+              "negative_reviews": 159,
+              "positive_reviews": 1831,
+              "price": "¥27.30",
+              "total_reviews": 1990,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.92
+            },
+            "615530": {
+              "is_free": false,
+              "negative_reviews": 752,
+              "positive_reviews": 3007,
+              "price": "¥21.00",
+              "total_reviews": 3759,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.8
+            },
+            "897220": {
+              "is_free": false,
+              "negative_reviews": 94,
+              "positive_reviews": 4616,
+              "price": "¥44.10",
+              "total_reviews": 4710,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.98
+            },
+            "1156990": {
+              "is_free": false,
+              "negative_reviews": 295,
+              "positive_reviews": 3921,
+              "price": "¥6.60",
+              "total_reviews": 4216,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.93
+            },
+            "1230140": {
+              "is_free": false,
+              "negative_reviews": 435,
+              "positive_reviews": 21339,
+              "price": "¥73.00",
+              "total_reviews": 21774,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.98
+            },
+            "1277930": {
+              "is_free": false,
+              "negative_reviews": 173,
+              "positive_reviews": 5606,
+              "price": "¥45.76",
+              "total_reviews": 5779,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.97
+            },
+            "1829980": {
+              "is_free": false,
+              "negative_reviews": 168,
+              "positive_reviews": 5446,
+              "price": "¥49.28",
+              "total_reviews": 5614,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.97
+            },
+            "2258770": {
+              "is_free": false,
+              "negative_reviews": 137,
+              "positive_reviews": 1230,
+              "price": "¥26.60",
+              "total_reviews": 1367,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.9
+            },
+            "2399220": {
+              "is_free": false,
+              "negative_reviews": 179,
+              "positive_reviews": 3397,
+              "price": "¥27.60",
+              "total_reviews": 3576,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.95
+            },
+            "2614070": {
+              "is_free": false,
+              "negative_reviews": 79,
+              "positive_reviews": 2567,
+              "price": "¥36.80",
+              "total_reviews": 2646,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.97
+            },
+            "2786680": {
+              "is_free": false,
+              "negative_reviews": 428,
+              "positive_reviews": 8135,
+              "price": "¥23.40",
+              "total_reviews": 8563,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.95
+            }
+          }
+        },
+        "appids": [
+          1230140,
+          1829980,
+          2786680,
+          897220,
+          2399220,
+          2614070,
+          615530,
+          1277930,
+          1156990,
+          583090,
+          589530,
+          2258770
+        ]
+      },
+      "raw_files": {
+        "inputs": "data/raw/romance_inputs.json",
+        "recommend_page1": "data/raw/romance_recommend_page1.json",
+        "recommend_page1_meta": "data/raw/romance_recommend_page1.meta.json",
+        "details": "data/raw/romance_details.json",
+        "details_meta": "data/raw/romance_details.meta.json"
+      }
+    },
+    {
+      "slug": "horror",
+      "label": "恐怖合作",
+      "inputs": [
+        {
+          "appid": 739630,
+          "weight": 0.7,
+          "name": "Phasmophobia",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg?t=1755018414"
+        },
+        {
+          "appid": 1966720,
+          "weight": 0.3,
+          "name": "Lethal Company",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg?t=1750273815"
+        }
+      ],
+      "recommend": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/recommend",
+          "json": {
+            "games": [
+              {
+                "appid": 739630,
+                "weight": 0.7
+              },
+              {
+                "appid": 1966720,
+                "weight": 0.3
+              }
+            ],
+            "page": 1,
+            "per_page": 12
+          }
+        },
+        "status": 200,
+        "latency_ms": 550.5,
+        "response": {
+          "page": 1,
+          "per_page": 12,
+          "recommendations": [
+            {
+              "appid": 3241660,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/1ea445e044a2d5b09cfa8291350b63ebed6e5741/header.jpg?t=1750949552",
+              "genres": [
+                "Early Access",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "R.E.P.O.",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-02-26",
+              "short_description": "An online co-op horror game with up to 6 players. Locate valuable, fully physics-based objects and handle them with care as you retrieve and extract to satisfy your creator's desires.",
+              "similarity": 0.9199633002281189,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 602960,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/602960/header.jpg?t=1750262405",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Barotrauma",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-03-13",
+              "short_description": "Barotrauma is a 2D co-op submarine simulator – in space, with survival horror and RPG elements. Steer your submarine, complete missions, fight monsters, fix leaks, operate machinery, man the guns and craft items, and stay alert: danger in Barotrauma doesn’t announce itself!",
+              "similarity": 0.8958919048309326,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1929610,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929610/header.jpg?t=1751279240",
+              "genres": [
+                "Indie",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Demonologist",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-09-25",
+              "short_description": "Demonologist is a Co-Op horror game that can be played with at least 1 and up to 4 players. Your goal is to identify the type of evil spirit in cursed places and exorcise it using your equipment, either alone or with your team.",
+              "similarity": 0.911369800567627,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2695940,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2695940/ae7913a03788c22d396b39f99cdea71d017a469d/header.jpg?t=1747322023",
+              "genres": [
+                "Indie",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "PANICORE",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-05-31",
+              "short_description": "PANICORE is a survival horror game that mixes permadeath, AI monsters and a co-op experience up to 5 players (4 players in demo). Try to escape and don't get caught, but beware: they don't only hear your steps, but also your voice.",
+              "similarity": 0.9050595760345459,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2208570,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208570/85c688c6bced75c3a4385758638e4c988f61a1d4/header.jpg?t=1756458801",
+              "genres": [
+                "Early Access",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Dark Hours",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-10-24",
+              "short_description": "Dark Hours is a co-op survival horror game for up to 4 players. Your heist has been disrupted by a supernatural event, and your team of robbers is now trapped with an evil entity. Forget your plan, your mission is to survive. Explore and cooperate to find a way out or hide and wish for daylight.",
+              "similarity": 0.9071077108383179,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 3176060,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3176060/24364d74d56334dcb9b93031603a4ba107ecf0d7/header.jpg?t=1753538138",
+              "genres": [
+                "Massively Multiplayer",
+                "Indie",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Emissary Zero",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-03-28",
+              "short_description": "Co-op horror (1-4 players). You are sent to explore a mysterious building at night. Find the Moon and try to return alive.",
+              "similarity": 0.9090885519981384,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2242760,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2242760/header.jpg?t=1755941865",
+              "genres": [
+                "Indie",
+                "Early Access",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "The Escape: Together",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-01-13",
+              "short_description": "The Escape: Together is a 1-3 player Online CO-OP escape horror. The paranormal creature has taken over the house. You must use everything you find to survive and make your runaway.",
+              "similarity": 0.89730304479599,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2737070,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2737070/header.jpg?t=1754993321",
+              "genres": [
+                "Simulation",
+                "Indie",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Crime Simulator",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-06-17",
+              "short_description": "You’re out of jail, but the debt isn’t gone. Sneak, steal, and break into houses solo or in 4-player co-op. Use lockpicks, sleeping gas, and brute force to complete jobs, outsmart security, and make enough money before time runs out. Will you pay back what you owe, or lose everything?",
+              "similarity": 0.890339732170105,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2197890,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2197890/57fc44b70aec2940c644c5399c8f36c8fca77391/header.jpg?t=1748642528",
+              "genres": [
+                "Indie",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Paranormal Cleanup",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-05-30",
+              "short_description": "Paranormal Cleanup is a 1-4 player online co-op survival horror game. This is no ordinary clean-up job. You are tasked with cleaning up paranormal locations. Unclog dirty toilets and scrub ectoplasm, but don't get caught by the entities that are hunting you!",
+              "similarity": 0.9053925275802612,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 619540,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/619540/468c5b29c2c811db086524b998b843ad7299c7af/header_alt_assets_0.jpg?t=1755022970",
+              "genres": [
+                "Strategy",
+                "Indie",
+                "Casual",
+                "Early Access",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Darkwater",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-04-22",
+              "short_description": "Darkwater is a cooperative extraction horror game for 1-4 players. Command a submarine trapped under the ice of an alien planet. Battle enemy vessels and deep sea abominations as you hunt for resources. Do what it takes to survive.",
+              "similarity": 0.8927333354949951,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2764750,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2764750/header.jpg?t=1752375584",
+              "genres": [
+                "Strategy",
+                "Indie",
+                "Casual",
+                "Early Access",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "The Other Side",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-03-07",
+              "short_description": "Embark on a chilling co-op adventure in The Other Side, an action packed horror experience. Customize your gear, strategize with friends, and uncover paranormal mysteries. Are you prepared to face the unknown together in this immersive supernatural experience?",
+              "similarity": 0.8928276300430298,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 945360,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/header.jpg?t=1746224720",
+              "genres": [
+                "Casual"
+              ],
+              "is_free": false,
+              "name": "Among Us",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2018-11-16",
+              "short_description": "An online and local party game of teamwork and betrayal for 4-15 players...in space!",
+              "similarity": 0.6805109977722168,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            }
+          ],
+          "total": 100,
+          "total_pages": 9
+        }
+      },
+      "details": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/game-details",
+          "json": {
+            "appids": [
+              3241660,
+              602960,
+              1929610,
+              2695940,
+              2208570,
+              3176060,
+              2242760,
+              2737070,
+              2197890,
+              619540,
+              2764750,
+              945360
+            ]
+          }
+        },
+        "status": 200,
+        "latency_ms": 6.4,
+        "response": {
+          "details": {
+            "602960": {
+              "is_free": false,
+              "negative_reviews": 4491,
+              "positive_reviews": 59667,
+              "price": "¥65.00",
+              "total_reviews": 64158,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.93
+            },
+            "619540": {
+              "is_free": false,
+              "negative_reviews": 227,
+              "positive_reviews": 805,
+              "price": "¥29.40",
+              "total_reviews": 1032,
+              "user_score_label": "多半好评",
+              "user_score_percentage": 0.78
+            },
+            "945360": {
+              "is_free": false,
+              "negative_reviews": 53326,
+              "positive_reviews": 613255,
+              "price": "¥15.00",
+              "total_reviews": 666581,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.92
+            },
+            "1929610": {
+              "is_free": false,
+              "negative_reviews": 3094,
+              "positive_reviews": 16244,
+              "price": "¥30.40",
+              "total_reviews": 19338,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.84
+            },
+            "2197890": {
+              "is_free": false,
+              "negative_reviews": 122,
+              "positive_reviews": 896,
+              "price": "¥21.00",
+              "total_reviews": 1018,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.88
+            },
+            "2208570": {
+              "is_free": false,
+              "negative_reviews": 696,
+              "positive_reviews": 2968,
+              "price": "¥22.80",
+              "total_reviews": 3664,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.81
+            },
+            "2242760": {
+              "is_free": false,
+              "negative_reviews": 429,
+              "positive_reviews": 1616,
+              "price": "¥10.80",
+              "total_reviews": 2045,
+              "user_score_label": "多半好评",
+              "user_score_percentage": 0.79
+            },
+            "2695940": {
+              "is_free": false,
+              "negative_reviews": 2399,
+              "positive_reviews": 8506,
+              "price": "¥15.73",
+              "total_reviews": 10905,
+              "user_score_label": "多半好评",
+              "user_score_percentage": 0.78
+            },
+            "2737070": {
+              "is_free": false,
+              "negative_reviews": 1211,
+              "positive_reviews": 5515,
+              "price": "¥26.84",
+              "total_reviews": 6726,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.82
+            },
+            "2764750": {
+              "is_free": false,
+              "negative_reviews": 92,
+              "positive_reviews": 1224,
+              "price": "¥44.80",
+              "total_reviews": 1316,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.93
+            },
+            "3176060": {
+              "is_free": false,
+              "negative_reviews": 480,
+              "positive_reviews": 2342,
+              "price": "¥14.40",
+              "total_reviews": 2822,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.83
+            },
+            "3241660": {
+              "is_free": false,
+              "negative_reviews": 14421,
+              "positive_reviews": 346110,
+              "price": "¥22.75",
+              "total_reviews": 360531,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.96
+            }
+          }
+        },
+        "appids": [
+          3241660,
+          602960,
+          1929610,
+          2695940,
+          2208570,
+          3176060,
+          2242760,
+          2737070,
+          2197890,
+          619540,
+          2764750,
+          945360
+        ]
+      },
+      "raw_files": {
+        "inputs": "data/raw/horror_inputs.json",
+        "recommend_page1": "data/raw/horror_recommend_page1.json",
+        "recommend_page1_meta": "data/raw/horror_recommend_page1.meta.json",
+        "details": "data/raw/horror_details.json",
+        "details_meta": "data/raw/horror_details.meta.json"
+      }
+    },
+    {
+      "slug": "management",
+      "label": "经营模拟",
+      "inputs": [
+        {
+          "appid": 535930,
+          "weight": 0.7,
+          "name": "Two Point Hospital",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/535930/header.jpg?t=1726486228"
+        },
+        {
+          "appid": 493340,
+          "weight": 0.3,
+          "name": "Planet Coaster",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/493340/header.jpg?t=1725377481"
+        }
+      ],
+      "recommend": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/recommend",
+          "json": {
+            "games": [
+              {
+                "appid": 535930,
+                "weight": 0.7
+              },
+              {
+                "appid": 493340,
+                "weight": 0.3
+              }
+            ],
+            "page": 1,
+            "per_page": 12
+          }
+        },
+        "status": 200,
+        "latency_ms": 540.2,
+        "response": {
+          "page": 1,
+          "per_page": 12,
+          "recommendations": [
+            {
+              "appid": 1649080,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1649080/header.jpg?t=1733396649",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "Casual"
+              ],
+              "is_free": false,
+              "name": "Two Point Campus",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2022-08-09",
+              "short_description": "Build the university of your dreams with Two Point Campus, the sim with a twist from the makers of Two Point Hospital. Build, hire staff and run an academic institution packed with wild courses.",
+              "similarity": 0.9278034567832947,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1239080,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239080/header.jpg?t=1739392511",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Door Kickers 2: Task Force North",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-02-10",
+              "short_description": "Command military Special Ops Teams in gripping tactical combat against a Middle East-based terrorist network. Sequel to RockPaperShotgun's &quot;Best Tactics Game of 2014&quot;.",
+              "similarity": 0.8818185329437256,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 362620,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/362620/header.jpg?t=1745827285",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "Early Access"
+              ],
+              "is_free": false,
+              "name": "Software Inc.",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2015-05-01",
+              "short_description": "Construct and design buildings for optimal working conditions. Hire people to design and release software, so you can defeat the simulated competition and take over their businesses. Manage and educate your employees to make sure they are skilled and satisfied with their job.",
+              "similarity": 0.8879145383834839,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1602000,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602000/014699f1eca212ce95394916c7f30510fe964e3f/header_alt_assets_3.jpg?t=1756832099",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "Early Access"
+              ],
+              "is_free": false,
+              "name": "Hotel Architect",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-05-20",
+              "short_description": "Creativity meets chaos in Hotel Architect, an endlessly replayable hotel construction and tycoon management game. Design and build grand hotels across the globe, juggle the elaborate demands of disorderly guests, manage a variety of staff types, and impress critics in order to earn a 5 star rating.",
+              "similarity": 0.8994531631469727,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 239820,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239820/header.jpg?t=1737607927",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "Casual"
+              ],
+              "is_free": false,
+              "name": "Game Dev Tycoon",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2013-08-29",
+              "short_description": "In Game Dev Tycoon you replay the history of the gaming industry by starting your own video game development company in the 80s. Create best selling games. Research new technologies and invent new game types. Become the leader of the market and gain worldwide fans.",
+              "similarity": 0.6825439929962158,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 666140,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/666140/header.jpg?t=1744872501",
+              "genres": [
+                "Simulation",
+                "Indie",
+                "Casual",
+                "Adventure",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "My Time at Portia",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2019-01-15",
+              "short_description": "Start a new life in the enchanting town of Portia! Restore your Pa's neglected workshop to its former glory by fulfilling commissions, growing crops, raising animals, and befriending the quirky inhabitants of this charming post-apocalyptic land!",
+              "similarity": 0.6825688481330872,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1282730,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282730/header.jpg?t=1751489185",
+              "genres": [
+                "Strategy",
+                "Indie",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Loop Hero",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2021-03-04",
+              "short_description": "The Lich has thrown the world into a timeless loop and plunged its inhabitants into never ending chaos. Wield an expanding deck of mystical cards to place enemies, buildings, and terrain along each unique expedition loop for the brave hero.",
+              "similarity": 0.682917594909668,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 242920,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242920/header.jpg?t=1667584747",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie"
+              ],
+              "is_free": false,
+              "name": "Banished",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2014-02-18",
+              "short_description": "In this city-building strategy game, you control a group of exiled travelers who decide to restart their lives in a new land. They have only the clothes on their backs and a cart filled with supplies from their homeland. The townspeople of Banished are your primary resource.",
+              "similarity": 0.6778216361999512,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 569480,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/569480/8d81f621d1d7a7ec4ca34e21d658f89bad8b2929/header.jpg?t=1743536979",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie"
+              ],
+              "is_free": false,
+              "name": "Kingdoms and Castles",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2017-07-20",
+              "short_description": "Kingdoms and Castles is a city-building simulation game about growing a kingdom from a tiny hamlet to a sprawling city and imposing castle. Make trade agreements, alliance, and war with neighboring AI controlled kingdoms. Each villager and resource is individually simulated.",
+              "similarity": 0.6802060604095459,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1149620,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149620/02e5880b4eb2a8d6224f2261c8b6979398e5dda7/header.jpg?t=1756277404",
+              "genres": [
+                "Simulation",
+                "Indie",
+                "Casual"
+              ],
+              "is_free": false,
+              "name": "Gas Station Simulator",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2021-09-15",
+              "short_description": "Buy an abandoned gas station and restore it to its full glory. Renovate, upgrade and expand upon the offered services to keep up with your clients demands.",
+              "similarity": 0.6829808354377747,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 418240,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418240/header.jpg?t=1749228498",
+              "genres": [
+                "Strategy",
+                "Indie"
+              ],
+              "is_free": false,
+              "name": "Shadow Tactics: Blades of the Shogun",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2016-12-06",
+              "short_description": "Shadow Tactics is a hardcore tactical stealth game set in Japan around the Edo period. A new Shogun seizes power over Japan and enforces nationwide peace. In his battle against conspiracy and rebellion, he recruits five specialists with extraordinary skills for assassination, sabotage and espionage.",
+              "similarity": 0.6760854721069336,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 641990,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/641990/header.jpg?t=1726561627",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie"
+              ],
+              "is_free": false,
+              "name": "The Escapists 2",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2017-08-21",
+              "short_description": "Craft, Steal, Brawl and Escape! It’s time to bust out of the toughest prisons in the world as you return to the life of an inmate in The Escapists 2, now with multiplayer! Have you got what it takes to escape?",
+              "similarity": 0.6782926917076111,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            }
+          ],
+          "total": 100,
+          "total_pages": 9
+        }
+      },
+      "details": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/game-details",
+          "json": {
+            "appids": [
+              1649080,
+              1239080,
+              362620,
+              1602000,
+              239820,
+              666140,
+              1282730,
+              242920,
+              569480,
+              1149620,
+              418240,
+              641990
+            ]
+          }
+        },
+        "status": 200,
+        "latency_ms": 7513.8,
+        "response": {
+          "details": {
+            "239820": {
+              "is_free": false,
+              "negative_reviews": 2026,
+              "positive_reviews": 38487,
+              "price": "¥14.80",
+              "total_reviews": 40513,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.95
+            },
+            "242920": {
+              "is_free": false,
+              "negative_reviews": 3802,
+              "positive_reviews": 34222,
+              "price": "¥23.12",
+              "total_reviews": 38024,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.9
+            },
+            "362620": {
+              "is_free": false,
+              "negative_reviews": 462,
+              "positive_reviews": 7236,
+              "price": "¥63.48",
+              "total_reviews": 7698,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.94
+            },
+            "418240": {
+              "is_free": false,
+              "negative_reviews": 1241,
+              "positive_reviews": 29775,
+              "price": "¥16.00",
+              "total_reviews": 31016,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.96
+            },
+            "569480": {
+              "is_free": false,
+              "negative_reviews": 2144,
+              "positive_reviews": 28480,
+              "price": "¥38.50",
+              "total_reviews": 30624,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.93
+            },
+            "641990": {
+              "is_free": false,
+              "negative_reviews": 2691,
+              "positive_reviews": 24222,
+              "price": "¥87.30",
+              "total_reviews": 26913,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.9
+            },
+            "666140": {
+              "is_free": false,
+              "negative_reviews": 3144,
+              "positive_reviews": 31789,
+              "price": "¥98.00",
+              "total_reviews": 34933,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.91
+            },
+            "1149620": {
+              "is_free": false,
+              "negative_reviews": 2903,
+              "positive_reviews": 21287,
+              "price": "¥34.20",
+              "total_reviews": 24190,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.88
+            },
+            "1239080": {
+              "is_free": false,
+              "negative_reviews": 633,
+              "positive_reviews": 12023,
+              "price": "¥55.20",
+              "total_reviews": 12656,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.95
+            },
+            "1282730": {
+              "is_free": false,
+              "negative_reviews": 2719,
+              "positive_reviews": 31266,
+              "price": "¥11.60",
+              "total_reviews": 33985,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.92
+            },
+            "1602000": {
+              "is_free": false,
+              "negative_reviews": 147,
+              "positive_reviews": 2305,
+              "price": "¥68.60",
+              "total_reviews": 2452,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.94
+            },
+            "1649080": {
+              "is_free": false,
+              "negative_reviews": 726,
+              "positive_reviews": 5327,
+              "price": "¥29.70",
+              "total_reviews": 6053,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.88
+            }
+          }
+        },
+        "appids": [
+          1649080,
+          1239080,
+          362620,
+          1602000,
+          239820,
+          666140,
+          1282730,
+          242920,
+          569480,
+          1149620,
+          418240,
+          641990
+        ]
+      },
+      "raw_files": {
+        "inputs": "data/raw/management_inputs.json",
+        "recommend_page1": "data/raw/management_recommend_page1.json",
+        "recommend_page1_meta": "data/raw/management_recommend_page1.meta.json",
+        "details": "data/raw/management_details.json",
+        "details_meta": "data/raw/management_details.meta.json"
+      }
+    },
+    {
+      "slug": "survival",
+      "label": "生存建造",
+      "inputs": [
+        {
+          "appid": 264710,
+          "weight": 0.6,
+          "name": "Subnautica",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg?t=1751944840"
+        },
+        {
+          "appid": 242760,
+          "weight": 0.4,
+          "name": "The Forest",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242760/header.jpg?t=1699381053"
+        }
+      ],
+      "recommend": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/recommend",
+          "json": {
+            "games": [
+              {
+                "appid": 264710,
+                "weight": 0.6
+              },
+              {
+                "appid": 242760,
+                "weight": 0.4
+              }
+            ],
+            "page": 1,
+            "per_page": 12
+          }
+        },
+        "status": 200,
+        "latency_ms": 580.1,
+        "response": {
+          "page": 1,
+          "per_page": 12,
+          "recommendations": [
+            {
+              "appid": 1326470,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+              "genres": [
+                "Simulation",
+                "Indie",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Sons Of The Forest",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-02-22",
+              "short_description": "Sent to find a missing billionaire on a remote island, you find yourself in a cannibal-infested hellscape. Craft, build, and struggle to survive, alone or with friends, in this terrifying new open-world survival horror simulator.",
+              "similarity": 0.9154115915298462,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 313120,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/313120/header.jpg?t=1727731485",
+              "genres": [
+                "Indie",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Stranded Deep",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2022-08-10",
+              "short_description": "Take the role of a plane crash survivor stranded somewhere in the Pacific Ocean. Come face to face with some of the most life threatening scenarios that will result in a different experience each time you play. Scavenge. Discover. Survive.",
+              "similarity": 0.9104893207550049,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 602960,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/602960/header.jpg?t=1750262405",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Barotrauma",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-03-13",
+              "short_description": "Barotrauma is a 2D co-op submarine simulator – in space, with survival horror and RPG elements. Steer your submarine, complete missions, fight monsters, fix leaks, operate machinery, man the guns and craft items, and stay alert: danger in Barotrauma doesn’t announce itself!",
+              "similarity": 0.9006800651550293,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2080690,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2080690/header.jpg?t=1748457033",
+              "genres": [
+                "Indie",
+                "Early Access",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Sunkenland",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-08-25",
+              "short_description": "Get ready for a Waterworld-themed survival game with modular base building, sunken city scavenging, crafting, base defense, and invasions of NPC clans for resources and territory. Ready for the water apocalypse?",
+              "similarity": 0.9093003869056702,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 846770,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/846770/header.jpg?t=1730985288",
+              "genres": [
+                "Simulation",
+                "Indie",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "DYSMANTLE",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2021-11-16",
+              "short_description": "Ascend from your shelter. Ruin everything. Escape the wretched island. ⚔️🔨🎣🌱🌵🍰 Explore. Fight. Level up. Survive. Gather. Craft. Harvest. Hunt. Build. Farm. Solve puzzles. Fish. Cook. Live. Enjoy the bittersweet post-apocalypse.",
+              "similarity": 0.8988301157951355,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 768200,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/768200/f9a8448a46296ce7b77eda64c988326ad2efd651/header_alt_assets_4.jpg?t=1755189428",
+              "genres": [
+                "Indie",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Smalland: Survive the Wilds",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-02-15",
+              "short_description": "Experience a big adventure on a tiny scale! Enjoy multiplayer survival in a vast, hazardous world. Preparation is key when you're this small &amp; at the bottom of the food chain. Craft weapons &amp; armour, tame &amp; ride creatures, build encampments &amp; explore a strange new land.",
+              "similarity": 0.9037052392959595,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1641960,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1641960/5afd7a74cd852f48c07294a9a2a1a2801af87aeb/header.jpg?t=1756725748",
+              "genres": [
+                "Simulation",
+                "Indie",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Forever Skies",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-04-14",
+              "short_description": "A first-person survival game set on a post-apocalyptic, ecologically ruined Earth. Play solo or with up to 3 friends as you build, upgrade, and fly a high-tech airship. Scavenge resources, craft tools, and face dangers on the surface as you hunt for a cure to save humanity.",
+              "similarity": 0.903590977191925,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1324130,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1324130/header.jpg?t=1756301285",
+              "genres": [
+                "Strategy",
+                "Simulation"
+              ],
+              "is_free": false,
+              "name": "Stranded: Alien Dawn",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-04-25",
+              "short_description": "Brave a new world in Stranded: Alien Dawn, a planet survival sim placing the fate of a small marooned group in your hands. Forge your story through compelling and immersive strategic gameplay as you make vital decisions to protect your survivors.",
+              "similarity": 0.8943744897842407,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1967630,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1967630/header.jpg?t=1747829204",
+              "genres": [
+                "Simulation",
+                "Indie",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Survival: Fountain of Youth",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-05-21",
+              "short_description": "Survival: Fountain of Youth is a challenging single-player open-world adventure game set on the Caribbean islands. Survive as a shipwrecked 16th-century explorer, craft tools and shelter, and uncover the secrets of both an ancient civilization and your own fate.",
+              "similarity": 0.8943344950675964,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1713350,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1713350/header.jpg?t=1742583319",
+              "genres": [
+                "Casual",
+                "Early Access",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Project Castaway",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-09-23",
+              "short_description": "Project Castaway is a survival crafting title set in the Pacific Ocean. Live the life of a stranded castaway, with only yourself - and the island's inhabitants - for company! Sail the ocean, hunt, explore unique islands and gather resources as you fight for survival.",
+              "similarity": 0.8889193534851074,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2075580,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2075580/header.jpg?t=1756729988",
+              "genres": [
+                "Simulation",
+                "Indie",
+                "Early Access",
+                "Adventure"
+              ],
+              "is_free": false,
+              "name": "Under A New Sun",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-11-13",
+              "short_description": "While searching for a new home, an unexpected failure in your ship has left you stranded on a planet surprisingly similar to Earth. Discover a vast open world, hunt for food, develop technologies, and build yourself a new home to survive!",
+              "similarity": 0.9145104289054871,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2218970,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218970/057914aa1f764408127bdce54685452e0677d2ca/header.jpg?t=1753451304",
+              "genres": [
+                "Massively Multiplayer",
+                "Indie",
+                "Early Access",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Plains of Pain",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-02-17",
+              "short_description": "Survive a brutal open world alone or with friends. Explore a procedural wasteland scorched by chaos. Build and defend your base, trade for what you need, complete deadly quests, and fight to claim faction outposts before someone else does.",
+              "similarity": 0.8940100073814392,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            }
+          ],
+          "total": 100,
+          "total_pages": 9
+        }
+      },
+      "details": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/game-details",
+          "json": {
+            "appids": [
+              1326470,
+              313120,
+              602960,
+              2080690,
+              846770,
+              768200,
+              1641960,
+              1324130,
+              1967630,
+              1713350,
+              2075580,
+              2218970
+            ]
+          }
+        },
+        "status": 200,
+        "latency_ms": 18336.5,
+        "response": {
+          "details": {
+            "313120": {
+              "is_free": false,
+              "negative_reviews": 11450,
+              "positive_reviews": 32587,
+              "price": "¥70.00",
+              "total_reviews": 44037,
+              "user_score_label": "多半好评",
+              "user_score_percentage": 0.74
+            },
+            "602960": {
+              "is_free": false,
+              "negative_reviews": 4491,
+              "positive_reviews": 59667,
+              "price": "¥65.00",
+              "total_reviews": 64158,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.93
+            },
+            "768200": {
+              "is_free": false,
+              "negative_reviews": 1486,
+              "positive_reviews": 6771,
+              "price": "¥25.60",
+              "total_reviews": 8257,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.82
+            },
+            "846770": {
+              "is_free": false,
+              "negative_reviews": 1113,
+              "positive_reviews": 10015,
+              "price": "¥76.00",
+              "total_reviews": 11128,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.9
+            },
+            "1324130": {
+              "is_free": false,
+              "negative_reviews": 1700,
+              "positive_reviews": 8300,
+              "price": "¥132.00",
+              "total_reviews": 10000,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.83
+            },
+            "1326470": {
+              "is_free": false,
+              "negative_reviews": 34968,
+              "positive_reviews": 256428,
+              "price": "¥29.16",
+              "total_reviews": 291396,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.88
+            },
+            "1641960": {
+              "is_free": false,
+              "negative_reviews": 1906,
+              "positive_reviews": 6382,
+              "price": "¥43.20",
+              "total_reviews": 8288,
+              "user_score_label": "多半好评",
+              "user_score_percentage": 0.77
+            },
+            "1713350": {
+              "is_free": false,
+              "negative_reviews": 679,
+              "positive_reviews": 1208,
+              "price": "¥29.30",
+              "total_reviews": 1887,
+              "user_score_label": "褒贬不一",
+              "user_score_percentage": 0.64
+            },
+            "1967630": {
+              "is_free": false,
+              "negative_reviews": 642,
+              "positive_reviews": 3638,
+              "price": "¥34.30",
+              "total_reviews": 4280,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.85
+            },
+            "2075580": {
+              "is_free": false,
+              "negative_reviews": 96,
+              "positive_reviews": 302,
+              "price": "¥51.00",
+              "total_reviews": 398,
+              "user_score_label": "多半好评",
+              "user_score_percentage": 0.76
+            },
+            "2080690": {
+              "is_free": false,
+              "negative_reviews": 4167,
+              "positive_reviews": 16668,
+              "price": "¥49.00",
+              "total_reviews": 20835,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.8
+            },
+            "2218970": {
+              "is_free": false,
+              "negative_reviews": 182,
+              "positive_reviews": 956,
+              "price": "¥38.00",
+              "total_reviews": 1138,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.84
+            }
+          }
+        },
+        "appids": [
+          1326470,
+          313120,
+          602960,
+          2080690,
+          846770,
+          768200,
+          1641960,
+          1324130,
+          1967630,
+          1713350,
+          2075580,
+          2218970
+        ]
+      },
+      "raw_files": {
+        "inputs": "data/raw/survival_inputs.json",
+        "recommend_page1": "data/raw/survival_recommend_page1.json",
+        "recommend_page1_meta": "data/raw/survival_recommend_page1.meta.json",
+        "details": "data/raw/survival_details.json",
+        "details_meta": "data/raw/survival_details.meta.json"
+      }
+    },
+    {
+      "slug": "actionrpg",
+      "label": "动作角色扮演",
+      "inputs": [
+        {
+          "appid": 1245620,
+          "weight": 0.7,
+          "name": "ELDEN RING",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1748630546"
+        },
+        {
+          "appid": 367520,
+          "weight": 0.3,
+          "name": "Hollow Knight",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg?t=1695270428"
+        }
+      ],
+      "recommend": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/recommend",
+          "json": {
+            "games": [
+              {
+                "appid": 1245620,
+                "weight": 0.7
+              },
+              {
+                "appid": 367520,
+                "weight": 0.3
+              }
+            ],
+            "page": 1,
+            "per_page": 12
+          }
+        },
+        "status": 200,
+        "latency_ms": 541.3,
+        "response": {
+          "page": 1,
+          "per_page": 12,
+          "recommendations": [
+            {
+              "appid": 2622380,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2622380/header.jpg?t=1753977256",
+              "genres": [
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "ELDEN RING NIGHTREIGN",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-05-29",
+              "short_description": "ELDEN RING NIGHTREIGN is a standalone adventure within the ELDEN RING universe, crafted to offer players a new gaming experience by reimagining the game’s core design.",
+              "similarity": 0.9110130667686462,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1203620,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/e67cd0b0a988dd61beaf0c9f0782ba0dcc23e0fa/header.jpg?t=1753813743",
+              "genres": [
+                "Indie",
+                "Early Access",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Enshrouded",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-01-24",
+              "short_description": "You are Flameborn, last ember of hope of a dying race. Awaken, survive the terror of a corrupting fog, and reclaim the lost beauty of your kingdom. Venture into a vast world, vanquish punishing bosses, build grand halls and forge your path in this co-op survival action RPG for up to 16 players.",
+              "similarity": 0.9052651524543762,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1184370,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1184370/header.jpg?t=1750967452",
+              "genres": [
+                "Strategy",
+                "Indie",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Pathfinder: Wrath of the Righteous - Enhanced Edition",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2021-09-02",
+              "short_description": "Embark on a journey to a realm overrun by demons in a new epic RPG from the creators of the critically acclaimed Pathfinder: Kingmaker. Explore the nature of good and evil, learn the true cost of power, and rise as a Mythic Hero capable of deeds beyond mortal expectations.",
+              "similarity": 0.9104242324829102,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1369630,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1369630/header.jpg?t=1713433509",
+              "genres": [
+                "Indie",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "ENDER LILIES: Quietus of the Knights",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2021-06-21",
+              "short_description": "ENDER LILIES is a dark fantasy 2D action RPG about unraveling the mysteries of a destroyed kingdom. On this sorrowful journey, encounter horrific enemies against whom a moment of inattention could be fatal. Overcome these hardships and seek the truth with the help of fallen knights.",
+              "similarity": 0.8989140391349792,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2784470,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2784470/696583b4634bfd2777a516cfc59b752f06150c62/header.jpg?t=1755248616",
+              "genres": [
+                "Strategy",
+                "Early Access",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "9 Kings",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-05-23",
+              "short_description": "A fast-paced roguelike kingdom builder. Grow your empire and fight massive battles against powerful rival kings. Break the game with thousands of insane builds to become the King of Kings.",
+              "similarity": 0.8946543335914612,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 105600,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1731252354",
+              "genres": [
+                "Indie",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Terraria",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2011-05-16",
+              "short_description": "Dig, fight, explore, build! Nothing is impossible in this action-packed adventure game. Four Pack also available!",
+              "similarity": 0.6746491193771362,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 292030,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/ad9240e088f953a84aee814034c50a6a92bf4516/header.jpg?t=1756366569",
+              "genres": [
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "The Witcher 3: Wild Hunt",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2015-05-18",
+              "short_description": "You are Geralt of Rivia, mercenary monster slayer. Before you stands a war-torn, monster-infested continent you can explore at will. Your current contract? Tracking down Ciri — the Child of Prophecy, a living weapon that can alter the shape of the world.",
+              "similarity": 0.6792940497398376,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1086940,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1748346026",
+              "genres": [
+                "Strategy",
+                "Adventure",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Baldur's Gate 3",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-08-03",
+              "short_description": "Baldur’s Gate 3 is a story-rich, party-based RPG set in the universe of Dungeons &amp; Dragons, where your choices shape a tale of fellowship and betrayal, survival and sacrifice, and the lure of absolute power.",
+              "similarity": 0.6781179904937744,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1174180,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1720558643",
+              "genres": [
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Red Dead Redemption 2",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2019-12-05",
+              "short_description": "Winner of over 175 Game of the Year Awards and recipient of over 250 perfect scores, RDR2 is the epic tale of outlaw Arthur Morgan and the infamous Van der Linde gang, on the run across America at the dawn of the modern age. Also includes access to the shared living world of Red Dead Online.",
+              "similarity": 0.67546546459198,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 374320,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg?t=1748630784",
+              "genres": [
+                "Action"
+              ],
+              "is_free": false,
+              "name": "DARK SOULS™ III",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2016-04-11",
+              "short_description": "Dark Souls continues to push the boundaries with the latest, ambitious chapter in the critically-acclaimed and genre-defining series. Prepare yourself and Embrace The Darkness!",
+              "similarity": 0.6843928098678589,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 814380,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg?t=1754933982",
+              "genres": [
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Sekiro™: Shadows Die Twice - GOTY Edition",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2019-03-21",
+              "short_description": "Game of the Year - The Game Awards 2019 Best Action Game of 2019 - IGN Carve your own clever path to vengeance in the award winning adventure from developer FromSoftware, creators of Bloodborne and the Dark Souls series. Take Revenge. Restore Your Honor. Kill Ingeniously.",
+              "similarity": 0.6820010542869568,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 250900,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/250900/header.jpg?t=1731977365",
+              "genres": [
+                "Action"
+              ],
+              "is_free": false,
+              "name": "The Binding of Isaac: Rebirth",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2014-11-04",
+              "short_description": "The Binding of Isaac: Rebirth is a randomly generated action RPG shooter with heavy Rogue-like elements. Following Isaac on his journey players will find bizarre treasures that change Isaac’s form giving him super human abilities and enabling him to fight off droves of mysterious creatures, discover secrets and fight his way to safety.",
+              "similarity": 0.677189826965332,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            }
+          ],
+          "total": 100,
+          "total_pages": 9
+        }
+      },
+      "details": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/game-details",
+          "json": {
+            "appids": [
+              2622380,
+              1203620,
+              1184370,
+              1369630,
+              2784470,
+              105600,
+              292030,
+              1086940,
+              1174180,
+              374320,
+              814380,
+              250900
+            ]
+          }
+        },
+        "status": 200,
+        "latency_ms": 25540.2,
+        "response": {
+          "details": {
+            "105600": {
+              "is_free": false,
+              "negative_reviews": 37663,
+              "positive_reviews": 1217766,
+              "price": "¥42.00",
+              "total_reviews": 1255429,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.97
+            },
+            "250900": {
+              "is_free": false,
+              "negative_reviews": 17327,
+              "positive_reviews": 415836,
+              "price": "¥15.84",
+              "total_reviews": 433163,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.96
+            },
+            "292030": {
+              "is_free": false,
+              "negative_reviews": 43475,
+              "positive_reviews": 826024,
+              "price": "¥79.60",
+              "total_reviews": 869499,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.95
+            },
+            "374320": {
+              "is_free": false,
+              "negative_reviews": 16891,
+              "positive_reviews": 264629,
+              "price": "¥268.00",
+              "total_reviews": 281520,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.94
+            },
+            "814380": {
+              "is_free": false,
+              "negative_reviews": 13245,
+              "positive_reviews": 251652,
+              "price": "¥134.00",
+              "total_reviews": 264897,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.95
+            },
+            "1086940": {
+              "is_free": false,
+              "negative_reviews": 30869,
+              "positive_reviews": 740844,
+              "price": "¥174.20",
+              "total_reviews": 771713,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.96
+            },
+            "1174180": {
+              "is_free": false,
+              "negative_reviews": 71560,
+              "positive_reviews": 822940,
+              "price": "¥69.75",
+              "total_reviews": 894500,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.92
+            },
+            "1184370": {
+              "is_free": false,
+              "negative_reviews": 6307,
+              "positive_reviews": 28732,
+              "price": "¥15.00",
+              "total_reviews": 35039,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.82
+            },
+            "1203620": {
+              "is_free": false,
+              "negative_reviews": 15174,
+              "positive_reviews": 93209,
+              "price": "¥110.40",
+              "total_reviews": 108383,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.86
+            },
+            "1369630": {
+              "is_free": false,
+              "negative_reviews": 3076,
+              "positive_reviews": 40873,
+              "price": "¥39.20",
+              "total_reviews": 43949,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.93
+            },
+            "2622380": {
+              "is_free": false,
+              "negative_reviews": 22308,
+              "positive_reviews": 108914,
+              "price": "¥138.60",
+              "total_reviews": 131222,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.83
+            },
+            "2784470": {
+              "is_free": false,
+              "negative_reviews": 2016,
+              "positive_reviews": 23180,
+              "price": "¥26.55",
+              "total_reviews": 25196,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.92
+            }
+          }
+        },
+        "appids": [
+          2622380,
+          1203620,
+          1184370,
+          1369630,
+          2784470,
+          105600,
+          292030,
+          1086940,
+          1174180,
+          374320,
+          814380,
+          250900
+        ]
+      },
+      "raw_files": {
+        "inputs": "data/raw/actionrpg_inputs.json",
+        "recommend_page1": "data/raw/actionrpg_recommend_page1.json",
+        "recommend_page1_meta": "data/raw/actionrpg_recommend_page1.meta.json",
+        "details": "data/raw/actionrpg_details.json",
+        "details_meta": "data/raw/actionrpg_details.meta.json"
+      }
+    },
+    {
+      "slug": "deckbuilder",
+      "label": "卡牌策略",
+      "inputs": [
+        {
+          "appid": 646570,
+          "weight": 0.7,
+          "name": "Slay the Spire",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg?t=1745019194"
+        },
+        {
+          "appid": 2379780,
+          "weight": 0.3,
+          "name": "Balatro",
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2379780/7a85430784e4d613cdb0547414d8cf16ffa45747/header.jpg?t=1756911912"
+        }
+      ],
+      "recommend": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/recommend",
+          "json": {
+            "games": [
+              {
+                "appid": 646570,
+                "weight": 0.7
+              },
+              {
+                "appid": 2379780,
+                "weight": 0.3
+              }
+            ],
+            "page": 1,
+            "per_page": 12
+          }
+        },
+        "status": 200,
+        "latency_ms": 529.6,
+        "response": {
+          "page": 1,
+          "per_page": 12,
+          "recommendations": [
+            {
+              "appid": 2784470,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2784470/696583b4634bfd2777a516cfc59b752f06150c62/header.jpg?t=1755248616",
+              "genres": [
+                "Strategy",
+                "Early Access",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "9 Kings",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-05-23",
+              "short_description": "A fast-paced roguelike kingdom builder. Grow your empire and fight massive battles against powerful rival kings. Break the game with thousands of insane builds to become the King of Kings.",
+              "similarity": 0.9030137062072754,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2103140,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2103140/c67d87d288165604423bcac5f3857d555f9dabd9/header.jpg?t=1756888314",
+              "genres": [
+                "Indie",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Magicraft",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2024-11-01",
+              "short_description": "&quot;Magicraft&quot; is a Roguelike game that uses a variety of spells to match unimaginable spell effects, and the construction of ultra-high degrees of freedom cannot even be exhausted by developers.",
+              "similarity": 0.897657573223114,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1811990,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811990/3a7b21978b77eea47d91214ce3bc7f7e861fe986/header_alt_assets_2.jpg?t=1753370798",
+              "genres": [
+                "Strategy",
+                "Indie"
+              ],
+              "is_free": false,
+              "name": "Wildfrost",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-04-12",
+              "short_description": "Take on the elements in Wildfrost, a tactical roguelike deckbuilder! Journey across a frozen tundra, collecting cards strong enough to banish the eternal winter…",
+              "similarity": 0.896283745765686,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2187290,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2187290/header.jpg?t=1755517063",
+              "genres": [
+                "Strategy",
+                "Indie",
+                "Adventure",
+                "Action"
+              ],
+              "is_free": false,
+              "name": "Wall World",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-04-05",
+              "short_description": "Explore the mysterious Wall World on your giant robospider: mine for valuable resources, upgrade your equipment to fight off hordes of monsters, and discover exotic biomes in-between attacks. Will you be able to survive and learn the secrets of the Wall World?",
+              "similarity": 0.8907740116119385,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 998740,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/998740/header.jpg?t=1754979057",
+              "genres": [
+                "Strategy",
+                "Indie"
+              ],
+              "is_free": false,
+              "name": "Ring of Pain",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2020-10-15",
+              "short_description": "Enter the Ring of Pain, a roguelike card crawler where encounters come to you. Each step around the ring a dire decision. Go for the loot or backstab a creeping horror? Meet strange friends bearing gifts and treasure. Choose your gear wisely to survive and discover the secrets of the Ring of Pain.",
+              "similarity": 0.9040918946266174,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1815570,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1815570/header.jpg?t=1731955791",
+              "genres": [
+                "Strategy",
+                "Adventure",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Aces & Adventures",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2023-02-23",
+              "short_description": "Aces &amp; Adventures is a deckbuilding RPG with poker-powered combat. Craft your deck, combining poker hands with powerful ability cards. Journey through 13 fully-voiced campaigns to save the Life Tree, or tackle procedurally-generated runs in this strategic deckbuilder unlike any other.",
+              "similarity": 0.902800440788269,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 1830970,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1830970/header.jpg?t=1740882789",
+              "genres": [
+                "Strategy",
+                "Indie",
+                "Adventure",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "The Last Flame",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-01-09",
+              "short_description": "Recruit a party of unique heroes, fight deadly encounters, loot and craft powerful gear, discover and create thousands of synergetic builds! The Last Flame is an endless roguelike auto-battler in which you guide a righteous party of heroes through many challenges.",
+              "similarity": 0.890552282333374,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2026820,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2026820/header.jpg?t=1755863842",
+              "genres": [
+                "Strategy",
+                "Indie",
+                "Early Access",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Die in the Dungeon",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-02-21",
+              "short_description": "Fight your way through a mysterious dungeon in this deck-building, turn-based roguelike game where you don't use cards, but dice! Deal with enemies by combining powerful dice on your board, boost their effects with magical relics, and risk it all hoping for a good roll on unexpected encounters.",
+              "similarity": 0.8902267813682556,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 3553210,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3553210/110782b30af43c4a40e036fcbd00fcaab6a87bb4/header.jpg?t=1748424098",
+              "genres": [
+                "Strategy",
+                "Simulation",
+                "Indie",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Auto Rogue",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-05-23",
+              "short_description": "A roguelike where you automate combat. Combine skills and conditions to find your own optimal solution! No complicated controls at all!! Sit back with a coffee and watch the beautiful battles you've crafted unfold! Utilize a variety of skills, conditions, and relics to craft the ultimate build!",
+              "similarity": 0.8966003656387329,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 3333700,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333700/0a5dc22c52d71db15651d9b461bac1e354402059/header.jpg?t=1756160949",
+              "genres": [
+                "Strategy"
+              ],
+              "is_free": false,
+              "name": "The Royal Writ",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-08-07",
+              "short_description": "Sacrifice creates stories in this medieval roguelike deckbuilder. Watch your cards march to glory or permanent death as they battle toward the enemy. Each fallen hero becomes part of your kingdom's legend. Command wisely... some sacrifices are necessary.",
+              "similarity": 0.9105478525161743,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 2564520,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2564520/af9d8114bbb142043fe17162e341ef04b9faf73a/header.jpg?t=1756905281",
+              "genres": [
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Lost in Random: The Eternal Die",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2025-06-17",
+              "short_description": "Plunge into a living nightmare where every roll counts. Chain fluid combat with dice-fueled attacks, stack relics into ferocious synergies, and build unstoppable momentum. Slash through fate, bend chance to your will, and defeat the Black Die in this board-game inspired roguelite dungeon crawler.",
+              "similarity": 0.8913437128067017,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            },
+            {
+              "appid": 105600,
+              "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1731252354",
+              "genres": [
+                "Indie",
+                "Adventure",
+                "Action",
+                "RPG"
+              ],
+              "is_free": false,
+              "name": "Terraria",
+              "negative_reviews": 0,
+              "positive_reviews": 0,
+              "price": "加载中...",
+              "release_date": "2011-05-16",
+              "short_description": "Dig, fight, explore, build! Nothing is impossible in this action-packed adventure game. Four Pack also available!",
+              "similarity": 0.668060839176178,
+              "total_reviews": 0,
+              "user_score_label": null,
+              "user_score_percentage": 0.0
+            }
+          ],
+          "total": 100,
+          "total_pages": 9
+        }
+      },
+      "details": {
+        "request": {
+          "method": "POST",
+          "url": "http://172.18.20.118:5001/api/game-details",
+          "json": {
+            "appids": [
+              2784470,
+              2103140,
+              1811990,
+              2187290,
+              998740,
+              1815570,
+              1830970,
+              2026820,
+              3553210,
+              3333700,
+              2564520,
+              105600
+            ]
+          }
+        },
+        "status": 200,
+        "latency_ms": 26585.0,
+        "response": {
+          "details": {
+            "105600": {
+              "is_free": false,
+              "negative_reviews": 37663,
+              "positive_reviews": 1217766,
+              "price": "¥42.00",
+              "total_reviews": 1255429,
+              "user_score_label": "好评如潮",
+              "user_score_percentage": 0.97
+            },
+            "998740": {
+              "is_free": false,
+              "negative_reviews": 295,
+              "positive_reviews": 2986,
+              "price": "¥21.00",
+              "total_reviews": 3281,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.91
+            },
+            "1811990": {
+              "is_free": false,
+              "negative_reviews": 1401,
+              "positive_reviews": 6839,
+              "price": "¥43.80",
+              "total_reviews": 8240,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.83
+            },
+            "1815570": {
+              "is_free": false,
+              "negative_reviews": 248,
+              "positive_reviews": 2007,
+              "price": "¥7.60",
+              "total_reviews": 2255,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.89
+            },
+            "1830970": {
+              "is_free": false,
+              "negative_reviews": 418,
+              "positive_reviews": 2368,
+              "price": "¥22.00",
+              "total_reviews": 2786,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.85
+            },
+            "2026820": {
+              "is_free": false,
+              "negative_reviews": 283,
+              "positive_reviews": 3251,
+              "price": "¥26.40",
+              "total_reviews": 3534,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.92
+            },
+            "2103140": {
+              "is_free": false,
+              "negative_reviews": 1232,
+              "positive_reviews": 14165,
+              "price": "¥36.40",
+              "total_reviews": 15397,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.92
+            },
+            "2187290": {
+              "is_free": false,
+              "negative_reviews": 1164,
+              "positive_reviews": 10479,
+              "price": "¥4.35",
+              "total_reviews": 11643,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.9
+            },
+            "2564520": {
+              "is_free": false,
+              "negative_reviews": 129,
+              "positive_reviews": 680,
+              "price": "¥27.65",
+              "total_reviews": 809,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.84
+            },
+            "2784470": {
+              "is_free": false,
+              "negative_reviews": 2016,
+              "positive_reviews": 23180,
+              "price": "¥26.55",
+              "total_reviews": 25196,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.92
+            },
+            "3333700": {
+              "is_free": false,
+              "negative_reviews": 88,
+              "positive_reviews": 350,
+              "price": "¥17.40",
+              "total_reviews": 438,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.8
+            },
+            "3553210": {
+              "is_free": false,
+              "negative_reviews": 65,
+              "positive_reviews": 660,
+              "price": "¥29.00",
+              "total_reviews": 725,
+              "user_score_label": "特别好评",
+              "user_score_percentage": 0.91
+            }
+          }
+        },
+        "appids": [
+          2784470,
+          2103140,
+          1811990,
+          2187290,
+          998740,
+          1815570,
+          1830970,
+          2026820,
+          3553210,
+          3333700,
+          2564520,
+          105600
+        ]
+      },
+      "raw_files": {
+        "inputs": "data/raw/deckbuilder_inputs.json",
+        "recommend_page1": "data/raw/deckbuilder_recommend_page1.json",
+        "recommend_page1_meta": "data/raw/deckbuilder_recommend_page1.meta.json",
+        "details": "data/raw/deckbuilder_details.json",
+        "details_meta": "data/raw/deckbuilder_details.meta.json"
+      }
+    }
+  ],
+  "rate_limit": {
+    "payload": {
+      "games": [
+        {
+          "appid": 324160,
+          "weight": 1.0
+        }
+      ],
+      "page": 1,
+      "per_page": 12
+    },
+    "method": "每个验证阶段使用全新的 requests.Session（无历史 Cookie），服务端按 device_id Cookie 计数；三个请求为同一会话内顺序发送。",
+    "first": {
+      "request": {
+        "method": "POST",
+        "url": "http://172.18.20.118:5001/api/recommend",
+        "json": {
+          "games": [
+            {
+              "appid": 324160,
+              "weight": 1.0
+            }
+          ],
+          "page": 1,
+          "per_page": 12
+        }
+      },
+      "status": 200,
+      "latency_ms": 539.7,
+      "response": {
+        "page": 1,
+        "per_page": 12,
+        "recommendations": [
+          {
+            "appid": 1093910,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1093910/header.jpg?t=1628498556",
+            "genres": [
+              "Indie",
+              "Adventure",
+              "RPG"
+            ],
+            "is_free": false,
+            "name": "Tales of the Black Forest",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2019-09-25",
+            "short_description": "In a world filled with yōkai, a surging dark power has overshadowed a Japanese town. A group of 2 developers have produced a Japanese pixel adventure game to tell a tale that dates back to the Heisei era...In the name of dreams and passion.",
+            "similarity": 0.8235019445419312,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 702050,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/702050/header.jpg?t=1730127388",
+            "genres": [
+              "Simulation",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "The Song of Saya",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2019-08-12",
+            "short_description": "Bear witness to a love that will change the world, in this classic horror romance visual novel from acclaimed writer Urobuchi Gen.",
+            "similarity": 0.833530068397522,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1388590,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1388590/header.jpg?t=1741337639",
+            "genres": [
+              "Adventure",
+              "Action"
+            ],
+            "is_free": false,
+            "name": "Yakuza 6: The Song of Life",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2021-03-25",
+            "short_description": "Step into Japan's criminal underworld in this explosive action brawler starring legendary yakuza, Kazuma Kiryu, who is hellbent on unraveling the truth around his daughter's tragic accident.",
+            "similarity": 0.8159763216972351,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 615530,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/615530/header.jpg?t=1748442614",
+            "genres": [
+              "Indie",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Love, Money, Rock'n'Roll",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2022-08-04",
+            "short_description": "Love, Money, Rock'n'Roll: the romanticism of the Eighties, mystery and intrigues, betrayal and sacrifice, hatred and passion — all this and more in the new game from the creators of the legendary visual novel Everlasting Summer!",
+            "similarity": 0.8236122131347656,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 3069120,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3069120/header.jpg?t=1751806331",
+            "genres": [
+              "RPG"
+            ],
+            "is_free": false,
+            "name": "Love Curse: Find Your Soulmate",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-04-19",
+            "short_description": "Love Curse is a GL visual novel. You’ve fallen under a curse, and the only way to break it is to find your soulmate! The clock is ticking… Will you find true love? And what secrets will you uncover along the way?",
+            "similarity": 0.8280919790267944,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 583090,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/583090/header.jpg?t=1732731242",
+            "genres": [
+              "Indie",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "SeaBed",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2017-12-19",
+            "short_description": "SeaBed is a yuri-themed mystery visual novel told through the perspectives of three separate characters: Sachiko, Takako and Narasaki.",
+            "similarity": 0.8522456884384155,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 691450,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/691450/header.jpg?t=1735191987",
+            "genres": [
+              "Indie",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Misao - 2024 HD Remaster",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2017-10-25",
+            "short_description": "Explore a school plagued by unnatural phenomena in this horror-adventure game revolving around the missing girl Misao. Improving upon 2017's &quot;Definitive Edition&quot; with refreshed graphics and support for HD resolutions, you can now experience the terror in a new form.",
+            "similarity": 0.8266185522079468,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1950570,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1950570/header.jpg?t=1729598684",
+            "genres": [
+              "Indie",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Tales from Toyotoki: Arrival of the Witch (The witch of the Ihanashi)",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2022-08-19",
+            "short_description": "The English version of the heartwarming story that was highly acclaimed in Japan. Enjoy the meticulously crafted narrative. Set in Okinawa, Japan, it is also a story that unravels the mysteries hidden within its history and fantasy.",
+            "similarity": 0.8443603515625,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2258770,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2258770/header.jpg?t=1737508970",
+            "genres": [
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "The Shell Part I: Inferno",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2023-07-27",
+            "short_description": "Unravel a string of gruesome murders terrorizing Tokyo in this mystery-thriller visual novel. The secrets of a case from six years prior may just be the key to the current unending cycle of tragedy—and the thing that cracks this woeful world’s shell may be one girl’s smile.",
+            "similarity": 0.8304764032363892,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2983250,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2983250/header.jpg?t=1742186875",
+            "genres": [
+              "Simulation",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "AIR",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-03-05",
+            "short_description": "Summer stretches on endlessly. Beneath the vast blue sky. Beneath the air in which she awaits— AIR, the second game released by visual novel studio Key, is now available on Steam! Now featuring the side story novel, &quot;First Sky Chapter&quot; and full voice support!",
+            "similarity": 0.8416543006896973,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1680000,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1680000/header.jpg?t=1755892946",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Rewrite+",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2021-12-17",
+            "short_description": "In this city built upon the ideal coexistence of civilization and the environment, Tennouji Kotarou spends his days with his friends, Kanbe Kotori and Yoshino Haruhiko. In this peaceful city, a tumultuous event shakes the foundations of Kazamatsuri once a year.",
+            "similarity": 0.8279455900192261,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 3104270,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3104270/header.jpg?t=1749691257",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "KANADE",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-06-11",
+            "short_description": "A visual novel about becoming lovers with Kanade—a half-human, half-alien girl. Enjoy a tender relationship with Kanade and witness how love blossoms into a song that saves the world.",
+            "similarity": 0.8361165523529053,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          }
+        ],
+        "total": 100,
+        "total_pages": 9
+      }
+    },
+    "immediate_second": {
+      "request": {
+        "method": "POST",
+        "url": "http://172.18.20.118:5001/api/recommend",
+        "json": {
+          "games": [
+            {
+              "appid": 324160,
+              "weight": 1.0
+            }
+          ],
+          "page": 1,
+          "per_page": 12
+        }
+      },
+      "gap_from_first_request_start_s": 0.5402,
+      "status": 429,
+      "latency_ms": 14.3,
+      "response": {
+        "error": "请求过于频繁，请1s后重试"
+      }
+    },
+    "after_wait": {
+      "wait_seconds": 1.3,
+      "request": {
+        "method": "POST",
+        "url": "http://172.18.20.118:5001/api/recommend",
+        "json": {
+          "games": [
+            {
+              "appid": 324160,
+              "weight": 1.0
+            }
+          ],
+          "page": 1,
+          "per_page": 12
+        }
+      },
+      "status": 200,
+      "latency_ms": 546.2,
+      "response": {
+        "page": 1,
+        "per_page": 12,
+        "recommendations": [
+          {
+            "appid": 1093910,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1093910/header.jpg?t=1628498556",
+            "genres": [
+              "Indie",
+              "Adventure",
+              "RPG"
+            ],
+            "is_free": false,
+            "name": "Tales of the Black Forest",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2019-09-25",
+            "short_description": "In a world filled with yōkai, a surging dark power has overshadowed a Japanese town. A group of 2 developers have produced a Japanese pixel adventure game to tell a tale that dates back to the Heisei era...In the name of dreams and passion.",
+            "similarity": 0.8235019445419312,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 702050,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/702050/header.jpg?t=1730127388",
+            "genres": [
+              "Simulation",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "The Song of Saya",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2019-08-12",
+            "short_description": "Bear witness to a love that will change the world, in this classic horror romance visual novel from acclaimed writer Urobuchi Gen.",
+            "similarity": 0.833530068397522,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1388590,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1388590/header.jpg?t=1741337639",
+            "genres": [
+              "Adventure",
+              "Action"
+            ],
+            "is_free": false,
+            "name": "Yakuza 6: The Song of Life",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2021-03-25",
+            "short_description": "Step into Japan's criminal underworld in this explosive action brawler starring legendary yakuza, Kazuma Kiryu, who is hellbent on unraveling the truth around his daughter's tragic accident.",
+            "similarity": 0.8159763216972351,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 615530,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/615530/header.jpg?t=1748442614",
+            "genres": [
+              "Indie",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Love, Money, Rock'n'Roll",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2022-08-04",
+            "short_description": "Love, Money, Rock'n'Roll: the romanticism of the Eighties, mystery and intrigues, betrayal and sacrifice, hatred and passion — all this and more in the new game from the creators of the legendary visual novel Everlasting Summer!",
+            "similarity": 0.8236122131347656,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 3069120,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3069120/header.jpg?t=1751806331",
+            "genres": [
+              "RPG"
+            ],
+            "is_free": false,
+            "name": "Love Curse: Find Your Soulmate",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-04-19",
+            "short_description": "Love Curse is a GL visual novel. You’ve fallen under a curse, and the only way to break it is to find your soulmate! The clock is ticking… Will you find true love? And what secrets will you uncover along the way?",
+            "similarity": 0.8280919790267944,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 583090,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/583090/header.jpg?t=1732731242",
+            "genres": [
+              "Indie",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "SeaBed",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2017-12-19",
+            "short_description": "SeaBed is a yuri-themed mystery visual novel told through the perspectives of three separate characters: Sachiko, Takako and Narasaki.",
+            "similarity": 0.8522456884384155,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 691450,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/691450/header.jpg?t=1735191987",
+            "genres": [
+              "Indie",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Misao - 2024 HD Remaster",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2017-10-25",
+            "short_description": "Explore a school plagued by unnatural phenomena in this horror-adventure game revolving around the missing girl Misao. Improving upon 2017's &quot;Definitive Edition&quot; with refreshed graphics and support for HD resolutions, you can now experience the terror in a new form.",
+            "similarity": 0.8266185522079468,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1950570,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1950570/header.jpg?t=1729598684",
+            "genres": [
+              "Indie",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Tales from Toyotoki: Arrival of the Witch (The witch of the Ihanashi)",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2022-08-19",
+            "short_description": "The English version of the heartwarming story that was highly acclaimed in Japan. Enjoy the meticulously crafted narrative. Set in Okinawa, Japan, it is also a story that unravels the mysteries hidden within its history and fantasy.",
+            "similarity": 0.8443603515625,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2258770,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2258770/header.jpg?t=1737508970",
+            "genres": [
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "The Shell Part I: Inferno",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2023-07-27",
+            "short_description": "Unravel a string of gruesome murders terrorizing Tokyo in this mystery-thriller visual novel. The secrets of a case from six years prior may just be the key to the current unending cycle of tragedy—and the thing that cracks this woeful world’s shell may be one girl’s smile.",
+            "similarity": 0.8304764032363892,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2983250,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2983250/header.jpg?t=1742186875",
+            "genres": [
+              "Simulation",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "AIR",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-03-05",
+            "short_description": "Summer stretches on endlessly. Beneath the vast blue sky. Beneath the air in which she awaits— AIR, the second game released by visual novel studio Key, is now available on Steam! Now featuring the side story novel, &quot;First Sky Chapter&quot; and full voice support!",
+            "similarity": 0.8416543006896973,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1680000,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1680000/header.jpg?t=1755892946",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Rewrite+",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2021-12-17",
+            "short_description": "In this city built upon the ideal coexistence of civilization and the environment, Tennouji Kotarou spends his days with his friends, Kanbe Kotori and Yoshino Haruhiko. In this peaceful city, a tumultuous event shakes the foundations of Kazamatsuri once a year.",
+            "similarity": 0.8279455900192261,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 3104270,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3104270/header.jpg?t=1749691257",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "KANADE",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-06-11",
+            "short_description": "A visual novel about becoming lovers with Kanade—a half-human, half-alien girl. Enjoy a tender relationship with Kanade and witness how love blossoms into a song that saves the world.",
+            "similarity": 0.8361165523529053,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          }
+        ],
+        "total": 100,
+        "total_pages": 9
+      }
+    },
+    "sequence_verified": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "first_status": 200,
+        "immediate_second_status": 429,
+        "immediate_second_gap_from_first_request_start_s": 0.5402,
+        "after_wait_status": 200,
+        "success": true
+      }
+    ],
+    "burst": {
+      "description": "同一个全新 requests.Session，先发 1 个正常单游戏推荐请求，再连续快速发送 8 个请求（触发 1 秒间隔限流），空闲 1.2 秒后发第 10 个请求（此时 5 秒窗口内时间戳达到 10 个，触发 5 秒内 10 次规则并设置 5 秒冷却），1.3 秒后再发请求验证冷却，最后等待冷却到期再发 1 个请求。共 12 个请求，不超过 14 个。",
+      "payload": {
+        "games": [
+          {
+            "appid": 324160,
+            "weight": 1.0
+          }
+        ],
+        "page": 1,
+        "per_page": 12
+      },
+      "total_requests": 12,
+      "requests": [
+        {
+          "index": 1,
+          "purpose": "first request in fresh session (expected 200)",
+          "status": 200,
+          "latency_ms": 539.0,
+          "response": {
+            "page": 1,
+            "per_page": 12,
+            "recommendations": [
+              {
+                "appid": 1093910,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1093910/header.jpg?t=1628498556",
+                "genres": [
+                  "Indie",
+                  "Adventure",
+                  "RPG"
+                ],
+                "is_free": false,
+                "name": "Tales of the Black Forest",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2019-09-25",
+                "short_description": "In a world filled with yōkai, a surging dark power has overshadowed a Japanese town. A group of 2 developers have produced a Japanese pixel adventure game to tell a tale that dates back to the Heisei era...In the name of dreams and passion.",
+                "similarity": 0.8235019445419312,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 702050,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/702050/header.jpg?t=1730127388",
+                "genres": [
+                  "Simulation",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "The Song of Saya",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2019-08-12",
+                "short_description": "Bear witness to a love that will change the world, in this classic horror romance visual novel from acclaimed writer Urobuchi Gen.",
+                "similarity": 0.833530068397522,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 1388590,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1388590/header.jpg?t=1741337639",
+                "genres": [
+                  "Adventure",
+                  "Action"
+                ],
+                "is_free": false,
+                "name": "Yakuza 6: The Song of Life",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2021-03-25",
+                "short_description": "Step into Japan's criminal underworld in this explosive action brawler starring legendary yakuza, Kazuma Kiryu, who is hellbent on unraveling the truth around his daughter's tragic accident.",
+                "similarity": 0.8159763216972351,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 615530,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/615530/header.jpg?t=1748442614",
+                "genres": [
+                  "Indie",
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "Love, Money, Rock'n'Roll",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2022-08-04",
+                "short_description": "Love, Money, Rock'n'Roll: the romanticism of the Eighties, mystery and intrigues, betrayal and sacrifice, hatred and passion — all this and more in the new game from the creators of the legendary visual novel Everlasting Summer!",
+                "similarity": 0.8236122131347656,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 3069120,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3069120/header.jpg?t=1751806331",
+                "genres": [
+                  "RPG"
+                ],
+                "is_free": false,
+                "name": "Love Curse: Find Your Soulmate",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2025-04-19",
+                "short_description": "Love Curse is a GL visual novel. You’ve fallen under a curse, and the only way to break it is to find your soulmate! The clock is ticking… Will you find true love? And what secrets will you uncover along the way?",
+                "similarity": 0.8280919790267944,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 583090,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/583090/header.jpg?t=1732731242",
+                "genres": [
+                  "Indie",
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "SeaBed",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2017-12-19",
+                "short_description": "SeaBed is a yuri-themed mystery visual novel told through the perspectives of three separate characters: Sachiko, Takako and Narasaki.",
+                "similarity": 0.8522456884384155,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 691450,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/691450/header.jpg?t=1735191987",
+                "genres": [
+                  "Indie",
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "Misao - 2024 HD Remaster",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2017-10-25",
+                "short_description": "Explore a school plagued by unnatural phenomena in this horror-adventure game revolving around the missing girl Misao. Improving upon 2017's &quot;Definitive Edition&quot; with refreshed graphics and support for HD resolutions, you can now experience the terror in a new form.",
+                "similarity": 0.8266185522079468,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 1950570,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1950570/header.jpg?t=1729598684",
+                "genres": [
+                  "Indie",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "Tales from Toyotoki: Arrival of the Witch (The witch of the Ihanashi)",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2022-08-19",
+                "short_description": "The English version of the heartwarming story that was highly acclaimed in Japan. Enjoy the meticulously crafted narrative. Set in Okinawa, Japan, it is also a story that unravels the mysteries hidden within its history and fantasy.",
+                "similarity": 0.8443603515625,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 2258770,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2258770/header.jpg?t=1737508970",
+                "genres": [
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "The Shell Part I: Inferno",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2023-07-27",
+                "short_description": "Unravel a string of gruesome murders terrorizing Tokyo in this mystery-thriller visual novel. The secrets of a case from six years prior may just be the key to the current unending cycle of tragedy—and the thing that cracks this woeful world’s shell may be one girl’s smile.",
+                "similarity": 0.8304764032363892,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 2983250,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2983250/header.jpg?t=1742186875",
+                "genres": [
+                  "Simulation",
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "AIR",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2025-03-05",
+                "short_description": "Summer stretches on endlessly. Beneath the vast blue sky. Beneath the air in which she awaits— AIR, the second game released by visual novel studio Key, is now available on Steam! Now featuring the side story novel, &quot;First Sky Chapter&quot; and full voice support!",
+                "similarity": 0.8416543006896973,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 1680000,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1680000/header.jpg?t=1755892946",
+                "genres": [
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "Rewrite+",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2021-12-17",
+                "short_description": "In this city built upon the ideal coexistence of civilization and the environment, Tennouji Kotarou spends his days with his friends, Kanbe Kotori and Yoshino Haruhiko. In this peaceful city, a tumultuous event shakes the foundations of Kazamatsuri once a year.",
+                "similarity": 0.8279455900192261,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 3104270,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3104270/header.jpg?t=1749691257",
+                "genres": [
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "KANADE",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2025-06-11",
+                "short_description": "A visual novel about becoming lovers with Kanade—a half-human, half-alien girl. Enjoy a tender relationship with Kanade and witness how love blossoms into a song that saves the world.",
+                "similarity": 0.8361165523529053,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              }
+            ],
+            "total": 100,
+            "total_pages": 9
+          }
+        },
+        {
+          "index": 2,
+          "purpose": "rapid follow-up while <1s since last accepted request (expected 429 interval / accumulation)",
+          "status": 429,
+          "latency_ms": 14.4,
+          "response": {
+            "error": "请求过于频繁，请1s后重试"
+          }
+        },
+        {
+          "index": 3,
+          "purpose": "rapid follow-up while <1s since last accepted request (expected 429 interval / accumulation)",
+          "status": 429,
+          "latency_ms": 6.9,
+          "response": {
+            "error": "请求过于频繁，请1s后重试"
+          }
+        },
+        {
+          "index": 4,
+          "purpose": "rapid follow-up while <1s since last accepted request (expected 429 interval / accumulation)",
+          "status": 429,
+          "latency_ms": 12.8,
+          "response": {
+            "error": "请求过于频繁，请1s后重试"
+          }
+        },
+        {
+          "index": 5,
+          "purpose": "rapid follow-up while <1s since last accepted request (expected 429 interval / accumulation)",
+          "status": 429,
+          "latency_ms": 10.1,
+          "response": {
+            "error": "请求过于频繁，请1s后重试"
+          }
+        },
+        {
+          "index": 6,
+          "purpose": "rapid follow-up while <1s since last accepted request (expected 429 interval / accumulation)",
+          "status": 429,
+          "latency_ms": 10.9,
+          "response": {
+            "error": "请求过于频繁，请1s后重试"
+          }
+        },
+        {
+          "index": 7,
+          "purpose": "rapid follow-up while <1s since last accepted request (expected 429 interval / accumulation)",
+          "status": 429,
+          "latency_ms": 14.2,
+          "response": {
+            "error": "请求过于频繁，请1s后重试"
+          }
+        },
+        {
+          "index": 8,
+          "purpose": "rapid follow-up while <1s since last accepted request (expected 429 interval / accumulation)",
+          "status": 429,
+          "latency_ms": 11.5,
+          "response": {
+            "error": "请求过于频繁，请1s后重试"
+          }
+        },
+        {
+          "index": 9,
+          "purpose": "rapid follow-up while <1s since last accepted request (expected 429 interval / accumulation)",
+          "status": 429,
+          "latency_ms": 9.4,
+          "response": {
+            "error": "请求过于频繁，请1s后重试"
+          }
+        },
+        {
+          "index": 10,
+          "purpose": "after 1.2s idle, 10th timestamp in 5s window (expected 5s rule + cooldown)",
+          "status": 429,
+          "latency_ms": 14.4,
+          "response": {
+            "error": "请求过于频繁，请5s后重试"
+          }
+        },
+        {
+          "index": 11,
+          "purpose": "1.3s after cooldown was set (expected cooldown 429)",
+          "status": 429,
+          "latency_ms": 14.5,
+          "response": {
+            "error": "请求过于频繁，请4s后重试"
+          }
+        },
+        {
+          "index": 12,
+          "purpose": "after cooldown window expires (expected 200)",
+          "status": 200,
+          "latency_ms": 595.8,
+          "response": {
+            "page": 1,
+            "per_page": 12,
+            "recommendations": [
+              {
+                "appid": 1093910,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1093910/header.jpg?t=1628498556",
+                "genres": [
+                  "Indie",
+                  "Adventure",
+                  "RPG"
+                ],
+                "is_free": false,
+                "name": "Tales of the Black Forest",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2019-09-25",
+                "short_description": "In a world filled with yōkai, a surging dark power has overshadowed a Japanese town. A group of 2 developers have produced a Japanese pixel adventure game to tell a tale that dates back to the Heisei era...In the name of dreams and passion.",
+                "similarity": 0.8235019445419312,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 702050,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/702050/header.jpg?t=1730127388",
+                "genres": [
+                  "Simulation",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "The Song of Saya",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2019-08-12",
+                "short_description": "Bear witness to a love that will change the world, in this classic horror romance visual novel from acclaimed writer Urobuchi Gen.",
+                "similarity": 0.833530068397522,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 1388590,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1388590/header.jpg?t=1741337639",
+                "genres": [
+                  "Adventure",
+                  "Action"
+                ],
+                "is_free": false,
+                "name": "Yakuza 6: The Song of Life",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2021-03-25",
+                "short_description": "Step into Japan's criminal underworld in this explosive action brawler starring legendary yakuza, Kazuma Kiryu, who is hellbent on unraveling the truth around his daughter's tragic accident.",
+                "similarity": 0.8159763216972351,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 615530,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/615530/header.jpg?t=1748442614",
+                "genres": [
+                  "Indie",
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "Love, Money, Rock'n'Roll",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2022-08-04",
+                "short_description": "Love, Money, Rock'n'Roll: the romanticism of the Eighties, mystery and intrigues, betrayal and sacrifice, hatred and passion — all this and more in the new game from the creators of the legendary visual novel Everlasting Summer!",
+                "similarity": 0.8236122131347656,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 3069120,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3069120/header.jpg?t=1751806331",
+                "genres": [
+                  "RPG"
+                ],
+                "is_free": false,
+                "name": "Love Curse: Find Your Soulmate",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2025-04-19",
+                "short_description": "Love Curse is a GL visual novel. You’ve fallen under a curse, and the only way to break it is to find your soulmate! The clock is ticking… Will you find true love? And what secrets will you uncover along the way?",
+                "similarity": 0.8280919790267944,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 583090,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/583090/header.jpg?t=1732731242",
+                "genres": [
+                  "Indie",
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "SeaBed",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2017-12-19",
+                "short_description": "SeaBed is a yuri-themed mystery visual novel told through the perspectives of three separate characters: Sachiko, Takako and Narasaki.",
+                "similarity": 0.8522456884384155,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 691450,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/691450/header.jpg?t=1735191987",
+                "genres": [
+                  "Indie",
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "Misao - 2024 HD Remaster",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2017-10-25",
+                "short_description": "Explore a school plagued by unnatural phenomena in this horror-adventure game revolving around the missing girl Misao. Improving upon 2017's &quot;Definitive Edition&quot; with refreshed graphics and support for HD resolutions, you can now experience the terror in a new form.",
+                "similarity": 0.8266185522079468,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 1950570,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1950570/header.jpg?t=1729598684",
+                "genres": [
+                  "Indie",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "Tales from Toyotoki: Arrival of the Witch (The witch of the Ihanashi)",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2022-08-19",
+                "short_description": "The English version of the heartwarming story that was highly acclaimed in Japan. Enjoy the meticulously crafted narrative. Set in Okinawa, Japan, it is also a story that unravels the mysteries hidden within its history and fantasy.",
+                "similarity": 0.8443603515625,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 2258770,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2258770/header.jpg?t=1737508970",
+                "genres": [
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "The Shell Part I: Inferno",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2023-07-27",
+                "short_description": "Unravel a string of gruesome murders terrorizing Tokyo in this mystery-thriller visual novel. The secrets of a case from six years prior may just be the key to the current unending cycle of tragedy—and the thing that cracks this woeful world’s shell may be one girl’s smile.",
+                "similarity": 0.8304764032363892,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 2983250,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2983250/header.jpg?t=1742186875",
+                "genres": [
+                  "Simulation",
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "AIR",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2025-03-05",
+                "short_description": "Summer stretches on endlessly. Beneath the vast blue sky. Beneath the air in which she awaits— AIR, the second game released by visual novel studio Key, is now available on Steam! Now featuring the side story novel, &quot;First Sky Chapter&quot; and full voice support!",
+                "similarity": 0.8416543006896973,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 1680000,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1680000/header.jpg?t=1755892946",
+                "genres": [
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "Rewrite+",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2021-12-17",
+                "short_description": "In this city built upon the ideal coexistence of civilization and the environment, Tennouji Kotarou spends his days with his friends, Kanbe Kotori and Yoshino Haruhiko. In this peaceful city, a tumultuous event shakes the foundations of Kazamatsuri once a year.",
+                "similarity": 0.8279455900192261,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              },
+              {
+                "appid": 3104270,
+                "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3104270/header.jpg?t=1749691257",
+                "genres": [
+                  "Casual",
+                  "Adventure"
+                ],
+                "is_free": false,
+                "name": "KANADE",
+                "negative_reviews": 0,
+                "positive_reviews": 0,
+                "price": "加载中...",
+                "release_date": "2025-06-11",
+                "short_description": "A visual novel about becoming lovers with Kanade—a half-human, half-alien girl. Enjoy a tender relationship with Kanade and witness how love blossoms into a song that saves the world.",
+                "similarity": 0.8361165523529053,
+                "total_reviews": 0,
+                "user_score_label": null,
+                "user_score_percentage": 0.0
+              }
+            ],
+            "total": 100,
+            "total_pages": 9
+          }
+        }
+      ],
+      "timing_note": "实际发送顺序：第 1 个请求正常完成后立即连续发送第 2–9 个请求（均在 1 秒间隔限流窗口内，逐次返回 429）；第 9 个请求返回后等待 1.2 秒发送第 10 个请求；第 10 个请求返回后等待 1.3 秒发送第 11 个请求；随后按脚本等待 5 秒冷却窗口到期（第 12 个请求约在第 10 个请求后 5.2 秒发送）。每个请求的实际状态、耗时和响应体见 requests。",
+      "observations": {
+        "fifth_second_rule_message_seen": true,
+        "fifth_second_rule_request_indexes": [
+          10
+        ],
+        "cooldown_enforced_message_seen": true,
+        "cooldown_request_indexes": [
+          11
+        ],
+        "note": "第 1 个和第 12 个请求为 200；第 2–9 个请求为 1 秒间隔限流的 429（“请1s后重试”）；第 10 个请求出现“请求过于频繁，请5s后重试”，触发并设置 5 秒冷却；第 11 个请求出现“请求过于频繁，请4s后重试”，说明冷却仍在生效；第 12 个请求在冷却结束后恢复 200。",
+        "rapid_interval_429_indexes": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cooldown_429_indexes": [
+          11
+        ]
+      }
+    }
+  },
+  "pagination": {
+    "category": "romance",
+    "payload_base": {
+      "games": [
+        {
+          "appid": 324160,
+          "weight": 0.7
+        },
+        {
+          "appid": 1144400,
+          "weight": 0.3
+        }
+      ],
+      "per_page": 12
+    },
+    "page1": {
+      "request": {
+        "method": "POST",
+        "url": "http://172.18.20.118:5001/api/recommend",
+        "json": {
+          "games": [
+            {
+              "appid": 324160,
+              "weight": 0.7
+            },
+            {
+              "appid": 1144400,
+              "weight": 0.3
+            }
+          ],
+          "per_page": 12,
+          "page": 1
+        }
+      },
+      "status": 200,
+      "latency_ms": 533.5,
+      "response": {
+        "page": 1,
+        "per_page": 12,
+        "recommendations": [
+          {
+            "appid": 1230140,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/header.jpg?t=1736225576",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "ATRI -My Dear Moments-",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2020-06-18",
+            "short_description": "&quot;As the world sank, I found you.&quot; In the near future, a sudden and unexplained sea rise has left much of human civilization underwater. In a little town slowly being enveloped by the ocean, an unforgettable summer is about to begin for a boy and a mysterious robot girl...",
+            "similarity": 0.8572566509246826,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1829980,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1829980/77ebfe9ad2a36c9d9c27c3cfa2832250295fd85e/header.jpg?t=1752127870",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Café Stella and the Reaper's Butterflies",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2022-03-25",
+            "short_description": "Takamine Kousei was living a carefree college life until, one day, he tragically died in an accident. But then, the bizarre happened: Takamine Kousei opened his eyes again. And what's more, when he woke up, it was the morning of the very day, he had died.",
+            "similarity": 0.8739588856697083,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2786680,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2786680/header.jpg?t=1756116902",
+            "genres": [
+              "Strategy",
+              "Simulation",
+              "Indie",
+              "Adventure",
+              "RPG"
+            ],
+            "is_free": false,
+            "name": "Knowledge, or know Lady",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2024-03-28",
+            "short_description": "You, the &quot;sole male student&quot; at a women's university, are about to embark on a sweet and laughter-filled campus love journey from a first-person perspective! How will you resist the temptations of the beauties and create your own legend in this girls' school?",
+            "similarity": 0.8535295724868774,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 897220,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/897220/header.jpg?t=1732683225",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Summer Pockets",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2020-02-05",
+            "short_description": "From the creators of Angel Beats! and CLANNAD, Key, comes their latest emotional, award-winning journey. Follow protagonist Takahara Hairi as he travels to the secluded island Torishirojima, where he rediscovers what it means to enjoy summer vacation.",
+            "similarity": 0.8650333285331726,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2399220,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399220/51723d97e4699bb656d2b82095a9aaf19c0ac81e/header.jpg?t=1754042988",
+            "genres": [
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "NUKITASHI",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2023-06-23",
+            "short_description": "Seiran Island. Even here in paradise, there are those who work in the shadows to bring it down... Confront the tyranny of a twisted system in this long-awaited visual novel adventure.",
+            "similarity": 0.8689569234848022,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2614070,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2614070/header.jpg?t=1754042989",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "NUKITASHI 2",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2024-02-15",
+            "short_description": "A new battle begins for Junnosuke—backed by the FS Big Three! “This is what it truly means for the minority to get vengeance.”",
+            "similarity": 0.8731809854507446,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 615530,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/615530/header.jpg?t=1748442614",
+            "genres": [
+              "Indie",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Love, Money, Rock'n'Roll",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2022-08-04",
+            "short_description": "Love, Money, Rock'n'Roll: the romanticism of the Eighties, mystery and intrigues, betrayal and sacrifice, hatred and passion — all this and more in the new game from the creators of the legendary visual novel Everlasting Summer!",
+            "similarity": 0.8564823865890503,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1277930,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1277930/header.jpg?t=1752127901",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Riddle Joker",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2020-12-18",
+            "short_description": "For decades, superpowers and psychic abilities were thought to be mere science fiction, but the discovery of a certain particle called the &quot;Astron&quot; at the end of the 20th century proved to the world that these wondrous phenomena were real.",
+            "similarity": 0.8470629453659058,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1156990,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1156990/header.jpg?t=1743423069",
+            "genres": [
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Return to Shironagasu Island",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2020-03-02",
+            "short_description": "A mystery adventure game and visual novel set on solitary Shironagasu Island. Discover its secrets, solve its mysteries, and escape from the ominous island!",
+            "similarity": 0.8553774952888489,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 583090,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/583090/header.jpg?t=1732731242",
+            "genres": [
+              "Indie",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "SeaBed",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2017-12-19",
+            "short_description": "SeaBed is a yuri-themed mystery visual novel told through the perspectives of three separate characters: Sachiko, Takako and Narasaki.",
+            "similarity": 0.8759614825248718,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 589530,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/589530/header.jpg?t=1730839650",
+            "genres": [
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Hakuoki: Kyoto Winds",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2017-08-24",
+            "short_description": "Romance 12 handsome warriors and the samurai of the Shinsengumi, uncover their dark secrets, and conquer your demons in this historical fantasy visual novel! Your narrative choices unlock multiple branching storylines and 30 different endings!",
+            "similarity": 0.8543699979782104,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2258770,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2258770/header.jpg?t=1737508970",
+            "genres": [
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "The Shell Part I: Inferno",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2023-07-27",
+            "short_description": "Unravel a string of gruesome murders terrorizing Tokyo in this mystery-thriller visual novel. The secrets of a case from six years prior may just be the key to the current unending cycle of tragedy—and the thing that cracks this woeful world’s shell may be one girl’s smile.",
+            "similarity": 0.8630337715148926,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          }
+        ],
+        "total": 100,
+        "total_pages": 9
+      }
+    },
+    "page2": {
+      "request": {
+        "method": "POST",
+        "url": "http://172.18.20.118:5001/api/recommend",
+        "json": {
+          "games": [
+            {
+              "appid": 324160,
+              "weight": 0.7
+            },
+            {
+              "appid": 1144400,
+              "weight": 0.3
+            }
+          ],
+          "per_page": 12,
+          "page": 2
+        }
+      },
+      "status": 200,
+      "latency_ms": 532.6,
+      "response": {
+        "page": 2,
+        "per_page": 12,
+        "recommendations": [
+          {
+            "appid": 635940,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/635940/header.jpg?t=1732683318",
+            "genres": [
+              "Simulation",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Little Busters! English Edition",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2017-11-01",
+            "short_description": "Capturing the hearts of countless fans since 2007, Little Busters! is an emotional visual novel from Key, the minds behind Angel Beats! and CLANNAD. This special English release supports touch controls and dynamic switching between English and Japanese text, and is in HD for the first time on PC.",
+            "similarity": 0.864224910736084,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2734450,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2734450/header.jpg?t=1756392780",
+            "genres": [
+              "Simulation",
+              "Indie",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Folie Fatale",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2024-05-30",
+            "short_description": "All capture targets are mentally &quot;Jirai&quot;(landmine)!? Meet these eccentric boys, reveal the truth beneath in this Psycho-love-horror VN!",
+            "similarity": 0.8455721735954285,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1950570,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1950570/header.jpg?t=1729598684",
+            "genres": [
+              "Indie",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Tales from Toyotoki: Arrival of the Witch (The witch of the Ihanashi)",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2022-08-19",
+            "short_description": "The English version of the heartwarming story that was highly acclaimed in Japan. Enjoy the meticulously crafted narrative. Set in Okinawa, Japan, it is also a story that unravels the mysteries hidden within its history and fantasy.",
+            "similarity": 0.86844801902771,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1277940,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1277940/header.jpg?t=1672207780",
+            "genres": [
+              "Simulation",
+              "Casual"
+            ],
+            "is_free": false,
+            "name": "Kinkoi: Golden Loveriche",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2021-06-11",
+            "short_description": "Kinkoi: Golden Loveriche is a Japanese-style visual novel produced by Saga Planets, a Japanese developer of romance VNs. The game won numerous awards in the year of its release in Japan for its art, music, characters, and story.",
+            "similarity": 0.8521357774734497,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 3418570,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3418570/3ecfde9ce2b88e00514a2986a5e8b8fc91b37420/header.jpg?t=1756793980",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Summer Pockets REFLECTION BLUE",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-06-27",
+            "short_description": "No matter how much times passes... I remember that blue, blue summer. Summer Pockets, the midsummer story brought to you by Key, has been powered-up with even more to play, including new heroines and routes, in Summer Pockets REFLECTION BLUE, now available on Steam!",
+            "similarity": 0.8590937256813049,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2983250,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2983250/header.jpg?t=1742186875",
+            "genres": [
+              "Simulation",
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "AIR",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-03-05",
+            "short_description": "Summer stretches on endlessly. Beneath the vast blue sky. Beneath the air in which she awaits— AIR, the second game released by visual novel studio Key, is now available on Steam! Now featuring the side story novel, &quot;First Sky Chapter&quot; and full voice support!",
+            "similarity": 0.8678494691848755,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2458490,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2458490/956bcf4612fc3d9f9dbbd0c6072f57440442721d/header.jpg?t=1753259280",
+            "genres": [
+              "Simulation"
+            ],
+            "is_free": false,
+            "name": "A Shinobi's Fate",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2023-12-18",
+            "short_description": "You have captured Ayame, the enemy's top shinobi! Use all the tools at your disposal to, tease and get intimate with this feisty maiden!",
+            "similarity": 0.8397299647331238,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 1680000,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1680000/header.jpg?t=1755892946",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "Rewrite+",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2021-12-17",
+            "short_description": "In this city built upon the ideal coexistence of civilization and the environment, Tennouji Kotarou spends his days with his friends, Kanbe Kotori and Yoshino Haruhiko. In this peaceful city, a tumultuous event shakes the foundations of Kazamatsuri once a year.",
+            "similarity": 0.8500063419342041,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 3104270,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3104270/header.jpg?t=1749691257",
+            "genres": [
+              "Casual",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "KANADE",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-06-11",
+            "short_description": "A visual novel about becoming lovers with Kanade—a half-human, half-alien girl. Enjoy a tender relationship with Kanade and witness how love blossoms into a song that saves the world.",
+            "similarity": 0.8616092801094055,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 3149980,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3149980/d92a4165f1011c2877ef80fa1da5baf61682d4d7/header.jpg?t=1756119615",
+            "genres": [
+              "Simulation",
+              "RPG"
+            ],
+            "is_free": false,
+            "name": "Love n Life: Happy Student",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-07-18",
+            "short_description": "Love n Life: Happy Student, a unique dating sim, incorporates inventory management for the first time. As a top-scoring third-year student, you are chosen to join the most prestigious college, where you’ll meet gorgeous ladies. Discover intriguing personalities and the school’s mysteries.",
+            "similarity": 0.8406180739402771,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 3380520,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3380520/6a469f6e06d6930d26950364fe506883937e6c33/header.jpg?t=1753974535",
+            "genres": [
+              "Simulation",
+              "Adventure"
+            ],
+            "is_free": false,
+            "name": "ToHeart",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2025-06-25",
+            "short_description": "The late-’90s landmark visual novel from AQUAPLUS is back and fully remastered with 3D scenes and animations, full HD resolution, the choice between the original cast or all-new voiceovers, and international translations for the first time ever!",
+            "similarity": 0.8526713848114014,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          },
+          {
+            "appid": 2322560,
+            "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322560/header.jpg?t=1752212014",
+            "genres": [
+              "Strategy",
+              "Simulation",
+              "Indie",
+              "Adventure",
+              "RPG"
+            ],
+            "is_free": false,
+            "name": "Love Is All Around",
+            "negative_reviews": 0,
+            "positive_reviews": 0,
+            "price": "加载中...",
+            "release_date": "2023-10-17",
+            "short_description": "The player becomes Gu Yi, uses the first-person perspective to immerse himself in meeting six beauties, and embarks on a joyful and sweet love journey with them. Six girls that are charming, innocent, intelligent, wild, sexy, glamorous, who will go to the end with you is up to you to decide.",
+            "similarity": 0.6693593263626099,
+            "total_reviews": 0,
+            "user_score_label": null,
+            "user_score_percentage": 0.0
+          }
+        ],
+        "total": 100,
+        "total_pages": 9
+      }
+    },
+    "wait_between_requests_s": 1.3,
+    "total": 100,
+    "total_pages_page1": 9,
+    "total_pages_page2": 9,
+    "per_page": 12,
+    "page1_appids": [
+      1230140,
+      1829980,
+      2786680,
+      897220,
+      2399220,
+      2614070,
+      615530,
+      1277930,
+      1156990,
+      583090,
+      589530,
+      2258770
+    ],
+    "page2_appids": [
+      635940,
+      2734450,
+      1950570,
+      1277940,
+      3418570,
+      2983250,
+      2458490,
+      1680000,
+      3104270,
+      3149980,
+      3380520,
+      2322560
+    ],
+    "page1_count": 12,
+    "page2_count": 12,
+    "overlap_count": 0,
+    "overlap_appids": [],
+    "raw_files": {
+      "page1": "data/raw/pagination_romance_page1.json",
+      "page2": "data/raw/pagination_romance_page2.json",
+      "meta": "data/raw/pagination_romance.meta.json"
+    }
+  },
+  "latency_ms": {
+    "recommend": [
+      536.7,
+      550.5,
+      540.2,
+      580.1,
+      541.3,
+      529.6
+    ],
+    "details": [
+      8.5,
+      6.4,
+      7513.8,
+      18336.5,
+      25540.2,
+      26585.0
+    ],
+    "note": "由客户端 time.perf_counter() 统计的完整 HTTP 往返耗时（毫秒，含服务器计算与传输）。recommend 为六组主请求（每组一次，page=1, per_page=12）；details 为每组第一页 12 个 appid 的批量详情请求。不含分页与限流验证请求的耗时；这些单独记录在 rate_limit / pagination 各请求的 latency_ms 字段中。",
+    "recommend_stats": {
+      "count": 6,
+      "min_ms": 529.6,
+      "max_ms": 580.1,
+      "mean_ms": 546.4,
+      "median_ms": 540.8
+    },
+    "details_stats": {
+      "count": 6,
+      "min_ms": 6.4,
+      "max_ms": 26585.0,
+      "mean_ms": 12998.4,
+      "median_ms": 12925.1
+    }
+  },
+  "raw_dir": "data/raw",
+  "raw_files": {
+    "romance_inputs": "data/raw/romance_inputs.json",
+    "romance_recommend_page1": "data/raw/romance_recommend_page1.json",
+    "romance_details": "data/raw/romance_details.json",
+    "horror_inputs": "data/raw/horror_inputs.json",
+    "horror_recommend_page1": "data/raw/horror_recommend_page1.json",
+    "horror_details": "data/raw/horror_details.json",
+    "management_inputs": "data/raw/management_inputs.json",
+    "management_recommend_page1": "data/raw/management_recommend_page1.json",
+    "management_details": "data/raw/management_details.json",
+    "survival_inputs": "data/raw/survival_inputs.json",
+    "survival_recommend_page1": "data/raw/survival_recommend_page1.json",
+    "survival_details": "data/raw/survival_details.json",
+    "actionrpg_inputs": "data/raw/actionrpg_inputs.json",
+    "actionrpg_recommend_page1": "data/raw/actionrpg_recommend_page1.json",
+    "actionrpg_details": "data/raw/actionrpg_details.json",
+    "deckbuilder_inputs": "data/raw/deckbuilder_inputs.json",
+    "deckbuilder_recommend_page1": "data/raw/deckbuilder_recommend_page1.json",
+    "deckbuilder_details": "data/raw/deckbuilder_details.json",
+    "rate_limit_first": "data/raw/rate_limit_first.json",
+    "rate_limit_immediate_second": "data/raw/rate_limit_immediate_second.json",
+    "rate_limit_after_wait": "data/raw/rate_limit_after_wait.json",
+    "rate_limit_burst": "data/raw/rate_limit_burst.json",
+    "pagination_romance_page1": "data/raw/pagination_romance_page1.json",
+    "pagination_romance_page2": "data/raw/pagination_romance_page2.json"
+  }
+}

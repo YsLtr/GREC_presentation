@@ -1,0 +1,1579 @@
+<html lang="zh-cn" data-utags="172.18.20.118:5001" data-utags-visited="2" class=" efzpmaiez idc0_350"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <title>Steam游戏推荐系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #1b2838;
+            color: #c7d5e0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* 左侧区域 - 游戏选择 */
+        .left-panel {
+            width: 400px;
+            background-color: #171a21;
+            padding: 20px;
+            border-right: 1px solid #316282;
+            overflow-y: auto;
+        }
+        
+        .right-panel {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        h2 {
+            margin-bottom: 15px;
+            color: #ffffff;
+            font-size: 18px;
+        }
+        
+        /* 搜索区域 */
+        .search-section {
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 10px;
+            background-color: #316282;
+            border: 1px solid #66c0f4;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+        
+        .search-input::placeholder {
+            color: #a0c8f0;
+        }
+        
+        .search-results {
+            margin-top: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            background-color: #1a232d;
+            border: 1px solid #316282;
+            border-radius: 4px;
+        }
+        
+        .search-result-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #316282;
+        }
+        
+        .search-result-item:hover {
+            background-color: #2a475e;
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* 已选游戏区域 */
+        .selected-games {
+            margin-bottom: 20px;
+        }
+        
+        .selected-game-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: #1a232d;
+            border: 1px solid #316282;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .game-info {
+            flex: 1;
+        }
+        
+        .game-name {
+            font-weight: bold;
+            color: #ffffff;
+        }
+        
+        .weight-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .weight-slider {
+            width: 100px;
+        }
+        
+        .weight-value {
+            width: 40px;
+            text-align: center;
+            color: #66c0f4;
+            font-weight: bold;
+        }
+        
+        .remove-btn {
+            background-color: #660000;
+            color: #ffffff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .remove-btn:hover {
+            background-color: #990000;
+        }
+        
+        /* 控制按钮 */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: #66c0f4;
+            color: #000000;
+        }
+        
+        .btn-primary:hover {
+            background-color: #88d1f2;
+        }
+        
+        .btn-secondary {
+            background-color: #316282;
+            color: #ffffff;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #4b7998;
+        }
+        
+        /* 右侧表格区域 */
+        .results-section {
+            margin-top: 20px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #66c0f4;
+        }
+        
+        .game-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            table-layout: fixed;
+        }
+        
+        .game-table th {
+            background-color: #171a21;
+            color: #66c0f4;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #316282;
+            white-space: nowrap;
+        }
+        
+        .game-table td {
+            padding: 15px;
+            border-bottom: 1px solid #316282;
+            vertical-align: top;
+        }
+        
+        /* 设置列宽 */
+        .game-table th:nth-child(1),
+        .game-table td:nth-child(1) {
+            width: 100px;
+            text-align: center;
+        }
+        
+        .game-table th:nth-child(2),
+        .game-table td:nth-child(2) {
+            width: 150px;
+        }
+        
+        .game-table th:nth-child(3),
+        .game-table td:nth-child(3) {
+            width: 100px;
+        }
+        
+        .game-table th:nth-child(4),
+        .game-table td:nth-child(4) {
+            width: 120px;
+        }
+        
+        .game-table th:nth-child(5),
+        .game-table td:nth-child(5) {
+            width: 150px;
+        }
+        
+        .game-table th:nth-child(6),
+        .game-table td:nth-child(6) {
+            width: auto;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* 调整封面图片大小 */
+        .game-cover {
+            width: 80px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        /* 调整游戏名称链接样式 */
+        .game-title a {
+            color: #66c0f4 !important;
+            text-decoration: none;
+        }
+        
+        .game-title a:hover {
+            text-decoration: underline;
+        }
+        
+        .game-table tr:hover {
+            background-color: #1a232d;
+        }
+        
+        .game-cover {
+            width: 80px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .game-title {
+            font-weight: bold;
+            color: #ffffff;
+        }
+        
+        .similarity {
+            color: #66c0f4;
+            font-weight: bold;
+        }
+        
+        .free-game {
+            color: #4caf50;
+        }
+        
+        .paid-game {
+            color: #ff9800;
+        }
+        
+        /* 评分 */
+        .metacritic-score {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .score-high {
+            background-color: #4caf50;
+            color: #ffffff;
+        }
+        
+        .score-medium {
+            background-color: #ff9800;
+            color: #ffffff;
+        }
+        
+        .score-low {
+            background-color: #f44336;
+            color: #ffffff;
+        }
+        
+        /* 推荐结果容器样式 */
+        .recommendations-container {
+            margin-top: 20px;
+        }
+        
+        /* 瀑布流网格样式 */
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* 游戏卡片样式 */
+        .game-card {
+            background-color: #1a232d;
+            border: 1px solid #316282;
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            border-color: #66c0f4;
+        }
+        
+        /* 加载更多样式 */
+        .loading-more, .loading-complete {
+            text-align: center;
+            padding: 20px;
+            color: #66c0f4;
+            font-size: 14px;
+        }
+        
+        .loading-complete {
+            color: #999;
+        }
+        
+        /* 游戏封面样式 */
+        .game-card-cover {
+            width: 100%;
+            height: 168px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid #316282;
+        }
+        
+        /* 游戏信息样式 */
+        .game-card-info {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 游戏名称样式 */
+        .game-card-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 6px;
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        /* 游戏链接样式 */
+        .game-card-title a {
+            color: #66c0f4 !important;
+            text-decoration: none;
+        }
+        
+        .game-card-title a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 游戏元信息样式 */
+        .game-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        /* 游戏分类样式 */
+        .game-card-genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .game-card-genre {
+            background-color: #171a21;
+            color: #c7d5e0;
+            padding: 2px 6px;
+            border-radius: 0;
+            font-size: 11px;
+            border: 1px solid #316282;
+        }
+        
+        /* 相似度进度条样式 */
+        .similarity-container {
+            margin-bottom: 10px;
+        }
+        
+        .similarity-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 4px;
+            color: #999;
+        }
+        
+        .similarity-bar {
+            width: 100%;
+            height: 6px;
+            background-color: #2a475e;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .similarity-progress {
+            height: 100%;
+            background-color: #66c0f4;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        /* 游戏价格和评分样式 */
+        .game-card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px solid #2a475e;
+        }
+        
+        /* 价格样式 */
+        .game-card-price {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .free-game {
+            color: #4caf50;
+        }
+        
+        .paid-game {
+            color: #ff9800;
+        }
+        
+        /* 用户评分样式 */
+        .user-score-label {
+            padding: 2px 6px;
+            border-radius: 0;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        /* 用户评分数量样式 */
+        .user-score-count {
+            font-size: 11px;
+            color: #888;
+            margin-left: 4px;
+        }
+        
+        /* 用户评分容器样式 */
+        .user-score-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .score-overwhelmingly-positive {
+            background-color: #4caf50;
+            color: #ffffff;
+        }
+        
+        .score-very-positive {
+            background-color: #689f38;
+            color: #ffffff;
+        }
+        
+        .score-mostly-positive {
+            background-color: #8bc34a;
+            color: #ffffff;
+        }
+        
+        .score-mixed {
+            background-color: #ff9800;
+            color: #ffffff;
+        }
+        
+        .score-mostly-negative {
+            background-color: #ff5722;
+            color: #ffffff;
+        }
+        
+        .score-overwhelmingly-negative {
+            background-color: #f44336;
+            color: #ffffff;
+        }
+        
+        .score-no-reviews {
+            background-color: #607d8b;
+            color: #ffffff;
+        }
+        
+        /* 游戏描述样式 */
+        .game-card-description {
+            font-size: 12px;
+            color: #bbb;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #316282;
+            }
+            
+            .recommendations-container {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .game-card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
+<style id="swal-pub-style">.swal2-popup.swal2-toast{flex-direction:column;align-items:stretch;width:auto;padding:1.25em;overflow-y:hidden;background:#fff;box-shadow:0 0 .625em #d9d9d9}.swal2-popup.swal2-toast .swal2-header{flex-direction:row;padding:0}.swal2-popup.swal2-toast .swal2-title{flex-grow:1;justify-content:flex-start;margin:0 .625em;font-size:1em}.swal2-popup.swal2-toast .swal2-loading{justify-content:center}.swal2-popup.swal2-toast .swal2-input{height:2em;margin:.3125em auto;font-size:1em}.swal2-popup.swal2-toast .swal2-validation-message{font-size:1em}.swal2-popup.swal2-toast .swal2-footer{margin:.5em 0 0;padding:.5em 0 0;font-size:.8em}.swal2-popup.swal2-toast .swal2-close{position:static;width:.8em;height:.8em;line-height:.8}.swal2-popup.swal2-toast .swal2-content{justify-content:flex-start;margin:0 .625em;padding:0;font-size:1em;text-align:initial}.swal2-popup.swal2-toast .swal2-html-container{padding:.625em 0 0}.swal2-popup.swal2-toast .swal2-html-container:empty{padding:0}.swal2-popup.swal2-toast .swal2-icon{width:2em;min-width:2em;height:2em;margin:0 .5em 0 0}.swal2-popup.swal2-toast .swal2-icon .swal2-icon-content{display:flex;align-items:center;font-size:1.8em;font-weight:700}@media all and (-ms-high-contrast:none),(-ms-high-contrast:active){.swal2-popup.swal2-toast .swal2-icon .swal2-icon-content{font-size:.25em}}.swal2-popup.swal2-toast .swal2-icon.swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line]{top:.875em;width:1.375em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=left]{left:.3125em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=right]{right:.3125em}.swal2-popup.swal2-toast .swal2-actions{flex:1;flex-basis:auto!important;align-self:stretch;width:auto;height:2.2em;height:auto;margin:0 .3125em;margin-top:.3125em;padding:0}.swal2-popup.swal2-toast .swal2-styled{margin:.125em .3125em;padding:.3125em .625em;font-size:1em}.swal2-popup.swal2-toast .swal2-styled:focus{box-shadow:0 0 0 1px #fff,0 0 0 3px rgba(100,150,200,.5)}.swal2-popup.swal2-toast .swal2-success{border-color:#a5dc86}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line]{position:absolute;width:1.6em;height:3em;transform:rotate(45deg);border-radius:50%}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=left]{top:-.8em;left:-.5em;transform:rotate(-45deg);transform-origin:2em 2em;border-radius:4em 0 0 4em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=right]{top:-.25em;left:.9375em;transform-origin:0 1.5em;border-radius:0 4em 4em 0}.swal2-popup.swal2-toast .swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-popup.swal2-toast .swal2-success .swal2-success-fix{top:0;left:.4375em;width:.4375em;height:2.6875em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line]{height:.3125em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line][class$=tip]{top:1.125em;left:.1875em;width:.75em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line][class$=long]{top:.9375em;right:.1875em;width:1.375em}.swal2-popup.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-tip{-webkit-animation:swal2-toast-animate-success-line-tip .75s;animation:swal2-toast-animate-success-line-tip .75s}.swal2-popup.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-long{-webkit-animation:swal2-toast-animate-success-line-long .75s;animation:swal2-toast-animate-success-line-long .75s}.swal2-popup.swal2-toast.swal2-show{-webkit-animation:swal2-toast-show .5s;animation:swal2-toast-show .5s}.swal2-popup.swal2-toast.swal2-hide{-webkit-animation:swal2-toast-hide .1s forwards;animation:swal2-toast-hide .1s forwards}.swal2-container{display:flex;position:fixed;z-index:1060;top:0;right:0;bottom:0;left:0;flex-direction:row;align-items:center;justify-content:center;padding:.625em;overflow-x:hidden;transition:background-color .1s;-webkit-overflow-scrolling:touch}.swal2-container.swal2-backdrop-show,.swal2-container.swal2-noanimation{background:rgba(0,0,0,.4)}.swal2-container.swal2-backdrop-hide{background:0 0!important}.swal2-container.swal2-top{align-items:flex-start}.swal2-container.swal2-top-left,.swal2-container.swal2-top-start{align-items:flex-start;justify-content:flex-start}.swal2-container.swal2-top-end,.swal2-container.swal2-top-right{align-items:flex-start;justify-content:flex-end}.swal2-container.swal2-center{align-items:center}.swal2-container.swal2-center-left,.swal2-container.swal2-center-start{align-items:center;justify-content:flex-start}.swal2-container.swal2-center-end,.swal2-container.swal2-center-right{align-items:center;justify-content:flex-end}.swal2-container.swal2-bottom{align-items:flex-end}.swal2-container.swal2-bottom-left,.swal2-container.swal2-bottom-start{align-items:flex-end;justify-content:flex-start}.swal2-container.swal2-bottom-end,.swal2-container.swal2-bottom-right{align-items:flex-end;justify-content:flex-end}.swal2-container.swal2-bottom-end>:first-child,.swal2-container.swal2-bottom-left>:first-child,.swal2-container.swal2-bottom-right>:first-child,.swal2-container.swal2-bottom-start>:first-child,.swal2-container.swal2-bottom>:first-child{margin-top:auto}.swal2-container.swal2-grow-fullscreen>.swal2-modal{display:flex!important;flex:1;align-self:stretch;justify-content:center}.swal2-container.swal2-grow-row>.swal2-modal{display:flex!important;flex:1;align-content:center;justify-content:center}.swal2-container.swal2-grow-column{flex:1;flex-direction:column}.swal2-container.swal2-grow-column.swal2-bottom,.swal2-container.swal2-grow-column.swal2-center,.swal2-container.swal2-grow-column.swal2-top{align-items:center}.swal2-container.swal2-grow-column.swal2-bottom-left,.swal2-container.swal2-grow-column.swal2-bottom-start,.swal2-container.swal2-grow-column.swal2-center-left,.swal2-container.swal2-grow-column.swal2-center-start,.swal2-container.swal2-grow-column.swal2-top-left,.swal2-container.swal2-grow-column.swal2-top-start{align-items:flex-start}.swal2-container.swal2-grow-column.swal2-bottom-end,.swal2-container.swal2-grow-column.swal2-bottom-right,.swal2-container.swal2-grow-column.swal2-center-end,.swal2-container.swal2-grow-column.swal2-center-right,.swal2-container.swal2-grow-column.swal2-top-end,.swal2-container.swal2-grow-column.swal2-top-right{align-items:flex-end}.swal2-container.swal2-grow-column>.swal2-modal{display:flex!important;flex:1;align-content:center;justify-content:center}.swal2-container.swal2-no-transition{transition:none!important}.swal2-container:not(.swal2-top):not(.swal2-top-start):not(.swal2-top-end):not(.swal2-top-left):not(.swal2-top-right):not(.swal2-center-start):not(.swal2-center-end):not(.swal2-center-left):not(.swal2-center-right):not(.swal2-bottom):not(.swal2-bottom-start):not(.swal2-bottom-end):not(.swal2-bottom-left):not(.swal2-bottom-right):not(.swal2-grow-fullscreen)>.swal2-modal{margin:auto}@media all and (-ms-high-contrast:none),(-ms-high-contrast:active){.swal2-container .swal2-modal{margin:0!important}}.swal2-popup{display:none;position:relative;box-sizing:border-box;flex-direction:column;justify-content:center;width:32em;max-width:100%;padding:1.25em;border:none;border-radius:5px;background:#fff;font-family:inherit;font-size:1rem}.swal2-popup:focus{outline:0}.swal2-popup.swal2-loading{overflow-y:hidden}.swal2-header{display:flex;flex-direction:column;align-items:center;padding:0 1.8em}.swal2-title{position:relative;max-width:100%;margin:0 0 .4em;padding:0;color:#595959;font-size:1.875em;font-weight:600;text-align:center;text-transform:none;word-wrap:break-word}.swal2-actions{display:flex;z-index:1;box-sizing:border-box;flex-wrap:wrap;align-items:center;justify-content:center;width:100%;margin:1.25em auto 0;padding:0}.swal2-actions:not(.swal2-loading) .swal2-styled[disabled]{opacity:.4}.swal2-actions:not(.swal2-loading) .swal2-styled:hover{background-image:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1))}.swal2-actions:not(.swal2-loading) .swal2-styled:active{background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2))}.swal2-loader{display:none;align-items:center;justify-content:center;width:2.2em;height:2.2em;margin:0 1.875em;-webkit-animation:swal2-rotate-loading 1.5s linear 0s infinite normal;animation:swal2-rotate-loading 1.5s linear 0s infinite normal;border-width:.25em;border-style:solid;border-radius:100%;border-color:#2778c4 transparent #2778c4 transparent}.swal2-styled{margin:.3125em;padding:.625em 1.1em;box-shadow:none;font-weight:500}.swal2-styled:not([disabled]){cursor:pointer}.swal2-styled.swal2-confirm{border:0;border-radius:.25em;background:initial;background-color:#2778c4;color:#fff;font-size:1em}.swal2-styled.swal2-deny{border:0;border-radius:.25em;background:initial;background-color:#d14529;color:#fff;font-size:1em}.swal2-styled.swal2-cancel{border:0;border-radius:.25em;background:initial;background-color:#757575;color:#fff;font-size:1em}.swal2-styled:focus{outline:0;box-shadow:0 0 0 3px rgba(100,150,200,.5)}.swal2-styled::-moz-focus-inner{border:0}.swal2-footer{justify-content:center;margin:1.25em 0 0;padding:1em 0 0;border-top:1px solid #eee;color:#545454;font-size:1em}.swal2-timer-progress-bar-container{position:absolute;right:0;bottom:0;left:0;height:.25em;overflow:hidden;border-bottom-right-radius:5px;border-bottom-left-radius:5px}.swal2-timer-progress-bar{width:100%;height:.25em;background:rgba(0,0,0,.2)}.swal2-image{max-width:100%;margin:1.25em auto}.swal2-close{position:absolute;z-index:2;top:0;right:0;align-items:center;justify-content:center;width:1.2em;height:1.2em;padding:0;overflow:hidden;transition:color .1s ease-out;border:none;border-radius:5px;background:0 0;color:#ccc;font-family:serif;font-size:2.5em;line-height:1.2;cursor:pointer}.swal2-close:hover{transform:none;background:0 0;color:#f27474}.swal2-close:focus{outline:0;box-shadow:inset 0 0 0 3px rgba(100,150,200,.5)}.swal2-close::-moz-focus-inner{border:0}.swal2-content{z-index:1;justify-content:center;margin:0;padding:0 1.6em;color:#545454;font-size:1.125em;font-weight:400;line-height:normal;text-align:center;word-wrap:break-word}.swal2-checkbox,.swal2-file,.swal2-input,.swal2-radio,.swal2-select,.swal2-textarea{margin:1em auto}.swal2-file,.swal2-input,.swal2-textarea{box-sizing:border-box;width:100%;transition:border-color .3s,box-shadow .3s;border:1px solid #d9d9d9;border-radius:.1875em;background:inherit;box-shadow:inset 0 1px 1px rgba(0,0,0,.06);color:inherit;font-size:1.125em}.swal2-file.swal2-inputerror,.swal2-input.swal2-inputerror,.swal2-textarea.swal2-inputerror{border-color:#f27474!important;box-shadow:0 0 2px #f27474!important}.swal2-file:focus,.swal2-input:focus,.swal2-textarea:focus{border:1px solid #b4dbed;outline:0;box-shadow:0 0 0 3px rgba(100,150,200,.5)}.swal2-file::-moz-placeholder,.swal2-input::-moz-placeholder,.swal2-textarea::-moz-placeholder{color:#ccc}.swal2-file:-ms-input-placeholder,.swal2-input:-ms-input-placeholder,.swal2-textarea:-ms-input-placeholder{color:#ccc}.swal2-file::placeholder,.swal2-input::placeholder,.swal2-textarea::placeholder{color:#ccc}.swal2-range{margin:1em auto;background:#fff}.swal2-range input{width:80%}.swal2-range output{width:20%;color:inherit;font-weight:600;text-align:center}.swal2-range input,.swal2-range output{height:2.625em;padding:0;font-size:1.125em;line-height:2.625em}.swal2-input{height:2.625em;padding:0 .75em}.swal2-input[type=number]{max-width:10em}.swal2-file{background:inherit;font-size:1.125em}.swal2-textarea{height:6.75em;padding:.75em}.swal2-select{min-width:50%;max-width:100%;padding:.375em .625em;background:inherit;color:inherit;font-size:1.125em}.swal2-checkbox,.swal2-radio{align-items:center;justify-content:center;background:#fff;color:inherit}.swal2-checkbox label,.swal2-radio label{margin:0 .6em;font-size:1.125em}.swal2-checkbox input,.swal2-radio input{flex-shrink:0;margin:0 .4em}.swal2-input-label{display:flex;justify-content:center;margin:1em auto}.swal2-validation-message{align-items:center;justify-content:center;margin:0 -2.7em;padding:.625em;overflow:hidden;background:#f0f0f0;color:#666;font-size:1em;font-weight:300}.swal2-validation-message::before{content:"!";display:inline-block;width:1.5em;min-width:1.5em;height:1.5em;margin:0 .625em;border-radius:50%;background-color:#f27474;color:#fff;font-weight:600;line-height:1.5em;text-align:center}.swal2-icon{position:relative;box-sizing:content-box;justify-content:center;width:5em;height:5em;margin:1.25em auto 1.875em;border:.25em solid transparent;border-radius:50%;border-color:#000;font-family:inherit;line-height:5em;cursor:default;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.swal2-icon .swal2-icon-content{display:flex;align-items:center;font-size:3.75em}.swal2-icon.swal2-error{border-color:#f27474;color:#f27474}.swal2-icon.swal2-error .swal2-x-mark{position:relative;flex-grow:1}.swal2-icon.swal2-error [class^=swal2-x-mark-line]{display:block;position:absolute;top:2.3125em;width:2.9375em;height:.3125em;border-radius:.125em;background-color:#f27474}.swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=left]{left:1.0625em;transform:rotate(45deg)}.swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=right]{right:1em;transform:rotate(-45deg)}.swal2-icon.swal2-error.swal2-icon-show{-webkit-animation:swal2-animate-error-icon .5s;animation:swal2-animate-error-icon .5s}.swal2-icon.swal2-error.swal2-icon-show .swal2-x-mark{-webkit-animation:swal2-animate-error-x-mark .5s;animation:swal2-animate-error-x-mark .5s}.swal2-icon.swal2-warning{border-color:#facea8;color:#f8bb86}.swal2-icon.swal2-info{border-color:#9de0f6;color:#3fc3ee}.swal2-icon.swal2-question{border-color:#c9dae1;color:#87adbd}.swal2-icon.swal2-success{border-color:#a5dc86;color:#a5dc86}.swal2-icon.swal2-success [class^=swal2-success-circular-line]{position:absolute;width:3.75em;height:7.5em;transform:rotate(45deg);border-radius:50%}.swal2-icon.swal2-success [class^=swal2-success-circular-line][class$=left]{top:-.4375em;left:-2.0635em;transform:rotate(-45deg);transform-origin:3.75em 3.75em;border-radius:7.5em 0 0 7.5em}.swal2-icon.swal2-success [class^=swal2-success-circular-line][class$=right]{top:-.6875em;left:1.875em;transform:rotate(-45deg);transform-origin:0 3.75em;border-radius:0 7.5em 7.5em 0}.swal2-icon.swal2-success .swal2-success-ring{position:absolute;z-index:2;top:-.25em;left:-.25em;box-sizing:content-box;width:100%;height:100%;border:.25em solid rgba(165,220,134,.3);border-radius:50%}.swal2-icon.swal2-success .swal2-success-fix{position:absolute;z-index:1;top:.5em;left:1.625em;width:.4375em;height:5.625em;transform:rotate(-45deg)}.swal2-icon.swal2-success [class^=swal2-success-line]{display:block;position:absolute;z-index:2;height:.3125em;border-radius:.125em;background-color:#a5dc86}.swal2-icon.swal2-success [class^=swal2-success-line][class$=tip]{top:2.875em;left:.8125em;width:1.5625em;transform:rotate(45deg)}.swal2-icon.swal2-success [class^=swal2-success-line][class$=long]{top:2.375em;right:.5em;width:2.9375em;transform:rotate(-45deg)}.swal2-icon.swal2-success.swal2-icon-show .swal2-success-line-tip{-webkit-animation:swal2-animate-success-line-tip .75s;animation:swal2-animate-success-line-tip .75s}.swal2-icon.swal2-success.swal2-icon-show .swal2-success-line-long{-webkit-animation:swal2-animate-success-line-long .75s;animation:swal2-animate-success-line-long .75s}.swal2-icon.swal2-success.swal2-icon-show .swal2-success-circular-line-right{-webkit-animation:swal2-rotate-success-circular-line 4.25s ease-in;animation:swal2-rotate-success-circular-line 4.25s ease-in}.swal2-progress-steps{flex-wrap:wrap;align-items:center;max-width:100%;margin:0 0 1.25em;padding:0;background:inherit;font-weight:600}.swal2-progress-steps li{display:inline-block;position:relative}.swal2-progress-steps .swal2-progress-step{z-index:20;flex-shrink:0;width:2em;height:2em;border-radius:2em;background:#2778c4;color:#fff;line-height:2em;text-align:center}.swal2-progress-steps .swal2-progress-step.swal2-active-progress-step{background:#2778c4}.swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step{background:#add8e6;color:#fff}.swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step-line{background:#add8e6}.swal2-progress-steps .swal2-progress-step-line{z-index:10;flex-shrink:0;width:2.5em;height:.4em;margin:0 -1px;background:#2778c4}[class^=swal2]{-webkit-tap-highlight-color:transparent}.swal2-show{-webkit-animation:swal2-show .3s;animation:swal2-show .3s}.swal2-hide{-webkit-animation:swal2-hide .15s forwards;animation:swal2-hide .15s forwards}.swal2-noanimation{transition:none}.swal2-scrollbar-measure{position:absolute;top:-9999px;width:50px;height:50px;overflow:scroll}.swal2-rtl .swal2-close{right:auto;left:0}.swal2-rtl .swal2-timer-progress-bar{right:0;left:auto}@supports (-ms-accelerator:true){.swal2-range input{width:100%!important}.swal2-range output{display:none}}@media all and (-ms-high-contrast:none),(-ms-high-contrast:active){.swal2-range input{width:100%!important}.swal2-range output{display:none}}@-webkit-keyframes swal2-toast-show{0%{transform:translateY(-.625em) rotateZ(2deg)}33%{transform:translateY(0) rotateZ(-2deg)}66%{transform:translateY(.3125em) rotateZ(2deg)}100%{transform:translateY(0) rotateZ(0)}}@keyframes swal2-toast-show{0%{transform:translateY(-.625em) rotateZ(2deg)}33%{transform:translateY(0) rotateZ(-2deg)}66%{transform:translateY(.3125em) rotateZ(2deg)}100%{transform:translateY(0) rotateZ(0)}}@-webkit-keyframes swal2-toast-hide{100%{transform:rotateZ(1deg);opacity:0}}@keyframes swal2-toast-hide{100%{transform:rotateZ(1deg);opacity:0}}@-webkit-keyframes swal2-toast-animate-success-line-tip{0%{top:.5625em;left:.0625em;width:0}54%{top:.125em;left:.125em;width:0}70%{top:.625em;left:-.25em;width:1.625em}84%{top:1.0625em;left:.75em;width:.5em}100%{top:1.125em;left:.1875em;width:.75em}}@keyframes swal2-toast-animate-success-line-tip{0%{top:.5625em;left:.0625em;width:0}54%{top:.125em;left:.125em;width:0}70%{top:.625em;left:-.25em;width:1.625em}84%{top:1.0625em;left:.75em;width:.5em}100%{top:1.125em;left:.1875em;width:.75em}}@-webkit-keyframes swal2-toast-animate-success-line-long{0%{top:1.625em;right:1.375em;width:0}65%{top:1.25em;right:.9375em;width:0}84%{top:.9375em;right:0;width:1.125em}100%{top:.9375em;right:.1875em;width:1.375em}}@keyframes swal2-toast-animate-success-line-long{0%{top:1.625em;right:1.375em;width:0}65%{top:1.25em;right:.9375em;width:0}84%{top:.9375em;right:0;width:1.125em}100%{top:.9375em;right:.1875em;width:1.375em}}@-webkit-keyframes swal2-show{0%{transform:scale(.7)}45%{transform:scale(1.05)}80%{transform:scale(.95)}100%{transform:scale(1)}}@keyframes swal2-show{0%{transform:scale(.7)}45%{transform:scale(1.05)}80%{transform:scale(.95)}100%{transform:scale(1)}}@-webkit-keyframes swal2-hide{0%{transform:scale(1);opacity:1}100%{transform:scale(.5);opacity:0}}@keyframes swal2-hide{0%{transform:scale(1);opacity:1}100%{transform:scale(.5);opacity:0}}@-webkit-keyframes swal2-animate-success-line-tip{0%{top:1.1875em;left:.0625em;width:0}54%{top:1.0625em;left:.125em;width:0}70%{top:2.1875em;left:-.375em;width:3.125em}84%{top:3em;left:1.3125em;width:1.0625em}100%{top:2.8125em;left:.8125em;width:1.5625em}}@keyframes swal2-animate-success-line-tip{0%{top:1.1875em;left:.0625em;width:0}54%{top:1.0625em;left:.125em;width:0}70%{top:2.1875em;left:-.375em;width:3.125em}84%{top:3em;left:1.3125em;width:1.0625em}100%{top:2.8125em;left:.8125em;width:1.5625em}}@-webkit-keyframes swal2-animate-success-line-long{0%{top:3.375em;right:2.875em;width:0}65%{top:3.375em;right:2.875em;width:0}84%{top:2.1875em;right:0;width:3.4375em}100%{top:2.375em;right:.5em;width:2.9375em}}@keyframes swal2-animate-success-line-long{0%{top:3.375em;right:2.875em;width:0}65%{top:3.375em;right:2.875em;width:0}84%{top:2.1875em;right:0;width:3.4375em}100%{top:2.375em;right:.5em;width:2.9375em}}@-webkit-keyframes swal2-rotate-success-circular-line{0%{transform:rotate(-45deg)}5%{transform:rotate(-45deg)}12%{transform:rotate(-405deg)}100%{transform:rotate(-405deg)}}@keyframes swal2-rotate-success-circular-line{0%{transform:rotate(-45deg)}5%{transform:rotate(-45deg)}12%{transform:rotate(-405deg)}100%{transform:rotate(-405deg)}}@-webkit-keyframes swal2-animate-error-x-mark{0%{margin-top:1.625em;transform:scale(.4);opacity:0}50%{margin-top:1.625em;transform:scale(.4);opacity:0}80%{margin-top:-.375em;transform:scale(1.15)}100%{margin-top:0;transform:scale(1);opacity:1}}@keyframes swal2-animate-error-x-mark{0%{margin-top:1.625em;transform:scale(.4);opacity:0}50%{margin-top:1.625em;transform:scale(.4);opacity:0}80%{margin-top:-.375em;transform:scale(1.15)}100%{margin-top:0;transform:scale(1);opacity:1}}@-webkit-keyframes swal2-animate-error-icon{0%{transform:rotateX(100deg);opacity:0}100%{transform:rotateX(0);opacity:1}}@keyframes swal2-animate-error-icon{0%{transform:rotateX(100deg);opacity:0}100%{transform:rotateX(0);opacity:1}}@-webkit-keyframes swal2-rotate-loading{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}@keyframes swal2-rotate-loading{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown){overflow:hidden}body.swal2-height-auto{height:auto!important}body.swal2-no-backdrop .swal2-container{top:auto;right:auto;bottom:auto;left:auto;max-width:calc(100% - .625em * 2);background-color:transparent!important}body.swal2-no-backdrop .swal2-container>.swal2-modal{box-shadow:0 0 10px rgba(0,0,0,.4)}body.swal2-no-backdrop .swal2-container.swal2-top{top:0;left:50%;transform:translateX(-50%)}body.swal2-no-backdrop .swal2-container.swal2-top-left,body.swal2-no-backdrop .swal2-container.swal2-top-start{top:0;left:0}body.swal2-no-backdrop .swal2-container.swal2-top-end,body.swal2-no-backdrop .swal2-container.swal2-top-right{top:0;right:0}body.swal2-no-backdrop .swal2-container.swal2-center{top:50%;left:50%;transform:translate(-50%,-50%)}body.swal2-no-backdrop .swal2-container.swal2-center-left,body.swal2-no-backdrop .swal2-container.swal2-center-start{top:50%;left:0;transform:translateY(-50%)}body.swal2-no-backdrop .swal2-container.swal2-center-end,body.swal2-no-backdrop .swal2-container.swal2-center-right{top:50%;right:0;transform:translateY(-50%)}body.swal2-no-backdrop .swal2-container.swal2-bottom{bottom:0;left:50%;transform:translateX(-50%)}body.swal2-no-backdrop .swal2-container.swal2-bottom-left,body.swal2-no-backdrop .swal2-container.swal2-bottom-start{bottom:0;left:0}body.swal2-no-backdrop .swal2-container.swal2-bottom-end,body.swal2-no-backdrop .swal2-container.swal2-bottom-right{right:0;bottom:0}@media print{body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown){overflow-y:scroll!important}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown)>[aria-hidden=true]{display:none}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown) .swal2-container{position:static!important}}body.swal2-toast-shown .swal2-container{background-color:transparent}body.swal2-toast-shown .swal2-container.swal2-top{top:0;right:auto;bottom:auto;left:50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-top-end,body.swal2-toast-shown .swal2-container.swal2-top-right{top:0;right:0;bottom:auto;left:auto}body.swal2-toast-shown .swal2-container.swal2-top-left,body.swal2-toast-shown .swal2-container.swal2-top-start{top:0;right:auto;bottom:auto;left:0}body.swal2-toast-shown .swal2-container.swal2-center-left,body.swal2-toast-shown .swal2-container.swal2-center-start{top:50%;right:auto;bottom:auto;left:0;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-center{top:50%;right:auto;bottom:auto;left:50%;transform:translate(-50%,-50%)}body.swal2-toast-shown .swal2-container.swal2-center-end,body.swal2-toast-shown .swal2-container.swal2-center-right{top:50%;right:0;bottom:auto;left:auto;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-left,body.swal2-toast-shown .swal2-container.swal2-bottom-start{top:auto;right:auto;bottom:0;left:0}body.swal2-toast-shown .swal2-container.swal2-bottom{top:auto;right:auto;bottom:0;left:50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-end,body.swal2-toast-shown .swal2-container.swal2-bottom-right{top:auto;right:0;bottom:0;left:auto}</style><style id="starpassword-style">
+                .starpassword-container { z-index: 999999!important }
+                .starpassword-popup { font-size: 14px!important }
+                .starpassword-setting-label { display:flex; align-items: center; justify-content: space-between; padding-top: 18px; }
+                .starpassword-select { background: #f3fcff; height: 28px; width: 180px; line-height: 28px; border: 1px solid #9bc0dd; border-radius: 2px;}
+            </style><style type="text/css">.__copy-currency-container{background-color:#4c98f7;border-radius:3px;bottom:0;display:flex;flex-direction:column;left:-150px;position:fixed;transition:all .3s;width:150px;z-index:9999999999}.__copy-currency-container:before{background-color:#4c98f7;border-radius:20px;content:"";cursor:pointer;height:20px;position:absolute;right:-6px;top:calc(50% - 10px);width:20px}.__copy-currency-container:hover{left:0}.__copy-currency-container>.__copy-currency-button{border:1px solid #fff;border-radius:3px;color:#fff!important;cursor:pointer;font-size:12px!important;margin:5px;padding:5px 3px 5px 4px;text-align:center;user-select:none;z-index:9999999999}</style><style id="panai-style">
+                .panai-container { z-index: 99999!important }
+                .panai-popup { font-size: 14px !important }
+                .panai-setting-label { display: flex;align-items: center;justify-content: space-between;padding-top: 20px; }
+                .panai-setting-checkbox { width: 16px;height: 16px; }
+            </style><style id="agent-browser-cli-style">#agent-browser-cli-ind{position:fixed;top:40%;right:0;display:flex;align-items:center;gap:10px;width:218px;height:36px;box-sizing:border-box;padding:0 8px 0 9px;color:white;border-radius:18px 0 0 18px;font-size:11px;font-weight:bold;line-height:36px;z-index:99999;cursor:grab;box-shadow:0 4px 12px rgba(0,0,0,0.22);background:#4CAF50;opacity:.72;overflow:visible;white-space:nowrap;user-select:none;transform:translateX(190px);transition:transform .18s ease,opacity .18s ease;}#agent-browser-cli-ind::after{content:"";position:absolute;inset:0;border-radius:18px 0 0 18px;background:#4CAF50;z-index:-1;}#agent-browser-cli-dot{flex:0 0 auto;width:10px;height:10px;border-radius:999px;background:white;}#agent-browser-cli-label{flex:0 0 auto;max-width:150px;overflow:hidden;}#agent-browser-cli-ind[data-expanded="1"]{opacity:.92;transform:translateX(0);}#agent-browser-cli-ind[data-dragging="1"]{cursor:grabbing;transition:none;}#agent-browser-cli-close{position:relative;flex:0 0 auto;width:20px;height:20px;border-radius:999px;line-height:18px;text-align:center;font-size:15px;font-weight:bold;background:#1f7a33;color:white;opacity:0;pointer-events:none;cursor:pointer;}#agent-browser-cli-ind[data-expanded="1"] #agent-browser-cli-close{opacity:1;pointer-events:auto;}#agent-browser-cli-close:hover{background:#145523;}#agent-browser-cli-close::after{content:"本次隐藏";position:absolute;right:0;bottom:28px;padding:4px 7px;border-radius:4px;background:#1f2937;color:white;font-size:12px;font-weight:500;line-height:16px;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;}#agent-browser-cli-close:hover::after{opacity:1;transform:translateY(0);}</style><style data-read-tadpole-react-shadow-css-key="60c5ab16d32980f483cb7253d60ed7086a780b29ec2d1eb37e8cfa987eade8d5">@property --rf-tw-animation-delay{syntax:"*";inherits:false;initial-value:0s}
+@property --rf-tw-animation-direction{syntax:"*";inherits:false;initial-value:normal}
+@property --rf-tw-animation-duration{syntax:"*";inherits:false}
+@property --rf-tw-animation-fill-mode{syntax:"*";inherits:false;initial-value:none}
+@property --rf-tw-animation-iteration-count{syntax:"*";inherits:false;initial-value:1}
+@property --rf-tw-enter-blur{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-enter-opacity{syntax:"*";inherits:false;initial-value:1}
+@property --rf-tw-enter-rotate{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-enter-scale{syntax:"*";inherits:false;initial-value:1}
+@property --rf-tw-enter-translate-x{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-enter-translate-y{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-exit-blur{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-exit-opacity{syntax:"*";inherits:false;initial-value:1}
+@property --rf-tw-exit-rotate{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-exit-scale{syntax:"*";inherits:false;initial-value:1}
+@property --rf-tw-exit-translate-x{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-exit-translate-y{syntax:"*";inherits:false;initial-value:0}
+@property --scroll-fade-t{syntax:"<length-percentage>";inherits:false;initial-value:0}
+@property --scroll-fade-b{syntax:"<length-percentage>";inherits:false;initial-value:0}
+@property --scroll-fade-s{syntax:"<length-percentage>";inherits:false;initial-value:0}
+@property --scroll-fade-e{syntax:"<length-percentage>";inherits:false;initial-value:0}
+@property --scroll-fade-mask{syntax:"*";inherits:false}
+@property --shimmer-angle{syntax:"<angle>";inherits:true;initial-value:20deg}
+@property --shimmer-image{syntax:"*";inherits:false}
+@property --shimmer-text-fill{syntax:"*";inherits:false}
+@property --rf-tw-translate-x{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-translate-y{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-translate-z{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-scale-x{syntax:"*";inherits:false;initial-value:1}
+@property --rf-tw-scale-y{syntax:"*";inherits:false;initial-value:1}
+@property --rf-tw-scale-z{syntax:"*";inherits:false;initial-value:1}
+@property --rf-tw-rotate-x{syntax:"*";inherits:false}
+@property --rf-tw-rotate-y{syntax:"*";inherits:false}
+@property --rf-tw-rotate-z{syntax:"*";inherits:false}
+@property --rf-tw-skew-x{syntax:"*";inherits:false}
+@property --rf-tw-skew-y{syntax:"*";inherits:false}
+@property --rf-tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}
+@property --rf-tw-border-style{syntax:"*";inherits:false;initial-value:solid}
+@property --rf-tw-gradient-position{syntax:"*";inherits:false}
+@property --rf-tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}
+@property --rf-tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}
+@property --rf-tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}
+@property --rf-tw-gradient-stops{syntax:"*";inherits:false}
+@property --rf-tw-gradient-via-stops{syntax:"*";inherits:false}
+@property --rf-tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}
+@property --rf-tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}
+@property --rf-tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}
+@property --rf-tw-leading{syntax:"*";inherits:false}
+@property --rf-tw-font-weight{syntax:"*";inherits:false}
+@property --rf-tw-tracking{syntax:"*";inherits:false}
+@property --rf-tw-ordinal{syntax:"*";inherits:false}
+@property --rf-tw-slashed-zero{syntax:"*";inherits:false}
+@property --rf-tw-numeric-figure{syntax:"*";inherits:false}
+@property --rf-tw-numeric-spacing{syntax:"*";inherits:false}
+@property --rf-tw-numeric-fraction{syntax:"*";inherits:false}
+@property --rf-tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --rf-tw-shadow-color{syntax:"*";inherits:false}
+@property --rf-tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --rf-tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --rf-tw-inset-shadow-color{syntax:"*";inherits:false}
+@property --rf-tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --rf-tw-ring-color{syntax:"*";inherits:false}
+@property --rf-tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --rf-tw-inset-ring-color{syntax:"*";inherits:false}
+@property --rf-tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --rf-tw-ring-inset{syntax:"*";inherits:false}
+@property --rf-tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}
+@property --rf-tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}
+@property --rf-tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --rf-tw-outline-style{syntax:"*";inherits:false;initial-value:solid}
+@property --rf-tw-blur{syntax:"*";inherits:false}
+@property --rf-tw-brightness{syntax:"*";inherits:false}
+@property --rf-tw-contrast{syntax:"*";inherits:false}
+@property --rf-tw-grayscale{syntax:"*";inherits:false}
+@property --rf-tw-hue-rotate{syntax:"*";inherits:false}
+@property --rf-tw-invert{syntax:"*";inherits:false}
+@property --rf-tw-opacity{syntax:"*";inherits:false}
+@property --rf-tw-saturate{syntax:"*";inherits:false}
+@property --rf-tw-sepia{syntax:"*";inherits:false}
+@property --rf-tw-drop-shadow{syntax:"*";inherits:false}
+@property --rf-tw-drop-shadow-color{syntax:"*";inherits:false}
+@property --rf-tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --rf-tw-drop-shadow-size{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-blur{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-brightness{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-contrast{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-grayscale{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-hue-rotate{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-invert{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-opacity{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-saturate{syntax:"*";inherits:false}
+@property --rf-tw-backdrop-sepia{syntax:"*";inherits:false}
+@property --rf-tw-duration{syntax:"*";inherits:false}
+@property --rf-tw-ease{syntax:"*";inherits:false}
+@property --rf-tw-content{syntax:"*";inherits:false;initial-value:""}</style><style wxt-shadow-root-document-styles="5kqzpg1e2us">@property --rf-tw-animation-delay{syntax:"*";inherits:false;initial-value:0s}@property --rf-tw-animation-direction{syntax:"*";inherits:false;initial-value:normal}@property --rf-tw-animation-duration{syntax:"*";inherits:false}@property --rf-tw-animation-fill-mode{syntax:"*";inherits:false;initial-value:none}@property --rf-tw-animation-iteration-count{syntax:"*";inherits:false;initial-value:1}@property --rf-tw-enter-blur{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-enter-opacity{syntax:"*";inherits:false;initial-value:1}@property --rf-tw-enter-rotate{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-enter-scale{syntax:"*";inherits:false;initial-value:1}@property --rf-tw-enter-translate-x{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-enter-translate-y{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-exit-blur{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-exit-opacity{syntax:"*";inherits:false;initial-value:1}@property --rf-tw-exit-rotate{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-exit-scale{syntax:"*";inherits:false;initial-value:1}@property --rf-tw-exit-translate-x{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-exit-translate-y{syntax:"*";inherits:false;initial-value:0}@property --scroll-fade-t{syntax:"<length-percentage>";inherits:false;initial-value:0}@property --scroll-fade-b{syntax:"<length-percentage>";inherits:false;initial-value:0}@property --scroll-fade-s{syntax:"<length-percentage>";inherits:false;initial-value:0}@property --scroll-fade-e{syntax:"<length-percentage>";inherits:false;initial-value:0}@property --scroll-fade-mask{syntax:"*";inherits:false}@property --shimmer-angle{syntax:"<angle>";inherits:true;initial-value:20deg}@property --shimmer-image{syntax:"*";inherits:false}@property --shimmer-text-fill{syntax:"*";inherits:false}@property --rf-tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-scale-x{syntax:"*";inherits:false;initial-value:1}@property --rf-tw-scale-y{syntax:"*";inherits:false;initial-value:1}@property --rf-tw-scale-z{syntax:"*";inherits:false;initial-value:1}@property --rf-tw-rotate-x{syntax:"*";inherits:false}@property --rf-tw-rotate-y{syntax:"*";inherits:false}@property --rf-tw-rotate-z{syntax:"*";inherits:false}@property --rf-tw-skew-x{syntax:"*";inherits:false}@property --rf-tw-skew-y{syntax:"*";inherits:false}@property --rf-tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --rf-tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --rf-tw-gradient-position{syntax:"*";inherits:false}@property --rf-tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --rf-tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --rf-tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --rf-tw-gradient-stops{syntax:"*";inherits:false}@property --rf-tw-gradient-via-stops{syntax:"*";inherits:false}@property --rf-tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --rf-tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --rf-tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --rf-tw-leading{syntax:"*";inherits:false}@property --rf-tw-font-weight{syntax:"*";inherits:false}@property --rf-tw-tracking{syntax:"*";inherits:false}@property --rf-tw-ordinal{syntax:"*";inherits:false}@property --rf-tw-slashed-zero{syntax:"*";inherits:false}@property --rf-tw-numeric-figure{syntax:"*";inherits:false}@property --rf-tw-numeric-spacing{syntax:"*";inherits:false}@property --rf-tw-numeric-fraction{syntax:"*";inherits:false}@property --rf-tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --rf-tw-shadow-color{syntax:"*";inherits:false}@property --rf-tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --rf-tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --rf-tw-inset-shadow-color{syntax:"*";inherits:false}@property --rf-tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --rf-tw-ring-color{syntax:"*";inherits:false}@property --rf-tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --rf-tw-inset-ring-color{syntax:"*";inherits:false}@property --rf-tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --rf-tw-ring-inset{syntax:"*";inherits:false}@property --rf-tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --rf-tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --rf-tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --rf-tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --rf-tw-blur{syntax:"*";inherits:false}@property --rf-tw-brightness{syntax:"*";inherits:false}@property --rf-tw-contrast{syntax:"*";inherits:false}@property --rf-tw-grayscale{syntax:"*";inherits:false}@property --rf-tw-hue-rotate{syntax:"*";inherits:false}@property --rf-tw-invert{syntax:"*";inherits:false}@property --rf-tw-opacity{syntax:"*";inherits:false}@property --rf-tw-saturate{syntax:"*";inherits:false}@property --rf-tw-sepia{syntax:"*";inherits:false}@property --rf-tw-drop-shadow{syntax:"*";inherits:false}@property --rf-tw-drop-shadow-color{syntax:"*";inherits:false}@property --rf-tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --rf-tw-drop-shadow-size{syntax:"*";inherits:false}@property --rf-tw-backdrop-blur{syntax:"*";inherits:false}@property --rf-tw-backdrop-brightness{syntax:"*";inherits:false}@property --rf-tw-backdrop-contrast{syntax:"*";inherits:false}@property --rf-tw-backdrop-grayscale{syntax:"*";inherits:false}@property --rf-tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --rf-tw-backdrop-invert{syntax:"*";inherits:false}@property --rf-tw-backdrop-opacity{syntax:"*";inherits:false}@property --rf-tw-backdrop-saturate{syntax:"*";inherits:false}@property --rf-tw-backdrop-sepia{syntax:"*";inherits:false}@property --rf-tw-duration{syntax:"*";inherits:false}@property --rf-tw-ease{syntax:"*";inherits:false}@property --rf-tw-content{syntax:"*";inherits:false;initial-value:""}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style><style id="capture-hide-ext">#agent-browser-cli-ind,.read-tadpole-react-shadow-host,read-tadpole-selection,.__copy-currency-container{display:none!important}</style></head>
+<body>
+    <div class="container">
+        <!-- 左侧区域 - 游戏选择 -->
+        <div class="left-panel">
+            <h1>Steam游戏推荐系统</h1>
+            
+            <!-- 搜索区域 -->
+            <div class="search-section">
+                <h2>搜索游戏</h2>
+                <input type="text" class="search-input" placeholder="输入游戏名称..." id="game-search">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            
+            <!-- 已选游戏区域 -->
+            <div class="selected-games">
+                <h2>已选游戏</h2>
+                <div id="selected-games-container">
+                    <div class="selected-game-item">
+                        <div class="game-info">
+                            <div class="game-name">Slay the Spire</div>
+                            <small>AppID: 646570</small>
+                        </div>
+                        <div class="weight-control">
+                            <input type="range" class="weight-slider" min="0" max="100" value="70" data-index="0">
+                            <span class="weight-value" data-index="0">70%</span>
+                            <button class="remove-btn" data-index="0">移除</button>
+                        </div>
+                    </div>
+                
+                    <div class="selected-game-item">
+                        <div class="game-info">
+                            <div class="game-name">Balatro</div>
+                            <small>AppID: 2379780</small>
+                        </div>
+                        <div class="weight-control">
+                            <input type="range" class="weight-slider" min="0" max="100" value="50" data-index="1">
+                            <span class="weight-value" data-index="1">30%</span>
+                            <button class="remove-btn" data-index="1">移除</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button class="btn btn-primary" id="get-recommendations">获取推荐</button>
+                <button class="btn btn-secondary" id="clear-selection">清除选择</button>
+            </div>
+            
+            <!-- 说明 -->
+            <div class="instructions">
+                <h2>使用说明</h2>
+                <ul style="list-style-type: disc; padding-left: 20px; font-size: 14px; color: #888;">
+                    <li>在搜索框中输入游戏名称或者Steam ID</li>
+                    <li>点击搜索结果添加游戏</li>
+                    <li>拖动滑块调整游戏权重</li>
+                    <li>点击"获取推荐"查看结果</li>
+                </ul>
+            </div>
+            
+            <!-- 关于 -->
+            <div class="about-section" style="margin-top: 20px;">
+                <h2>关于</h2>
+                <div style="font-size: 14px; color: #888; line-height: 1.6;">
+                    <p>项目使用<a href="https://flask.palletsprojects.com/" target="_blank" style="color: #66c0f4; text-decoration: none;">Flask</a>搭建前端</p>
+                    <p>作者: <a href="https://github.com/YsLtr" target="_blank" style="color: #66c0f4; text-decoration: none;">YsLtr</a></p>
+                    <p>项目: <a href="https://github.com/YsLtr/GREC" target="_blank" style="color: #66c0f4; text-decoration: none;">GREC</a></p>
+                    <p>版本: v2.7</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧区域 - 推荐结果 -->
+        <div class="right-panel">
+            <h2>推荐结果</h2>
+            <div class="results-section">
+                <div id="loading" class="loading" style="display: none;">加载中...</div>
+                <div id="error" style="display: none; color: #f44336; margin-bottom: 20px;"></div>
+                <div class="recommendations-container" id="recommendations-container" style="">
+                    <!-- 瀑布流布局容器 -->
+                    <div class="masonry-grid" id="masonry-grid">
+                    <div class="game-card" data-appid="2784470">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2784470/696583b4634bfd2777a516cfc59b752f06150c62/header.jpg?t=1755248616" alt="9 Kings" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/2784470/" target="_blank">9 Kings</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2025-05-23</span>
+                                <span class="appid">AppID: 2784470</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span><span class="game-card-genre">Early Access</span><span class="game-card-genre">RPG</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>90.30%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 90.30%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                A fast-paced roguelike kingdom builder. Grow your empire and fight massive battles against powerful rival kings. Break the game with thousands of insane builds to become the King of Kings.
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥26.55</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(25196)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="2103140">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2103140/c67d87d288165604423bcac5f3857d555f9dabd9/header.jpg?t=1756888314" alt="Magicraft" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/2103140/" target="_blank">Magicraft</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2024-11-01</span>
+                                <span class="appid">AppID: 2103140</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Indie</span><span class="game-card-genre">Adventure</span><span class="game-card-genre">Action</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>89.77%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 89.77%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                "Magicraft" is a Roguelike game that uses a variety of spells to match unimaginable spell effects, and the construction of ultra-high degrees of freedom cannot even be exhausted by developers.
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥36.40</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(15397)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="1811990">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811990/3a7b21978b77eea47d91214ce3bc7f7e861fe986/header_alt_assets_2.jpg?t=1753370798" alt="Wildfrost" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/1811990/" target="_blank">Wildfrost</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2023-04-12</span>
+                                <span class="appid">AppID: 1811990</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span><span class="game-card-genre">Indie</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>89.63%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 89.63%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Take on the elements in Wildfrost, a tactical roguelike deckbuilder! Journey across a frozen tundra, collecting cards strong enough to banish the eternal winter…
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥43.80</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(8240)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="2187290">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2187290/header.jpg?t=1755517063" alt="Wall World" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/2187290/" target="_blank">Wall World</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2023-04-05</span>
+                                <span class="appid">AppID: 2187290</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span><span class="game-card-genre">Indie</span><span class="game-card-genre">Adventure</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>89.08%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 89.08%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Explore the mysterious Wall World on your giant robospider: mine for valuable resources, upgrade your equipment to fight off hordes of monsters, and discover exotic biomes in-between attacks. Will you be able to survive and learn the secrets of the Wall World?
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥4.35</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(11643)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="998740">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/998740/header.jpg?t=1754979057" alt="Ring of Pain" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/998740/" target="_blank">Ring of Pain</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2020-10-15</span>
+                                <span class="appid">AppID: 998740</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span><span class="game-card-genre">Indie</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>90.41%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 90.41%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Enter the Ring of Pain, a roguelike card crawler where encounters come to you. Each step around the ring a dire decision. Go for the loot or backstab a creeping horror? Meet strange friends bearing gifts and treasure. Choose your gear wisely to survive and discover the secrets of the Ring of Pain.
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥21.00</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(3281)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="1815570">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1815570/header.jpg?t=1731955791" alt="Aces &amp; Adventures" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/1815570/" target="_blank">Aces &amp; Adventures</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2023-02-23</span>
+                                <span class="appid">AppID: 1815570</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span><span class="game-card-genre">Adventure</span><span class="game-card-genre">RPG</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>90.28%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 90.28%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Aces &amp; Adventures is a deckbuilding RPG with poker-powered combat. Craft your deck, combining poker hands with powerful ability cards. Journey through 13 fully-voiced campaigns to save the Life Tree, or tackle procedurally-generated runs in this strategic deckbuilder unlike any other.
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥7.60</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(2255)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="1830970">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1830970/header.jpg?t=1740882789" alt="The Last Flame" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/1830970/" target="_blank">The Last Flame</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2025-01-09</span>
+                                <span class="appid">AppID: 1830970</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span><span class="game-card-genre">Indie</span><span class="game-card-genre">Adventure</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>89.06%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 89.06%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Recruit a party of unique heroes, fight deadly encounters, loot and craft powerful gear, discover and create thousands of synergetic builds! The Last Flame is an endless roguelike auto-battler in which you guide a righteous party of heroes through many challenges.
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥22.00</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(2786)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="2026820">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2026820/header.jpg?t=1755863842" alt="Die in the Dungeon" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/2026820/" target="_blank">Die in the Dungeon</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2025-02-21</span>
+                                <span class="appid">AppID: 2026820</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span><span class="game-card-genre">Indie</span><span class="game-card-genre">Early Access</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>89.02%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 89.02%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Fight your way through a mysterious dungeon in this deck-building, turn-based roguelike game where you don't use cards, but dice! Deal with enemies by combining powerful dice on your board, boost their effects with magical relics, and risk it all hoping for a good roll on unexpected encounters.
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥26.40</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(3534)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="3553210">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3553210/110782b30af43c4a40e036fcbd00fcaab6a87bb4/header.jpg?t=1748424098" alt="Auto Rogue" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/3553210/" target="_blank">Auto Rogue</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2025-05-23</span>
+                                <span class="appid">AppID: 3553210</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span><span class="game-card-genre">Simulation</span><span class="game-card-genre">Indie</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>89.66%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 89.66%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                A roguelike where you automate combat. Combine skills and conditions to find your own optimal solution! No complicated controls at all!! Sit back with a coffee and watch the beautiful battles you've crafted unfold! Utilize a variety of skills, conditions, and relics to craft the ultimate build!
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥29.00</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(725)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="3333700">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333700/0a5dc22c52d71db15651d9b461bac1e354402059/header.jpg?t=1756160949" alt="The Royal Writ" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/3333700/" target="_blank">The Royal Writ</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2025-08-07</span>
+                                <span class="appid">AppID: 3333700</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Strategy</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>91.05%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 91.05%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Sacrifice creates stories in this medieval roguelike deckbuilder. Watch your cards march to glory or permanent death as they battle toward the enemy. Each fallen hero becomes part of your kingdom's legend. Command wisely... some sacrifices are necessary.
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥17.40</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(438)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="2564520">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2564520/af9d8114bbb142043fe17162e341ef04b9faf73a/header.jpg?t=1756905281" alt="Lost in Random: The Eternal Die" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/2564520/" target="_blank">Lost in Random: The Eternal Die</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2025-06-17</span>
+                                <span class="appid">AppID: 2564520</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Adventure</span><span class="game-card-genre">Action</span><span class="game-card-genre">RPG</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>89.13%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 89.13%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Plunge into a living nightmare where every roll counts. Chain fluid combat with dice-fueled attacks, stack relics into ferocious synergies, and build unstoppable momentum. Slash through fate, bend chance to your will, and defeat the Black Die in this board-game inspired roguelite dungeon crawler.
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥27.65</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-very-positive">特别好评</span>
+                                    <span class="user-score-count">(809)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="game-card" data-appid="105600">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1731252354" alt="Terraria" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="https://store.steampowered.com/app/105600/" target="_blank">Terraria</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">2011-05-16</span>
+                                <span class="appid">AppID: 105600</span>
+                            </div>
+                            <div class="game-card-genres">
+                                <span class="game-card-genre">Indie</span><span class="game-card-genre">Adventure</span><span class="game-card-genre">Action</span>
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>66.81%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: 66.81%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                Dig, fight, explore, build! Nothing is impossible in this action-packed adventure game. Four Pack also available!
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price paid-game">¥42.00</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label score-overwhelmingly-positive">好评如潮</span>
+                                    <span class="user-score-count">(1255429)</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    <!-- 加载更多指示器 -->
+                    <div class="loading-more" id="loading-more" style="display: none;">加载更多...</div>
+                    <!-- 加载完成指示器 -->
+                    <div class="loading-complete" id="loading-complete" style="display: none;">已加载全部推荐</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let selectedGames = [];
+            
+            // 搜索游戏（添加500ms消抖延迟）
+            let searchTimeout;
+            $('#game-search').on('input', function() {
+                const query = $(this).val().toLowerCase();
+                
+                if (query === '') {
+                    $('#search-results').empty();
+                    return;
+                }
+                
+                // 清除之前的定时器
+                clearTimeout(searchTimeout);
+                
+                // 设置500ms延迟后发送搜索请求
+                searchTimeout = setTimeout(function() {
+                    // 调用后端API搜索游戏
+                    $.ajax({
+                        url: '/api/games',
+                        type: 'GET',
+                        data: { q: query, limit: 10 },
+                        success: function(response) {
+                            const results = response.games;
+                            const resultsHtml = results.map(game => `
+                                <div class="search-result-item" data-appid="${game.appid}" data-name="${game.name}" data-cover="${game.cover}">
+                                    <div class="game-name">${game.name}</div>
+                                </div>
+                            `).join('');
+                            
+                            $('#search-results').html(resultsHtml);
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('搜索游戏失败:', error);
+                            $('#search-results').html('<div class="search-result-item" style="color: #f44336;">搜索失败，请重试</div>');
+                        }
+                    });
+                }, 500);
+            });
+            
+            // 点击搜索结果添加游戏
+            $(document).on('click', '.search-result-item', function() {
+                const appid = $(this).data('appid');
+                const name = $(this).data('name');
+                const cover = $(this).data('cover');
+                
+                // 检查是否已添加
+                if (!selectedGames.find(game => game.appid === appid)) {
+                    selectedGames.push({ appid, name, cover, weight: 50 });
+                    updateSelectedGames();
+                    $('#game-search').val('');
+                    $('#search-results').empty();
+                }
+            });
+            
+            // 更新已选游戏显示
+            function updateSelectedGames() {
+                if (selectedGames.length === 0) {
+                    $('#no-selection').show();
+                    $('#selected-games-container').html('<p id="no-selection" style="color: #888;">暂无选择的游戏</p>');
+                    return;
+                }
+                
+                $('#no-selection').hide();
+                const gamesHtml = selectedGames.map((game, index) => `
+                    <div class="selected-game-item">
+                        <div class="game-info">
+                            <div class="game-name">${game.name}</div>
+                            <small>AppID: ${game.appid}</small>
+                        </div>
+                        <div class="weight-control">
+                            <input type="range" class="weight-slider" min="0" max="100" value="${game.weight}" data-index="${index}">
+                            <span class="weight-value" data-index="${index}">${game.weight}%</span>
+                            <button class="remove-btn" data-index="${index}">移除</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                $('#selected-games-container').html(gamesHtml);
+            }
+            
+            // 调整权重
+            $(document).on('input', '.weight-slider', function() {
+                const index = $(this).data('index');
+                const weight = parseInt($(this).val());
+                selectedGames[index].weight = weight;
+                $(`.weight-value[data-index="${index}"]`).text(`${weight}%`);
+            });
+            
+            // 移除游戏
+            $(document).on('click', '.remove-btn', function() {
+                const index = $(this).data('index');
+                selectedGames.splice(index, 1);
+                updateSelectedGames();
+            });
+            
+            // 清除选择
+            $('#clear-selection').on('click', function() {
+                selectedGames = [];
+                updateSelectedGames();
+            });
+            
+            // 无限滚动相关状态
+            let currentPage = 1;
+            let isLoading = false;
+            let hasMore = true;
+            let currentRequestData = null;
+            
+            // 获取推荐
+            $('#get-recommendations').on('click', function() {
+                if (selectedGames.length === 0) {
+                    alert('请至少选择一个游戏');
+                    return;
+                }
+                
+                // 重置状态
+                currentPage = 1;
+                isLoading = false;
+                hasMore = true;
+                
+                // 清空之前的推荐结果
+                $('#masonry-grid').empty();
+                $('#loading-more').hide();
+                $('#loading-complete').hide();
+                
+                // 显示加载状态
+                $('#loading').show();
+                $('#error').hide();
+                $('#recommendations-container').hide();
+                
+                // 构建请求数据
+                currentRequestData = {
+                    games: selectedGames.map(game => ({
+                        appid: parseInt(game.appid),
+                        weight: game.weight / 100 // 转换为0-1范围
+                    })),
+                    page: 1,
+                    per_page: 12
+                };
+                
+                // 调用后端API获取推荐
+                loadRecommendations(currentRequestData);
+            });
+            
+            // 加载推荐的函数
+            function loadRecommendations(requestData) {
+                if (isLoading || !hasMore) return;
+                
+                isLoading = true;
+                if (requestData.page > 1) {
+                    $('#loading-more').show();
+                }
+                
+                // 调用后端API获取推荐
+                $.ajax({
+                    url: '/api/recommend',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(requestData),
+                    success: function(response) {
+                        // 隐藏加载状态
+                        $('#loading').hide();
+                        $('#loading-more').hide();
+                        
+                        // 检查是否有更多数据
+                        hasMore = response.page < response.total_pages;
+                        
+                        // 如果没有更多数据，显示加载完成
+                        if (!hasMore) {
+                            $('#loading-complete').show();
+                        }
+                        
+                        // 显示推荐结果
+                        renderRecommendations(response.recommendations);
+                        
+                        // 更新当前页码
+                        currentPage = response.page + 1;
+                        isLoading = false;
+                    },
+                    error: function(xhr, status, error) {
+                        // 隐藏加载状态
+                        $('#loading').hide();
+                        $('#loading-more').hide();
+                        
+                        // 显示详细错误信息
+                        let errorMessage = '获取推荐失败，请重试';
+                        try {
+                            errorMessage = xhr.responseJSON?.error || `HTTP ${xhr.status}: ${xhr.statusText}`;
+                        } catch (e) {
+                            errorMessage = `请求失败: ${status} - ${error}`;
+                        }
+                        $('#error').text(errorMessage).show();
+                        console.error('获取推荐失败:', {
+                            status: status,
+                            error: error,
+                            xhrStatus: xhr.status,
+                            xhrStatusText: xhr.statusText,
+                            responseText: xhr.responseText,
+                            responseJSON: xhr.responseJSON
+                        });
+                        
+                        isLoading = false;
+                    }
+                });
+            }
+            
+            // 滚动事件监听，实现无限滚动
+            $(window).on('scroll', function() {
+                if (isLoading || !hasMore || !currentRequestData) return;
+                
+                const windowHeight = $(window).height();
+                const documentHeight = $(document).height();
+                const scrollTop = $(window).scrollTop();
+                
+                // 当滚动到距离底部200px时加载更多
+                if (scrollTop + windowHeight >= documentHeight - 200) {
+                    currentRequestData.page = currentPage;
+                    loadRecommendations(currentRequestData);
+                }
+            });
+            
+            // 获取用户评分对应的CSS类
+            function getUserScoreClass(label) {
+                switch (label) {
+                    case '好评如潮':
+                        return 'score-overwhelmingly-positive';
+                    case '特别好评':
+                        return 'score-very-positive';
+                    case '多半好评':
+                        return 'score-mostly-positive';
+                    case '褒贬不一':
+                        return 'score-mixed';
+                    case '多半差评':
+                        return 'score-mostly-negative';
+                    case '特别差评':
+                        return 'score-very-negative';
+                    case '差评如潮':
+                        return 'score-overwhelmingly-negative';
+                    default:
+                        return 'score-no-reviews';
+                }
+            }
+            
+            // 渲染单个推荐卡片
+            function renderGameCard(rec) {
+                // 构建Steam商店链接
+                const steamUrl = `https://store.steampowered.com/app/${rec.appid}/`;
+                
+                // 格式化相似度为百分比
+                const similarityPercent = (rec.similarity * 100).toFixed(2);
+                
+                // 格式化价格
+                const priceClass = rec.is_free ? 'free-game' : 'paid-game';
+                
+                // 获取用户评分CSS类
+                const userScoreClass = getUserScoreClass(rec.user_score_label);
+                
+                // 格式化发行日期
+                const releaseDate = rec.release_date ? rec.release_date : '未知';
+                
+                // 渲染分类标签
+                const genresHtml = rec.genres && rec.genres.length > 0 
+                    ? rec.genres.slice(0, 3).map(genre => `<span class="game-card-genre">${genre}</span>`).join('')
+                    : '<span class="game-card-genre">未知</span>';
+                
+                // 渲染卡片
+                const cardHtml = `
+                    <div class="game-card" data-appid="${rec.appid}">
+                        <img src="${rec.cover}" alt="${rec.name}" class="game-card-cover">
+                        <div class="game-card-info">
+                            <div class="game-card-title">
+                                <a href="${steamUrl}" target="_blank">${rec.name}</a>
+                            </div>
+                            <div class="game-card-meta">
+                                <span class="release-date">${releaseDate}</span>
+                                <span class="appid">AppID: ${rec.appid}</span>
+                            </div>
+                            <div class="game-card-genres">
+                                ${genresHtml}
+                            </div>
+                            <div class="similarity-container">
+                                <div class="similarity-label">
+                                    <span>相似度</span>
+                                    <span>${similarityPercent}%</span>
+                                </div>
+                                <div class="similarity-bar">
+                                    <div class="similarity-progress" style="width: ${similarityPercent}%"></div>
+                                </div>
+                            </div>
+                            <div class="game-card-description">
+                                ${rec.short_description || '暂无描述'}
+                            </div>
+                            <div class="game-card-stats">
+                                <span class="game-card-price ${priceClass}">${rec.price}</span>
+                                <span class="user-score-container">
+                                    <span class="user-score-label ${userScoreClass}">${rec.user_score_label}</span>
+                                    <span class="user-score-count">(${rec.total_reviews})</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                return cardHtml;
+            }
+            
+            // 渲染推荐结果到瀑布流网格
+            function renderRecommendations(recommendations) {
+                const cardsHtml = recommendations.map(rec => renderGameCard(rec)).join('');
+                
+                // 添加到瀑布流网格
+                $('#masonry-grid').append(cardsHtml);
+                
+                // 显示推荐容器
+                $('#recommendations-container').show();
+                
+                // 异步获取详细信息
+                fetchGameDetails(recommendations);
+            }
+            
+            // 异步获取游戏详细信息
+            function fetchGameDetails(recommendations) {
+                // 为每个推荐游戏创建独立的异步请求
+                recommendations.forEach(rec => {
+                    fetchSingleGameDetails(rec.appid);
+                });
+            }
+            
+            // 获取单个游戏的详细信息（调用后端API）
+            function fetchSingleGameDetails(appid) {
+                // 调用后端API获取单个游戏的详细信息
+                    $.ajax({
+                        url: '/api/game-details',
+                        type: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify({ appids: [appid] }),
+                    success: function(response) {
+                        // 更新游戏卡片
+                        const details = response.details;
+                        if (details[appid]) {
+                            updateGameCard(appid, details[appid]);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(`获取游戏 ${appid} 详情失败:`, error);
+                        // 可以在这里添加错误处理逻辑，例如显示错误信息
+                        // 更新为默认值
+                        updateGameCard(appid, {
+                            price: '获取价格失败',
+                            is_free: false,
+                            user_score_label: '获取评价失败',
+                            user_score_percentage: 0.0,
+                            total_reviews: 0
+                        });
+                    }
+                });
+            }
+            
+            // 更新游戏卡片信息
+            function updateGameCard(appid, detail) {
+                const card = $(`.game-card[data-appid="${appid}"]`);
+                if (card.length === 0) return;
+                
+                // 更新价格
+                const priceClass = detail.is_free ? 'free-game' : 'paid-game';
+                card.find('.game-card-price')
+                    .removeClass('free-game paid-game')
+                    .addClass(priceClass)
+                    .text(detail.price);
+                
+                // 更新评分
+                const userScoreClass = getUserScoreClass(detail.user_score_label);
+                card.find('.user-score-label')
+                    .removeClass()
+                    .addClass('user-score-label')
+                    .addClass(userScoreClass)
+                    .text(detail.user_score_label);
+                
+                // 更新评分数量
+                card.find('.user-score-count').text(`(${detail.total_reviews})`);
+            }
+        });
+    </script>
+
+<div class="__copy-currency-container"><div class="__copy-currency-button">✅ 启动解除复制限制</div><div class="__copy-currency-button">✅ 启动解除右键限制</div><div class="__copy-currency-button">✅ 启动解除键盘限制</div></div><div id="agent-browser-cli-ind" data-connected="1" data-detail="ws://127.0.0.1:18765" style="top: 8px; display: flex;"><span id="agent-browser-cli-dot"></span><span id="agent-browser-cli-label">agent_browser_cli: 已连接</span><span id="agent-browser-cli-close">×</span></div><div class="read-tadpole-react-shadow-host" data-read-tadpole-host-toast=""></div><read-tadpole-selection class="notranslate" data-read-tadpole-select-all-protected="" style="overflow: visible; position: relative; width: 0px; height: 0px; display: block;"></read-tadpole-selection></body><div style="display: contents !important;"></div></html>

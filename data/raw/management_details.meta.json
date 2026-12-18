@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "http://172.18.20.118:5001/api/game-details",
+    "json": {
+      "appids": [
+        1649080,
+        1239080,
+        362620,
+        1602000,
+        239820,
+        666140,
+        1282730,
+        242920,
+        569480,
+        1149620,
+        418240,
+        641990
+      ]
+    }
+  },
+  "status": 200,
+  "latency_ms": 7513.8,
+  "response_headers": {
+    "Server": "Werkzeug/3.1.9 Python/3.10.12",
+    "Date": "Fri, 18 Dec 2026 02:49:15 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "2347",
+    "Access-Control-Allow-Origin": "*",
+    "Connection": "close"
+  }
+}

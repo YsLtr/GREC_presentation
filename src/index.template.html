@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a21">
+  <meta name="description" content="GREC Steam 游戏推荐系统展示页：六类真实推荐结果、静态嵌入页面、多角度截图，以及推荐算法、前后端对接、限流、数据读取与加速机制的详细说明。">
+  <title>GREC · Steam 游戏推荐系统展示页</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m20 20-3.3-3.3M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="GREC 展示页，返回顶部">
+        <span class="brand-mark" aria-hidden="true">G<span class="brand-mark-dot"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">GREC</span>
+          <span class="brand-sub">Steam 游戏推荐系统</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="https://github.com/YsLtr/GREC" target="_blank" rel="noopener noreferrer" aria-label="打开原项目 GitHub 仓库（新窗口）">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+          <span class="header-link-label">原项目 GitHub</span>
+        </a>
+        <a class="btn btn-green btn-small" href="http://172.18.20.118:5001/" target="_blank" rel="noopener noreferrer" aria-label="打开已部署的 GREC 实例（新窗口）">
+          <span>部署实例</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="页面章节">
+    <div class="container section-nav-inner">
+      <a href="#live-test">实测</a>
+      <a href="#how-it-works">原理</a>
+      <a href="#data-pipeline">数据</a>
+      <a href="#interface">接口</a>
+      <a href="#limits">限流</a>
+      <a href="#performance">性能</a>
+      <a href="#gallery">截图</a>
+      <a href="#notes">观察</a>
+      <a href="#sources">复现</a>
+      <span class="nav-note">独立静态展示项目</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> GAME RECOMMENDATION ENGINE <span class="eyebrow-version">V2.7</span></p>
+          <h1 id="hero-title">
+            <span class="hero-title-grec">GREC</span>
+            <span class="hero-title-cn">Steam 游戏推荐系统</span>
+          </h1>
+          <p class="hero-lead">GREC 接收一个或多个游戏及其权重，先计算 1024 维游戏嵌入与评论嵌入的混合相似度，再按评论数量和评分重排，最后分页返回结果。这个展示页用六组部署实测、静态嵌入页面和多张截图，说明推荐如何产生，以及每个环节如何被加速。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="#live-test">
+              <span>查看六类实测</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
+            <a class="btn btn-ghost btn-large" href="#how-it-works">阅读推荐实现</a>
+          </div>
+          <ul class="hero-chips" aria-label="关键参数">
+            <li>内容 0.3 / 评论 0.7</li>
+            <li>HNSW / 1024 维</li>
+            <li>Top 100 / 每页 12</li>
+            <li>异步补全价格与评价</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" role="group" aria-label="本次实测的四个第一名结果封面">
+          <div class="hero-board-head">
+            <span>本次实测第 1 名</span>
+            <span>2026-12-18</span>
+          </div>
+          <div class="result-mosaic">
+            <a class="result-tile" href="#live-test" data-category="horror" aria-label="切换到恐怖合作样本，R.E.P.O. 的混合相似度为 92.00%">
+              <img src="assets/img/games/3241660.webp" alt="R.E.P.O. 的游戏封面" width="640" height="299">
+              <span class="tile-shade" aria-hidden="true"></span>
+              <span class="tile-top"><span class="tile-rank">TOP 1</span><span class="tile-sim"><span>相似度</span> 92.00%</span></span>
+              <span class="tile-bottom"><span class="tile-genre">恐怖合作</span><span class="tile-name">R.E.P.O.</span></span>
+            </a>
+            <a class="result-tile" href="#live-test" data-category="management" aria-label="切换到经营模拟样本，Two Point Campus 的混合相似度为 92.78%">
+              <img src="assets/img/games/1649080.webp" alt="Two Point Campus 的游戏封面" width="640" height="299">
+              <span class="tile-shade" aria-hidden="true"></span>
+              <span class="tile-top"><span class="tile-rank">TOP 1</span><span class="tile-sim"><span>相似度</span> 92.78%</span></span>
+              <span class="tile-bottom"><span class="tile-genre">经营模拟</span><span class="tile-name">Two Point Campus</span></span>
+            </a>
+            <a class="result-tile" href="#live-test" data-category="survival" aria-label="切换到生存建造样本，Sons Of The Forest 的混合相似度为 91.54%">
+              <img src="assets/img/games/1326470.webp" alt="Sons Of The Forest 的游戏封面" width="640" height="299">
+              <span class="tile-shade" aria-hidden="true"></span>
+              <span class="tile-top"><span class="tile-rank">TOP 1</span><span class="tile-sim"><span>相似度</span> 91.54%</span></span>
+              <span class="tile-bottom"><span class="tile-genre">生存建造</span><span class="tile-name">Sons Of The Forest</span></span>
+            </a>
+            <a class="result-tile" href="#live-test" data-category="actionrpg" aria-label="切换到动作角色扮演样本，ELDEN RING NIGHTREIGN 的混合相似度为 91.10%">
+              <img src="assets/img/games/2622380.webp" alt="ELDEN RING NIGHTREIGN 的游戏封面" width="640" height="299">
+              <span class="tile-shade" aria-hidden="true"></span>
+              <span class="tile-top"><span class="tile-rank">TOP 1</span><span class="tile-sim"><span>相似度</span> 91.10%</span></span>
+              <span class="tile-bottom"><span class="tile-genre">动作角色扮演</span><span class="tile-name">ELDEN RING NIGHTREIGN</span></span>
+            </a>
+          </div>
+          <p class="visual-note">点击封面会切换到对应样本。封面和相似度来自本次实测的第一页结果。</p>
+        </div>
+      </div>
+
+      <div class="container hero-stats-wrap">
+        <dl class="hero-stats">
+          <div class="hero-stat">
+            <dt>应用记录</dt>
+            <dd>239,664</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>评论记录</dt>
+            <dd>1,048,148</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>向量维度</dt>
+            <dd>1024</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>推荐请求平均耗时 · 本次实测</dt>
+            <dd>546.4<span class="stat-unit">ms</span></dd>
+          </div>
+        </dl>
+        <p class="hero-footnote">数据规模来自 Steam Dataset 2025 分析报告；推荐耗时来自 2026-12-18 对部署实例的六次客户端测量。本页是独立静态项目，不参与部署服务的运行。</p>
+      </div>
+    </section>
+
+    <section class="section section--samples" id="live-test" aria-labelledby="live-test-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>01</span> LIVE SAMPLES</p>
+          <h2 id="live-test-title">六类输入，六组实际结果</h2>
+          <p class="section-lead">六组样本均通过部署实例的网页完成。每组选择两个游戏并设置权重，页面显示第一页 12 条结果，随后异步补充价格与评价。下面的面板和截图来自 2026-12-18 的测试，静态快照不会随部署服务更新。</p>
+        </header>
+
+        <dl class="meta-strip">
+          <div><dt>部署地址</dt><dd><code>http://172.18.20.118:5001/</code></dd></div>
+          <div><dt>采集日期</dt><dd>2026-12-18（UTC+08:00）</dd></div>
+          <div><dt>样本规模</dt><dd>6 类，每组 12 条</dd></div>
+          <div><dt>接口返回</dt><dd>HTTP 200，total 100，total_pages 9</dd></div>
+        </dl>
+
+        {{SAMPLES_TABS}}
+        {{SAMPLES_PANELS}}
+
+        <noscript>
+          <div class="callout">
+            <p>标签切换需要 JavaScript。你仍然可以直接打开六个静态快照：<a href="embeds/romance.html">恋爱冒险</a>、<a href="embeds/horror.html">恐怖合作</a>、<a href="embeds/management.html">经营模拟</a>、<a href="embeds/survival.html">生存建造</a>、<a href="embeds/actionrpg.html">动作角色扮演</a>、<a href="embeds/deckbuilder.html">卡牌策略</a>。</p>
+          </div>
+        </noscript>
+
+        <div class="verify-band">
+          <div class="verify-intro">
+            <p class="panel-kicker">ADDITIONAL VERIFICATION</p>
+            <p>补充测试覆盖了结果复现、详情缓存、跨会话复用与限流序列。<span class="nowrap">边界请求</span>的完整状态码记录在 <a href="docs/additional-api-tests.md">补充测试记录</a> 中。</p>
+          </div>
+          <dl class="verify-grid">
+            <div><dt>推荐结果复现</dt><dd>6 / 6 组一致</dd></div>
+            <div><dt>详情缓存命中</dt><dd>2790.9 → 9.9<span class="unit">ms</span></dd></div>
+            <div><dt>跨会话缓存命中</dt><dd>10.1<span class="unit">ms</span></dd></div>
+            <div><dt>限流验证</dt><dd>200 / 429 / 200</dd></div>
+          </dl>
+        </div>
+
+        <p class="section-footnote">六组推荐请求与详情请求都返回 HTTP 200。每组响应的 total 为 100，total_pages 为 9；分页验证中，第 1 页与第 2 页没有重叠的 appid。六组输入使用全新会话再次请求后，12 个 appid 的顺序与首次记录逐项一致。完整的请求耗时、限流验证与原始响应记录见 <a href="docs/data-test-notes.md">首轮测试记录</a> 与 <a href="docs/additional-api-tests.md">补充测试记录</a>。</p>
+      </div>
+    </section>
+
+    <section class="section section--how" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>02</span> HOW IT WORKS</p>
+          <h2 id="how-title">推荐如何产生：<span class="nowrap">两条通道</span>，<span class="nowrap">一次融合</span>，<span class="nowrap">一次重排</span></h2>
+          <p class="section-lead">推荐的输入是一个或多个带权重的游戏。系统先构造内容与评论两类查询向量，再分别检索候选，随后融合、排除、截断和重排。以下描述以 v2.7 的源码为准。</p>
+        </header>
+
+        <ol class="pipeline" aria-label="推荐流程的六个阶段">
+          <li class="pipeline-step">
+            <span class="pipeline-index">01</span>
+            <h3>输入与权重</h3>
+            <p>接口读取每个游戏的 appid 与权重。前端把 0 到 100 的滑块值除以 100 后提交。两个通道在构造查询向量前都按权重总和做归一化。</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="pipeline-index">02</span>
+            <h3>构造查询向量</h3>
+            <p>内容通道对 1024 维应用嵌入做加权平均。评论通道先对每个输入游戏的全部评论向量求均值，再按权重组合这些均值向量。</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="pipeline-index">03</span>
+            <h3>双通道检索</h3>
+            <p>内容通道以 k×2 加输入数量作为检索数量，其中 k=200。它最多返回 400 个候选；评论通道搜索 210 个向量，最多返回 200 个候选。</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="pipeline-index">04</span>
+            <h3>融合与截断</h3>
+            <p>系统合并两路候选，按 0.3 与 0.7 计算融合相似度。只被一个通道命中的候选把另一个通道的相似度记为 0。系统按融合相似度排序，排除输入游戏，再截取前 100 条。</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="pipeline-index">05</span>
+            <h3>质量重排</h3>
+            <p>系统对 100 条候选计算加权分数。评论数量先用对数函数归一化到 0 到 1，再乘入相似度。评论数量与用户评分的系数都是 0.5。</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="pipeline-index">06</span>
+            <h3>分页与补全</h3>
+            <p>接口按 page 与 per_page 对重排后的列表切片。前端每页请求 12 条，收到卡片后逐条请求价格与评价。</p>
+          </li>
+        </ol>
+
+        <div class="channel-grid">
+          <article class="panel channel-card">
+            <p class="panel-kicker">CONTENT CHANNEL</p>
+            <h3>内容通道：游戏嵌入的语义近邻</h3>
+            <p>内容通道把输入游戏的 1024 维嵌入按归一化权重加权平均，得到查询向量。索引在构建和查询时都做 L2 归一化，因此内积结果等同于余弦相似度。</p>
+            <p>每次推荐先检索 400 加输入数量个向量，再返回最多 400 个候选。候选的游戏信息从 applications_df 读取，分类信息从 appid_to_genres 读取。输入游戏在这里不会被排除。</p>
+            <ul class="detail-list">
+              <li><span>索引</span><strong>HNSW · METRIC_INNER_PRODUCT</strong></li>
+              <li><span>向量</span><strong>1024 维 float32</strong></li>
+              <li><span>候选上限</span><strong>400</strong></li>
+            </ul>
+          </article>
+
+          <article class="panel channel-card">
+            <p class="panel-kicker">REVIEW CHANNEL</p>
+            <h3>评论通道：评论嵌入的平均向量</h3>
+            <p>评论通道先把同一 appid 的评论向量求平均，得到该游戏的评论向量。初始化时，系统为拥有评论向量的游戏构建第二个 HNSW 索引。</p>
+            <p>推荐时，每个输入游戏的评论均值向量先按权重累加，再取平均作为查询向量。这个通道在项目里被称为协同推荐，实际信号是评论文本嵌入的相似度。代码没有读取用户与游戏之间的交互矩阵。</p>
+            <ul class="detail-list">
+              <li><span>索引</span><strong>HNSW · METRIC_INNER_PRODUCT</strong></li>
+              <li><span>检索数量</span><strong>210 个向量</strong></li>
+              <li><span>候选上限</span><strong>200</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="formula-panel panel">
+          <div class="formula-main">
+            <p class="panel-kicker">FUSION &amp; RERANK</p>
+            <h3>融合与重排的实际参数</h3>
+            <div class="formula-list" aria-label="融合与重排公式">
+              <div class="formula-item">
+                <span class="formula-name">融合相似度</span>
+                <code>similarity = 0.3 × content_similarity + 0.7 × collaborative_similarity</code>
+              </div>
+              <div class="formula-item">
+                <span class="formula-name">评论数量权重</span>
+                <code>review_weight = ln(review_count + 1) / ln(max_review_count + 1)</code>
+              </div>
+              <div class="formula-item">
+                <span class="formula-name">最终分数</span>
+                <code>weighted_score = similarity × (1 + 0.5 × review_weight + 0.5 × user_score)</code>
+              </div>
+            </div>
+            <p>融合权重来自 config.py 的 GAME_WEIGHT 与 REVIEW_WEIGHT。app.py 在调用混合推荐时显式传入这两个值。函数签名里的默认值是 0.7 与 0.3，API 路径不会使用这两个默认值。</p>
+          </div>
+          <div class="formula-side">
+            <p class="code-label">recommendation_system.py · 融合与重排节选</p>
+            <pre class="code-block" tabindex="0" aria-label="融合与重排的源码节选"><code>{{CODE_FUSION}}</code></pre>
+            <p class="mini-note">当前推荐流程构建候选时没有可用的用户评分数据，所以重排中的 user_score 项为 0。详情接口稍后取回的好评率只用于前端展示，没有回写到重排输入。</p>
+          </div>
+        </div>
+
+        <div class="callout callout--wide">
+          <p class="callout-title">结果顺序不是单一相似度的降序</p>
+          <p>当前顺序由融合相似度、通道覆盖情况和评论数量共同决定。融合函数会在排序后排除输入游戏，因此输入游戏仍会占用候选名额。只被一个通道命中的候选会失去另一个通道的贡献。在恋爱冒险样本中，排序第 1 的 ATRI -My Dear Moments- 混合相似度为 85.73%，第 10 名 SeaBed 为 87.60%。</p>
+        </div>
+
+        <footer class="source-line">
+          <span>源码依据</span>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/config.py#L4-L20" target="_blank" rel="noopener noreferrer">config.py:4–20</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/recommendation_system.py#L345-L475" target="_blank" rel="noopener noreferrer">recommendation_system.py:345–475</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/vector_index.py#L12-L33" target="_blank" rel="noopener noreferrer">vector_index.py:12–33</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/data_loader.py#L230-L246" target="_blank" rel="noopener noreferrer">data_loader.py:230–246</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="section section--data" id="data-pipeline" aria-labelledby="data-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>03</span> DATA PIPELINE</p>
+          <h2 id="data-title">数据如何读取：从 11.6&nbsp;GB 数据包到内存索引</h2>
+          <p class="section-lead">DataLoader 在启动阶段读取应用表、嵌入文件、映射和分类数据。加载器先检查嵌入数组的长度、维度、NaN、Inf 与零向量，再对不满足归一化条件的数组做 L2 归一化。推荐系统随后加载或构建两个 FAISS 索引。</p>
+        </header>
+
+        <dl class="stat-band" aria-label="数据集规模">
+          <div class="stat"><dt>应用记录</dt><dd>239,664</dd></div>
+          <div class="stat"><dt>评论记录</dt><dd>1,048,148</dd></div>
+          <div class="stat"><dt>向量维度</dt><dd>1,024</dd></div>
+          <div class="stat"><dt>数据集总大小</dt><dd>11.621<span class="unit">GB</span></dd></div>
+        </dl>
+        <p class="table-caption">数据规模来自项目 <code>meta_data</code> 中的分析报告。应用嵌入与评论嵌入都由 BGE-M3 生成，维度为 1024，数据类型为 float32。</p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="数据文件与读取方式">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">文件</th>
+                <th scope="col">读取方式</th>
+                <th scope="col">用途与细节</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>applications.csv</code></td>
+                <td><code>pandas.read_csv</code></td>
+                <td>读取名称、封面地址、发行日期、<code>recommendations_total</code> 与价格快照。应用启动后生成 <code>name_lower</code> 列，供搜索接口使用。</td>
+              </tr>
+              <tr>
+                <td><code>applications_embeddings.npy</code></td>
+                <td><code>np.fromfile(dtype=float32)</code> 后 reshape</td>
+                <td>内容通道的 1024 维游戏向量。加载器先检查长度能否被 1024 整除，再检查维度、NaN、Inf 与零向量。</td>
+              </tr>
+              <tr>
+                <td><code>reviews_embeddings.npy</code></td>
+                <td>同上，仅在启用评论通道时读取</td>
+                <td>评论向量。加载后按 appid 聚合，并在启动时为每个游戏计算平均评论向量。</td>
+              </tr>
+              <tr>
+                <td><code>applications_embedding_map.csv</code></td>
+                <td>读取 <code>appid</code> 与 <code>vector_index</code></td>
+                <td>建立 appid 与向量下标的双向映射，以及 appid 到向量数组的字典。</td>
+              </tr>
+              <tr>
+                <td><code>reviews_embedding_map.csv</code>、<code>reviews.csv</code></td>
+                <td>读取 <code>recommendationid</code>、<code>vector_index</code> 与 <code>appid</code></td>
+                <td>先建立评论 ID 到向量下标的映射，再按 appid 收集该游戏的评论向量。</td>
+              </tr>
+              <tr>
+                <td><code>genres.csv</code>、<code>application_genres.csv</code></td>
+                <td>按 <code>genre_id</code> 与 <code>id</code> 合并后分组</td>
+                <td>生成 appid 到分类名称列表的映射。推荐卡片最多显示前 3 个分类。</td>
+              </tr>
+              <tr>
+                <td><code>mappings/embedding_mappings.pkl</code>、<code>genres_mappings.pkl</code></td>
+                <td><code>pickle.load</code>，缺失时重建</td>
+                <td>缓存嵌入映射与分类映射，减少启动时重复解析 CSV 的工作。缓存文件位于数据目录的 <code>mappings</code> 子目录。</td>
+              </tr>
+              <tr>
+                <td><code>indices/*.index</code></td>
+                <td><code>faiss.read_index</code>，缺失或类型不一致时重建</td>
+                <td>保存内容与评论两套索引。索引文件旁边还有同名 <code>_vectors.npy</code> 向量文件。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="data-split">
+          <div class="panel">
+            <p class="panel-kicker">STARTUP ORDER</p>
+            <h3>启动时的读取顺序</h3>
+            <ol class="numbered-list">
+              <li>读取 <code>applications.csv</code>。应用层在初始化完成后把 name 的空值填成空字符串，并生成 <code>name_lower</code> 列。</li>
+              <li>根据启用开关读取应用嵌入与评论嵌入。加载器校验长度、维度、NaN、Inf 与零向量，并检查 L2 范数是否为 1。</li>
+              <li>读取嵌入映射。文件存在时使用 <code>mappings/embedding_mappings.pkl</code>；不存在时从 CSV 构建并写回。</li>
+              <li>读取分类映射。文件存在时使用 <code>mappings/genres_mappings.pkl</code>；否则合并 <code>genres.csv</code> 与 <code>application_genres.csv</code>。</li>
+              <li>尝试加载 <code>indices/content_hnsw.index</code>。文件缺失或类型不匹配时构建新的 HNSW 索引，并连同向量文件一起保存。</li>
+              <li>为每个拥有评论向量的游戏计算平均评论向量，建立 gameid 顺序，然后加载或构建 <code>indices/collaborative_hnsw.index</code>。</li>
+            </ol>
+          </div>
+
+          <div class="panel code-panel">
+            <p class="panel-kicker">EMBEDDING LOAD</p>
+            <h3>嵌入读取与归一化</h3>
+            <p class="code-label">data_loader.py · 40–58 行，节选</p>
+            <pre class="code-block" tabindex="0" aria-label="嵌入读取与归一化的源码节选"><code>{{CODE_LOAD}}</code></pre>
+            <p class="mini-note">文件扩展名是 <code>.npy</code>，但当前代码没有调用 <code>np.load</code>。它把文件按连续的 float32 原始数组读取，再重排成 <code>(n, 1024)</code>。</p>
+          </div>
+        </div>
+
+        <div class="callout callout--wide">
+          <p class="callout-title">按完整数据包估算的理论原始数组大小</p>
+          <p>单条 1024 维 float32 向量占 4,096 字节。按完整数据包计算，239,664 条应用向量约占 936 MiB，1,048,148 条评论向量约占 4.00 GiB。加载器会把启用的数组整块读入内存。</p>
+          <p>实际进程内存还会包含 DataFrame、映射字典、索引和缓存。评论向量只在启用评论通道时读取。上面的数字只计算原始 float32 数组。</p>
+        </div>
+
+        <footer class="source-line">
+          <span>源码依据</span>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/data_loader.py#L31-L109" target="_blank" rel="noopener noreferrer">data_loader.py:31–109</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/data_loader.py#L138-L249" target="_blank" rel="noopener noreferrer">data_loader.py:138–249</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/recommendation_system.py#L30-L135" target="_blank" rel="noopener noreferrer">recommendation_system.py:30–135</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/vector_index.py#L74-L116" target="_blank" rel="noopener noreferrer">vector_index.py:74–116</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="section section--interface" id="interface" aria-labelledby="interface-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>04</span> FRONTEND &amp; API</p>
+          <h2 id="interface-title">前后端如何对接：<span class="nowrap">先返回推荐，</span><span class="nowrap">再补全详情</span></h2>
+          <p class="section-lead">Flask 同时提供静态页面和 JSON 接口。前端用 jQuery 搜索游戏、提交推荐请求，并在卡片出现后逐个请求价格与评价。推荐接口只负责排序和分页，Steam 数据由详情接口补充。</p>
+        </header>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="API 接口清单">
+          <table class="data-table endpoint-table">
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col">路径</th>
+                <th scope="col">输入与输出</th>
+                <th scope="col">限流</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="method method--get">GET</span></td>
+                <td><code>/api/games</code></td>
+                <td>输入 <code>q</code> 与 <code>limit</code>，其中 limit 默认 10。输出 <code>games</code> 数组，元素包含 appid、name 与 cover。</td>
+                <td>没有装饰器。</td>
+              </tr>
+              <tr>
+                <td><span class="method method--post">POST</span></td>
+                <td><code>/api/recommend</code></td>
+                <td>输入 <code>games</code>、<code>page</code> 与 <code>per_page</code>。输出 recommendations、total、page、per_page、total_pages。</td>
+                <td>挂有 <code>check_request_status</code>。</td>
+              </tr>
+              <tr>
+                <td><span class="method method--post">POST</span></td>
+                <td><code>/api/game-details</code></td>
+                <td>输入 <code>appids</code> 数组。输出 <code>details</code> 字典，包含价格、是否免费、评价标签、好评率和评论数。</td>
+                <td>没有装饰器。</td>
+              </tr>
+              <tr>
+                <td><span class="method method--get">GET</span></td>
+                <td><code>/api/price</code></td>
+                <td>输入 <code>appid</code>，输出 price、currency 与 is_free。当前前端没有调用这个接口。</td>
+                <td>没有装饰器。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="interface-grid">
+          <div class="panel flow-panel">
+            <p class="panel-kicker">REQUEST FLOW</p>
+            <h3>一次点击经过的六步</h3>
+            <ol class="request-flow">
+              <li>
+                <span class="flow-num">01</span>
+                <div class="flow-body">
+                  <div class="flow-head"><span class="actor">浏览器</span><code>GET /api/games</code></div>
+                  <p>输入事件经过 500 ms 防抖后发送请求。后端优先匹配 appid，再用 name_lower 做子串匹配，结果按 appid 升序取前 10 条。</p>
+                </div>
+              </li>
+              <li>
+                <span class="flow-num">02</span>
+                <div class="flow-body">
+                  <div class="flow-head"><span class="actor">浏览器</span><span class="flow-local">selectedGames</span></div>
+                  <p>点击搜索结果后，游戏加入已选列表，新游戏默认权重为 50。滑块范围为 0 到 100，页面显示百分比。</p>
+                </div>
+              </li>
+              <li>
+                <span class="flow-num">03</span>
+                <div class="flow-body">
+                  <div class="flow-head"><span class="actor">浏览器 → Flask</span><code>POST /api/recommend</code></div>
+                  <p>前端把权重除以 100，发送 page=1 与 per_page=12。后端先执行限流检查，再计算最多 100 条候选，并对当前页切片。</p>
+                </div>
+              </li>
+              <li>
+                <span class="flow-num">04</span>
+                <div class="flow-body">
+                  <div class="flow-head"><span class="actor">Flask → 浏览器</span><span class="flow-local">首屏渲染</span></div>
+                  <p>推荐响应先提供基础字段。价格字段为“加载中...”，评价标签为空，评论数为 0。前端用这些字段渲染 12 张卡片。</p>
+                </div>
+              </li>
+              <li>
+                <span class="flow-num">05</span>
+                <div class="flow-body">
+                  <div class="flow-head"><span class="actor">浏览器 → Flask</span><code>POST /api/game-details</code></div>
+                  <p>每个卡片单独请求自己的 appid。后端读取 Steam 单项缓存；缓存缺失或过期时访问 StoreBrowse，并按 CN、US、GB 依次回退。</p>
+                </div>
+              </li>
+              <li>
+                <span class="flow-num">06</span>
+                <div class="flow-body">
+                  <div class="flow-head"><span class="actor">浏览器</span><span class="flow-local">滚动加载</span></div>
+                  <p>滚动位置距底部 200 px 时，前端请求下一页并追加卡片。每组样本的 100 条候选最多分成 9 页。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="panel code-panel">
+            <p class="panel-kicker">PAYLOAD</p>
+            <h3>推荐请求与响应节选</h3>
+            <p class="code-label">POST /api/recommend · 请求</p>
+            <pre class="code-block" tabindex="0" aria-label="推荐请求 JSON 示例"><code>{{CODE_API_REQUEST}}</code></pre>
+            <p class="code-label">响应 · 第 1 页节选</p>
+            <pre class="code-block" tabindex="0" aria-label="推荐响应 JSON 节选"><code>{{CODE_API_RESPONSE}}</code></pre>
+            <p class="mini-note">示例来自恋爱冒险样本。响应中的价格、评分与评论数是占位值，真实数据由后续详情请求返回。</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="panel info-card">
+            <p class="panel-kicker">SEARCH</p>
+            <h3>搜索有 500 ms 防抖</h3>
+            <p>输入事件会清除上一轮定时器，再等待 500 ms 发送 <code>/api/games</code>。查询为纯数字时，接口先精确匹配 appid；没有命中时继续按名称搜索。</p>
+            <p>名称匹配依赖启动时生成的 <code>name_lower</code> 列。当前搜索没有倒排索引，扫描范围是完整的 applications_df。</p>
+          </article>
+          <article class="panel info-card">
+            <p class="panel-kicker">HYDRATION</p>
+            <h3>详情请求是一页 12 次</h3>
+            <p>推荐接口返回基础字段后，前端为每个 appid 单独发送一个 <code>/api/game-details</code> 请求。后端接口本身支持一次传入多个 appid。</p>
+            <p>详情请求失败时，页面把价格写成“获取价格失败”，把评价写成“获取评价失败”，评论数写成 0。详情接口没有限流装饰器。</p>
+          </article>
+          <article class="panel info-card">
+            <p class="panel-kicker">PAGINATION</p>
+            <h3>每页 12 条，最多 9 页</h3>
+            <p>后端把候选上限设为 100，并按 page 与 per_page 切片。前端在滚动位置距底部 200 px 时加载下一页，卡片追加到现有网格。</p>
+            <p>分页验证中，第 1 页与第 2 页各有 12 个 appid，两页没有重复项。每次翻页都会重新执行完整的融合与重排。</p>
+          </article>
+        </div>
+
+        <div class="stack-note">
+          <span><strong>静态服务</strong> <code>Flask(static_folder='front')</code></span>
+          <span><strong>跨域</strong> <code>origins="*"</code>，允许 GET、POST、OPTIONS</span>
+          <span><strong>预检测试</strong> 200，回显 Origin，允许 content-type 请求头</span>
+          <span><strong>前端依赖</strong> 从 code.jquery.com 加载 jQuery 3.6.0</span>
+        </div>
+
+        <footer class="source-line">
+          <span>源码依据</span>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/front/game_recommender.html#L651-L868" target="_blank" rel="noopener noreferrer">front/game_recommender.html:651–868</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/front/game_recommender.html#L965-L1029" target="_blank" rel="noopener noreferrer">front/game_recommender.html:965–1029</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L355-L575" target="_blank" rel="noopener noreferrer">app.py:355–575</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="section section--limits" id="limits" aria-labelledby="limits-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>05</span> LIMITS &amp; CACHE</p>
+          <h2 id="limits-title">请求如何被限制：本地规则与外部数据</h2>
+          <p class="section-lead">限流装饰器只挂在 <code>/api/recommend</code>。服务端用 device_id Cookie 识别客户端，在进程内保存四个状态字段，并用线程锁串行化检查。检查失败时返回 429，请求不会进入推荐计算。</p>
+        </header>
+
+        <div class="limit-layout">
+          <div class="limit-rules">
+            <div class="rule-grid">
+              <article class="rule-card">
+                <span class="rule-number">01</span>
+                <h3>5 秒冷却</h3>
+                <code class="rule-condition">now &lt; cool_down_until</code>
+                <p>冷却期内直接返回 429。剩余时间向上取整并加 1 后写入提示。</p>
+                <p class="rule-response"><span>429</span> 请求过于频繁，请N s后重试</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-number">02</span>
+                <h3>1 秒间隔</h3>
+                <code class="rule-condition">now - last_request_time &lt; 1.0</code>
+                <p>距离上一次通过检查的请求不足 1 秒时返回 429。last_request_time 只在检查全部通过时更新。</p>
+                <p class="rule-response"><span>429</span> 请求过于频繁，请N s后重试</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-number">03</span>
+                <h3>单请求在途</h3>
+                <code class="rule-condition">is_processing is true</code>
+                <p>同一设备同时只允许一个推荐请求。处理函数执行期间 is_processing 保持为 true。</p>
+                <p class="rule-response"><span>429</span> Previous request not completed</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-number">04</span>
+                <h3>5 秒窗口内 10 次</h3>
+                <code class="rule-condition">len(request_timestamps) &gt;= 10</code>
+                <p>代码先清理 5 秒以前的时间戳，再写入当前请求。数量达到 10 时设置 5 秒冷却。</p>
+                <p class="rule-response"><span>429</span> 请求过于频繁，请5s后重试</p>
+              </article>
+            </div>
+            <p class="rule-note">以上顺序与代码中的检查顺序一致。当前请求的时间戳在检查前写入，因此被拒绝的请求也会进入 5 秒窗口。</p>
+          </div>
+
+          <div class="panel state-panel">
+            <p class="panel-kicker">DEVICE STATE</p>
+            <h3>设备标识与内存状态</h3>
+            <p>请求不带 device_id Cookie 时，装饰器生成 <code>device_</code> 加 uuid4，并在成功响应中以 30 天有效期的 Cookie 写回。</p>
+            <dl class="state-list">
+              <div><dt><code>is_processing</code></dt><dd>当前设备是否有请求正在处理。</dd></div>
+              <div><dt><code>request_timestamps</code></dt><dd>5 秒窗口内的请求时间戳列表。</dd></div>
+              <div><dt><code>cool_down_until</code></dt><dd>冷却结束时间。</dd></div>
+              <div><dt><code>last_request_time</code></dt><dd>上一次通过检查的请求时间。</dd></div>
+            </dl>
+            <p>这些字段保存在模块级字典 client_states 中，state_lock 是一个 threading.Lock。检查与更新在锁内完成，finally 代码块负责复位 is_processing。</p>
+          </div>
+        </div>
+
+        <div class="limit-test-grid">
+          <div class="panel">
+            <p class="panel-kicker">BURST TEST</p>
+            <h3>一次突发测试的实际响应</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="限流突发测试结果">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th scope="col">请求</th>
+                    <th scope="col">发送条件</th>
+                    <th scope="col">状态</th>
+                    <th scope="col">响应与耗时</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>新会话首请求</td><td><span class="status status--ok">200</span></td><td>539.0 ms</td></tr>
+                  <tr><td>2–9</td><td>1 秒内连续发送</td><td><span class="status status--warn">429</span></td><td>6.9–14.4 ms；请1s后重试</td></tr>
+                  <tr><td>10</td><td>第 9 次后等待 1.2 秒，窗口内时间戳达到 10 个</td><td><span class="status status--warn">429</span></td><td>14.4 ms；请5s后重试，设置 5 秒冷却</td></tr>
+                  <tr><td>11</td><td>冷却开始后 1.3 秒</td><td><span class="status status--warn">429</span></td><td>14.5 ms；请4s后重试</td></tr>
+                  <tr><td>12</td><td>冷却窗口到期后</td><td><span class="status status--ok">200</span></td><td>595.8 ms</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mini-note">第 2 至第 9 个请求都被 1 秒间隔规则拒绝，它们仍进入了时间戳列表。第 10 个请求因此触发“5 秒内 10 次”规则并设置冷却。</p>
+          </div>
+          <div class="panel test-facts">
+            <p class="panel-kicker">MEASURED</p>
+            <h3>两次验证的结果</h3>
+            <ul class="fact-list">
+              <li><strong>200 → 429 → 200</strong><span>新会话首个请求耗时 539.7 ms，立即第二个请求耗时 14.3 ms，等待 1.3 秒后的第三个请求耗时 546.2 ms。</span></li>
+              <li><strong>6.9–14.5 ms</strong><span>验证中所有 429 响应的耗时范围。请求在进入推荐计算前就被拒绝。</span></li>
+              <li><strong>5 秒冷却</strong><span>第 10 个请求后，请求返回的提示从“请1s后重试”变为“请5s后重试”，再变为“请4s后重试”。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout--wide">
+          <p class="callout-title">当前限流边界</p>
+          <p>限流只覆盖 <code>/api/recommend</code>。搜索、详情与价格接口没有挂装饰器，因此详情接口可以在每页产生 12 个不限流的请求，并触发 Steam 外部请求。设备状态与缓存都保存在单进程内存中，设备条目没有删除路径；如果部署为多进程或多 worker，每个进程会维护独立计数。补充测试在同一会话连续 3 次调用 <code>/api/game-details</code>，三次都返回 200，没有出现 429；详情路径没有被限流装饰器覆盖。</p>
+        </div>
+
+        <h3 class="subhead">外部价格与评价</h3>
+        <p class="subhead-lead">详情接口从 Steam StoreBrowse WebAPI 获取价格与评价。应用在一次请求中同时取两类数据，失败时按区域顺序回退，结果进入进程内缓存。</p>
+
+        <div class="external-grid">
+          <article class="panel external-card">
+            <p class="panel-kicker">STORE API</p>
+            <h3>一次请求取两类数据</h3>
+            <p>请求 <code>IStoreBrowseService/GetItems/v1/</code>，通过 <code>input_json</code> 传入 appid、地区、语言与数据选项。<code>include_reviews</code> 与 <code>include_all_purchase_options</code> 同时设为 true。</p>
+          </article>
+          <article class="panel external-card">
+            <p class="panel-kicker">REGION FALLBACK</p>
+            <h3>CN → US → GB</h3>
+            <p>应用按 CN/chinese、US/english、GB/english 依次尝试。价格或评价缺失时继续下一个区域；两个字段可以来自不同区域。</p>
+          </article>
+          <article class="panel external-card">
+            <p class="panel-kicker">TTL</p>
+            <h3>24 小时与 300 秒</h3>
+            <p>价格与评价都取得时，缓存 24 小时。任一字段缺失时，缓存 300 秒，便于稍后重试。代码在同一个 appid 条目中保存价格、评价与 TTL。</p>
+          </article>
+        </div>
+
+        <div class="external-detail panel">
+          <div>
+            <p class="panel-kicker">REQUEST SHAPE</p>
+            <h3>StoreBrowse 请求结构</h3>
+            <p class="code-label">app.py · 209–216 行</p>
+            <pre class="code-block" tabindex="0" aria-label="Steam StoreBrowse 请求结构节选"><code>{{CODE_STEAM}}</code></pre>
+          </div>
+          <div class="external-notes">
+            <h3>解析与兜底</h3>
+            <ul class="bullet-list">
+              <li>价格优先读取 <code>best_purchase_option.formatted_final_price</code>。该字段为空时，代码读取 <code>purchase_options</code> 的第一项；免费游戏直接返回“免费”。</li>
+              <li>评价优先读取 <code>summary_unfiltered</code>，其次读取 <code>summary_filtered</code> 与 <code>summary_language_specific</code>。英文标签通过映射表转成中文，缺失时按评论数与好评率近似生成。</li>
+              <li>价格解析失败的兜底值是数据集中的 <code>mat_final_price</code> 与 <code>mat_currency</code>；仍然失败时返回“暂无价格”。评价失败的默认值为“评价不足”，各项计数为 0。</li>
+              <li>外部请求超时默认 15 秒；可以通过环境变量 <code>STEAM_PROXY</code> 指定代理。应用为评价与价格各解析一次，并共享同一个单项缓存。</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="source-line">
+          <span>源码依据</span>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L106-L191" target="_blank" rel="noopener noreferrer">app.py:106–191</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L17-L36" target="_blank" rel="noopener noreferrer">app.py:17–36</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L194-L352" target="_blank" rel="noopener noreferrer">app.py:194–352</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/config.py#L4-L20" target="_blank" rel="noopener noreferrer">config.py:4–20</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="section section--performance" id="performance" aria-labelledby="performance-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>06</span> SPEED</p>
+          <h2 id="performance-title">推荐如何提速：<span class="nowrap">预计算</span>、<span class="nowrap">内存常驻</span>与<span class="nowrap">异步补全</span></h2>
+          <p class="section-lead">六组推荐请求的客户端耗时在 529.6 至 580.1 ms 之间，平均值为 546.4 ms，中位数为 540.8 ms。这个耗时包含 HTTP 往返、Flask 处理、索引检索、融合与重排，不包含价格与评价的获取。</p>
+        </header>
+
+        <dl class="stat-band stat-band--perf" aria-label="推荐请求耗时统计">
+          <div class="stat"><dt>最小值</dt><dd>529.6<span class="unit">ms</span></dd></div>
+          <div class="stat"><dt>平均值</dt><dd>546.4<span class="unit">ms</span></dd></div>
+          <div class="stat"><dt>中位数</dt><dd>540.8<span class="unit">ms</span></dd></div>
+          <div class="stat"><dt>最大值</dt><dd>580.1<span class="unit">ms</span></dd></div>
+        </dl>
+        <p class="table-caption">耗时由客户端 time.perf_counter 统计，包含 HTTP 往返。六组各测量一次，采集时间为 2026-12-18。</p>
+
+        <div class="mechanism-grid">
+          <article class="panel mechanism-card">
+            <span class="mechanism-index">01</span>
+            <h3>预构建并复用索引</h3>
+            <p>应用启动时先尝试加载 content_hnsw.index 与 collaborative_hnsw.index。文件缺失或类型不一致时，系统才构建并保存索引。</p>
+            <span class="mechanism-tag">index files</span>
+          </article>
+          <article class="panel mechanism-card">
+            <span class="mechanism-index">02</span>
+            <h3>启动时数据常驻</h3>
+            <p>应用表、嵌入、映射和索引在进程生命周期内常驻。后续请求复用这些对象，不在每次推荐时重新读取数据文件。</p>
+            <span class="mechanism-tag">in-memory</span>
+          </article>
+          <article class="panel mechanism-card">
+            <span class="mechanism-index">03</span>
+            <h3>映射缓存</h3>
+            <p>嵌入映射和分类映射保存在 pickle 文件中。后续启动直接读取 pickle，不再解析对应的 CSV。</p>
+            <span class="mechanism-tag">pickle</span>
+          </article>
+          <article class="panel mechanism-card">
+            <span class="mechanism-index">04</span>
+            <h3>批量向量化读取</h3>
+            <p>嵌入通过 np.fromfile 一次读入。维度、NaN、Inf、零向量与范数检查都在整批数组上完成；索引检索由 FAISS 执行。</p>
+            <span class="mechanism-tag">np.fromfile</span>
+          </article>
+          <article class="panel mechanism-card">
+            <span class="mechanism-index">05</span>
+            <h3>HNSW 内积检索</h3>
+            <p>两个索引都使用内积度量。库内向量在构建时归一化，查询向量在检索前归一化，因此内积结果可以作为余弦相似度。</p>
+            <span class="mechanism-tag">efSearch=32</span>
+          </article>
+          <article class="panel mechanism-card">
+            <span class="mechanism-index">06</span>
+            <h3>过取候选与分页</h3>
+            <p>融合阶段最多接收 400 个内容候选与 200 个评论候选，最终只保留 100 条。接口每页返回 12 条，价格与评价异步补全。</p>
+            <span class="mechanism-tag">100 → 12</span>
+          </article>
+        </div>
+
+        <h3 class="subhead">候选漏斗</h3>
+        <p class="subhead-lead">两条通道会各自多取一些候选，给融合和排除留出空间。最终 100 条结果再经过重排与分页。</p>
+        <ol class="funnel" aria-label="候选漏斗">
+          <li class="funnel-node">
+            <span class="funnel-kicker">内容通道</span>
+            <strong>≤ 400</strong>
+            <small>检索 400 + 输入数量</small>
+          </li>
+          <li class="funnel-arrow" aria-hidden="true">→</li>
+          <li class="funnel-node">
+            <span class="funnel-kicker">评论通道</span>
+            <strong>≤ 200</strong>
+            <small>检索 210 个向量</small>
+          </li>
+          <li class="funnel-arrow" aria-hidden="true">→</li>
+          <li class="funnel-node funnel-node--wide">
+            <span class="funnel-kicker">融合</span>
+            <strong>0.3 / 0.7</strong>
+            <small>合并、去重、排序</small>
+          </li>
+          <li class="funnel-arrow" aria-hidden="true">→</li>
+          <li class="funnel-node">
+            <span class="funnel-kicker">截断与重排</span>
+            <strong>Top 100</strong>
+            <small>排除输入游戏</small>
+          </li>
+          <li class="funnel-arrow" aria-hidden="true">→</li>
+          <li class="funnel-node">
+            <span class="funnel-kicker">分页</span>
+            <strong>12 / 页</strong>
+            <small>最多 9 页</small>
+          </li>
+        </ol>
+
+        <div class="data-split">
+          <div class="panel code-panel">
+            <p class="panel-kicker">HNSW</p>
+            <h3>索引参数</h3>
+            <p class="code-label">vector_index.py · 19–24 行</p>
+            <pre class="code-block" tabindex="0" aria-label="HNSW 索引构建的源码节选"><code>{{CODE_HNSW}}</code></pre>
+            <p class="mini-note">M 是 HNSW 的连接数，efConstruction 控制构建时的探索范围，efSearch 控制搜索时的探索范围。</p>
+          </div>
+          <div class="panel">
+            <p class="panel-kicker">INDEX NOTE</p>
+            <h3>关于 HNSW 的说明</h3>
+            <p>两种索引在 config.py 中当前都设为 HNSW。代码同时保留了 FLAT 路径 <code>faiss.IndexFlatIP</code>；切换配置后，系统会按新的文件名寻找索引，并在缺失时重建。</p>
+            <p>本页的计时结果是端到端 HTTP 往返测量，包含 Flask 处理与网络开销。</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">整页详情请求耗时</h3>
+        <p class="subhead-lead">推荐接口返回后，详情需要访问 Steam StoreBrowse。采集时对每组第一页的 12 个 appid 做了一次批量请求，耗时差异如下。</p>
+        <div class="timing-layout">
+          <figure class="panel timing-figure">
+            <figcaption>批量详情请求耗时（毫秒）</figcaption>
+            <div class="bar-chart" role="group" aria-label="六组批量详情请求耗时柱状图">
+              {{DETAIL_TIMING_CHART}}
+            </div>
+            <p class="chart-note">条形长度按线性比例显示。前两组不到 10 ms，后四组为 7.5 至 26.6 秒。补充测试中，对 Dota 2、Counter-Strike 2 与 Team Fortress 2 的首次批量请求耗时 2790.9 ms，同一请求在 1.2 秒后降至 9.9 ms，全新会话命中缓存耗时 10.1 ms。</p>
+          </figure>
+          <div class="panel timing-aside">
+            <p class="panel-kicker">WHY ASYNC</p>
+            <h3>详情不阻塞推荐返回</h3>
+            <p>推荐接口只返回本地计算结果。价格与评价由独立的详情请求获取，所以首屏推荐不等待外部 API。</p>
+            <p>前端为每张卡片单独请求详情。一张卡片的详情返回后，页面就可以更新这张卡片的价格、评价标签与评论数。</p>
+            <p>本轮采集的四组慢详情请求耗时在 7.5 至 26.6 秒之间。缓存命中后，重复请求的耗时降到毫秒级；补充实测记录中，同一批 appid 的两次请求分别是 2790.9 ms 与 9.9 ms。</p>
+          </div>
+        </div>
+
+        <footer class="source-line">
+          <span>数据与源码依据</span>
+          <a href="docs/data-test-notes.md">docs/data-test-notes.md</a>
+          <a href="docs/additional-api-tests.md">docs/additional-api-tests.md</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L358-L363" target="_blank" rel="noopener noreferrer">app.py:358–363</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/recommendation_system.py#L30-L135" target="_blank" rel="noopener noreferrer">recommendation_system.py:30–135</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/vector_index.py#L12-L33" target="_blank" rel="noopener noreferrer">vector_index.py:12–33</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="section section--gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>07</span> SCREENSHOTS</p>
+          <h2 id="gallery-title">界面与结果的截图记录</h2>
+          <p class="section-lead">十张截图来自部署实例在 2026-12-18 的页面状态。六张桌面截图覆盖全部样本，两张移动端截图展示 390 CSS 像素宽度下的布局，另外两张展示搜索交互和整页高度。</p>
+        </header>
+
+        <div class="gallery-toolbar">
+          <div class="filter-group" role="group" aria-label="按画面类型筛选截图">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部 <span>10</span></button>
+            <button class="filter-button" type="button" data-filter="desktop" aria-pressed="false">桌面结果 <span>6</span></button>
+            <button class="filter-button" type="button" data-filter="mobile" aria-pressed="false">移动端 <span>2</span></button>
+            <button class="filter-button" type="button" data-filter="interaction" aria-pressed="false">交互与长页 <span>2</span></button>
+          </div>
+          <p class="gallery-hint">访客点击任意截图可以放大查看。放大后可以使用键盘左右方向键切换。</p>
+        </div>
+        <p class="visually-hidden" id="gallery-status" aria-live="polite"></p>
+
+        <div class="gallery" id="gallery-grid">
+          {{GALLERY_ITEMS}}
+        </div>
+
+        <p class="section-footnote">六张桌面视口截图为 1440×960，移动端视口为 390×844，设备像素比为 2。整页截图是 1781×2273 像素，内容排版宽度为 1440 CSS 像素。截图通过 Chrome 中的浏览器自动化工具采集。</p>
+      </div>
+    </section>
+
+    <section class="section section--notes" id="notes" aria-labelledby="notes-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>08</span> ENGINEERING NOTES</p>
+          <h2 id="notes-title">实现观察：<span class="nowrap">源码与实测</span>中<span class="nowrap">补充的细节</span></h2>
+          <p class="section-lead">以下内容来自对 v2.7 源码与本次测试记录的核对。每条观察都给出事实、影响和源码位置，便于继续迭代。</p>
+        </header>
+
+        <div class="notes-top-grid">
+          <div class="panel baseline-panel">
+            <p class="panel-kicker">BASELINE</p>
+            <h3>核对基线</h3>
+            <dl class="baseline-list">
+              <div><dt>原项目版本</dt><dd>v2.7</dd></div>
+              <div><dt>Git 提交</dt><dd><code>f888880</code></dd></div>
+              <div><dt>融合权重</dt><dd><code>0.3</code> 内容 / <code>0.7</code> 评论</dd></div>
+              <div><dt>重排系数</dt><dd><code>0.5</code> 评论 / <code>0.5</code> 评分</dd></div>
+              <div><dt>索引类型</dt><dd>HNSW × 2</dd></div>
+              <div><dt>候选规模</dt><dd>400 + 200 → 100</dd></div>
+            </dl>
+            <p class="mini-note">API 路径显式传入 config.py 的 0.3/0.7，覆盖函数签名中的默认值 0.7/0.3。</p>
+          </div>
+
+          <div class="panel diff-panel">
+            <p class="panel-kicker">README vs CODE</p>
+            <h3>文档描述与当前代码的差异</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="README 与当前代码的差异">
+              <table class="data-table diff-table">
+                <thead>
+                  <tr>
+                    <th scope="col">主题</th>
+                    <th scope="col">README 的描述</th>
+                    <th scope="col">当前 v2.7 代码的事实</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>检索实现</td>
+                    <td>展示 NumPy 归一化、点积和 argsort 的检索示例。</td>
+                    <td>使用 FAISS。默认配置为 HNSW，代码中同时保留 FLAT 路径。</td>
+                  </tr>
+                  <tr>
+                    <td>融合与重排参数</td>
+                    <td>写有“0.7 相似度 + 0.3 评论权重”。</td>
+                    <td>双通道融合权重为 0.3 与 0.7；重排使用乘法修正，评论数量与评分的系数为 0.5 与 0.5。</td>
+                  </tr>
+                  <tr>
+                    <td>搜索范围</td>
+                    <td>使用方法称可以输入游戏名或游戏描述。</td>
+                    <td>只匹配 appid 与 name_lower，没有使用 short_description 等描述字段。</td>
+                  </tr>
+                  <tr>
+                    <td>每页条数</td>
+                    <td>请求与响应示例使用 per_page=10。</td>
+                    <td>接口默认值为 10，前端固定发送 12。</td>
+                  </tr>
+                  <tr>
+                    <td>接口与响应字段</td>
+                    <td>列出推荐、详情与搜索三个接口；流程说明提到评论数量。</td>
+                    <td>代码另有 GET /api/price，前端未调用。推荐响应不包含内部的 review_count 与 weighted_score。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-grid">
+          <article class="panel note-card">
+            <p class="panel-kicker">RERANK</p>
+            <h3>重排中的评分项当前为 0</h3>
+            <p>DataLoader 把 appid_to_user_score 初始化为空字典。内容通道读取不到评分时返回 0.0，评论通道固定返回 0.0，重排读取的 user_score_percentage 因此为 0。</p>
+            <p>当前重排实际生效的修正是相似度乘以评论数量权重。详情接口稍后取得的 Steam 好评率没有回写到重排输入。</p>
+            <p class="note-source"><a href="https://github.com/YsLtr/GREC/blob/f888880/data_loader.py#L339-L340" target="_blank" rel="noopener noreferrer">data_loader.py:339–340</a><a href="https://github.com/YsLtr/GREC/blob/f888880/recommendation_system.py#L188-L192" target="_blank" rel="noopener noreferrer">recommendation_system.py:188–192</a></p>
+          </article>
+
+          <article class="panel note-card">
+            <p class="panel-kicker">PAGINATION</p>
+            <h3>每次翻页都会重新计算 100 条结果</h3>
+            <p>每次 /api/recommend 请求都会先计算 k=100 的融合与重排，再按 page 与 per_page 切片。服务端没有分页结果缓存。</p>
+            <p>页数越多，重复执行的完整排序越多。前 100 条上限配合每页 12 条，决定最多返回 9 页。</p>
+            <p class="note-source"><a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L403-L417" target="_blank" rel="noopener noreferrer">app.py:403–417</a></p>
+          </article>
+
+          <article class="panel note-card">
+            <p class="panel-kicker">HYDRATION</p>
+            <h3>一页详情会发出 12 个请求</h3>
+            <p>后端 /api/game-details 支持一次传入多个 appid，前端却为每条推荐发送一个只含一个 appid 的请求。第一页因此产生 12 个请求。</p>
+            <p>详情接口没有限流装饰器。外部请求的压力可能集中到详情接口，推荐接口的限流不能覆盖这部分调用。</p>
+            <p class="note-source"><a href="https://github.com/YsLtr/GREC/blob/f888880/front/game_recommender.html#L970-L1005" target="_blank" rel="noopener noreferrer">front/game_recommender.html:970–1005</a><a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L476-L513" target="_blank" rel="noopener noreferrer">app.py:476–513</a></p>
+          </article>
+
+          <article class="panel note-card">
+            <p class="panel-kicker">RATE LIMIT</p>
+            <h3>限流状态只在当前进程内</h3>
+            <p>client_states 为每个 device_id 创建条目，代码没有删除路径。冷却、时间戳和在途标记都保存在进程内存中。设备 ID 由客户端 Cookie 提供。</p>
+            <p>清除 Cookie 可以换用新的设备标识。部署为多进程或多 worker 后，不同进程会各自计数。</p>
+            <p class="note-source"><a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L88-L191" target="_blank" rel="noopener noreferrer">app.py:88–191</a></p>
+          </article>
+
+          <article class="panel note-card">
+            <p class="panel-kicker">DATA CACHE</p>
+            <h3>读取格式与映射缓存有固定假设</h3>
+            <p>加载器用 np.fromfile 读取 .npy 文件，并按连续 float32 解析。映射 pickle 存在时直接返回。索引加载只校验文件与索引类型，不校验向量数量和映射顺序。</p>
+            <p>数据文件格式或缓存内容改变时，启动阶段需要额外校验。评论索引的 gameid 顺序每次启动按字典顺序重建，没有单独持久化。</p>
+            <p class="note-source"><a href="https://github.com/YsLtr/GREC/blob/f888880/data_loader.py#L38-L109" target="_blank" rel="noopener noreferrer">data_loader.py:38–109</a><a href="https://github.com/YsLtr/GREC/blob/f888880/vector_index.py#L89-L116" target="_blank" rel="noopener noreferrer">vector_index.py:89–116</a></p>
+          </article>
+
+          <article class="panel note-card">
+            <p class="panel-kicker">INPUT</p>
+            <h3>全零权重请求实测返回 500</h3>
+            <p>两个输入游戏的权重都为 0 时，推荐接口返回 HTTP 500 和 <code>{"error":"np.int64(-1)"}</code>，而不是可读的 400 校验错误。推荐流程在归一化前没有检查权重总和与符号，滑块本身允许用户把权重设为 0。</p>
+            <p>名称搜索依赖 pandas 对 name_lower 的全表子串匹配，没有倒排索引。搜索成本会随 applications_df 的行数增长。</p>
+            <p class="note-source"><a href="https://github.com/YsLtr/GREC/blob/f888880/recommendation_system.py#L148-L155" target="_blank" rel="noopener noreferrer">recommendation_system.py:148–155</a><a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L519-L540" target="_blank" rel="noopener noreferrer">app.py:519–540</a></p>
+          </article>
+
+          <article class="panel note-card">
+            <p class="panel-kicker">ORIGINAL FRONTEND</p>
+            <h3>原页面依赖 CDN，搜索项不可键盘聚焦</h3>
+            <p>原页面从 code.jquery.com 加载 jQuery 3.6.0。离线环境需要保证该 CDN 可访问，否则搜索、推荐与详情更新都不会执行。</p>
+            <p>搜索结果项使用 div 元素，没有 tabindex 或键盘处理，搜索输入也没有 label。键盘用户无法通过 Tab 聚焦搜索结果。展示页没有复用这些交互控件，而是把原页面的结果状态保存为静态快照。</p>
+            <p class="note-source"><a href="https://github.com/YsLtr/GREC/blob/f888880/front/game_recommender.html#L646" target="_blank" rel="noopener noreferrer">front/game_recommender.html:646</a><a href="https://github.com/YsLtr/GREC/blob/f888880/front/game_recommender.html#L651-L702" target="_blank" rel="noopener noreferrer">front/game_recommender.html:651–702</a></p>
+          </article>
+
+          <article class="panel note-card">
+            <p class="panel-kicker">NEXT</p>
+            <h3>可以继续验证的方向</h3>
+            <ul class="bullet-list bullet-list--tight">
+              <li>可以为相同 games 与 weights 的请求缓存推荐结果，供翻页复用。</li>
+              <li>可以把当前页的 appid 合并成一个批量详情请求。</li>
+              <li>可以在重排前填入已缓存的 Steam 好评率。</li>
+              <li>可以在权重归一化前校验非负、有限且总和大于 0。</li>
+              <li>可以为 HNSW 与 FLAT 建立固定查询集的召回率和耗时基准。</li>
+              <li>可以为限流状态与 Steam 缓存增加过期清理和共享存储方案。</li>
+            </ul>
+          </article>
+        </div>
+
+        <footer class="source-line">
+          <span>源码依据</span>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py" target="_blank" rel="noopener noreferrer">app.py @ f888880</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/recommendation_system.py" target="_blank" rel="noopener noreferrer">recommendation_system.py @ f888880</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/data_loader.py" target="_blank" rel="noopener noreferrer">data_loader.py @ f888880</a>
+          <a href="https://github.com/YsLtr/GREC/blob/f888880/front/game_recommender.html" target="_blank" rel="noopener noreferrer">front/game_recommender.html @ f888880</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="section section--sources" id="sources" aria-labelledby="sources-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>09</span> REPRODUCE</p>
+          <h2 id="sources-title">复现与来源</h2>
+          <p class="section-lead">展示页是独立静态项目，不需要后端或构建工具。在仓库根目录运行本地静态服务器即可查看。页面不依赖外部 CSS、JavaScript 或字体 CDN；封面、截图、字体和嵌入页面都保存在仓库内。</p>
+        </header>
+
+        <div class="source-grid">
+          <div class="panel source-command">
+            <p class="panel-kicker">RUN LOCALLY</p>
+            <h3>本地查看</h3>
+            <p>在仓库根目录运行以下命令，然后在浏览器打开 <code>http://localhost:8080/</code>。</p>
+            <pre class="code-block" tabindex="0" aria-label="本地启动命令"><code>python3 -m http.server 8080</code></pre>
+            <p class="mini-note"><code>index.html</code> 是唯一入口。静态嵌入页面位于 <code>embeds/</code>，实测数据与截图清单位于 <code>data/</code>，来源模板位于 <code>src/</code>。若修改了模板或测试数据，可以运行 <code>python3 scripts/build_index.py</code> 重新生成页面。</p>
+          </div>
+
+          <div class="panel source-list-panel">
+            <p class="panel-kicker">LINKS</p>
+            <h3>项目与资料</h3>
+            <ul class="source-list">
+              <li>
+                <a href="https://github.com/YsLtr/GREC" target="_blank" rel="noopener noreferrer">原项目 GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                <span>源码、README 与数据集说明</span>
+              </li>
+              <li>
+                <a href="http://172.18.20.118:5001/" target="_blank" rel="noopener noreferrer">已部署的 GREC 实例 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                <span>实时运行的后端与前端页面</span>
+              </li>
+              <li>
+                <a href="https://www.kaggle.com/datasets/crainbramp/steam-dataset-2025-multi-modal-gaming-analytics" target="_blank" rel="noopener noreferrer">Steam Dataset 2025 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                <span>Kaggle 数据集，CC BY 4.0</span>
+              </li>
+              <li>
+                <a href="data/recommendations.json">实测数据 <span class="file-tag">JSON</span></a>
+                <span>六组完整响应、详情、限流与耗时</span>
+              </li>
+              <li>
+                <a href="docs/data-test-notes.md">接口测试记录 <span class="file-tag">MD</span></a>
+                <span>请求方法、状态码、耗时和原始响应说明</span>
+              </li>
+              <li>
+                <a href="docs/additional-api-tests.md">补充测试记录 <span class="file-tag">MD</span></a>
+                <span>缓存命中、复现性与边界请求的实测结果</span>
+              </li>
+              <li>
+                <a href="data/screenshots-manifest.json">截图清单 <span class="file-tag">JSON</span></a>
+                <span>每张截图的来源、视口和说明</span>
+              </li>
+              <li>
+                <a href="design-system/grec-showcase/pages/home.md">设计系统 <span class="file-tag">MD</span></a>
+                <span>ui-ux-pro-max 生成结果与 Steam 覆盖项</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="provenance-note">
+          <h3>来源与许可</h3>
+          <p>Steam 名称、游戏封面和页面截图归 Valve 与各游戏权利人所有。本展示页用于项目说明，与 Valve 或 Steam 没有关联。</p>
+          <p>数据集来自 CrainBramp 的 Steam Dataset 2025，许可为 CC BY 4.0。字体使用 SIL Open Font License 下的 Noto Sans SC、Barlow Condensed 与 JetBrains Mono，许可文本保存在 <code>assets/fonts/licenses/</code>。</p>
+          <p>设计系统由 ui-ux-pro-max skill 的 <code>--design-system</code> 流程生成，并结合 Steam 商店的配色与布局参考调整。设计依据记录在 <code>design-system/grec-showcase/</code>。原项目代码的许可信息以 YsLtr/GREC 仓库中的文件为准。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand" href="#top" aria-label="GREC 展示页，返回顶部">
+        <span class="brand-mark" aria-hidden="true">G<span class="brand-mark-dot"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">GREC</span>
+          <span class="brand-sub">Steam 游戏推荐系统</span>
+        </span>
+      </a>
+      <a class="footer-top-link" href="#top">返回顶部 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+    </div>
+    <div class="container footer-legal">
+      <p>独立静态展示项目 · 数据采集于 2026-12-18 · 视觉参考：Steam 商店 · 设计系统：ui-ux-pro-max</p>
+      <p>Steam 名称、游戏封面与截图归各自权利人所有。本页与 Valve 或 Steam 没有关联。</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <div>
+          <p class="panel-kicker">SCREENSHOT</p>
+          <h2 id="lightbox-title">截图预览</h2>
+        </div>
+        <button class="lightbox-close" type="button" id="lightbox-close" aria-label="关闭截图预览">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav" type="button" id="lightbox-prev" aria-label="上一张截图">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+        </button>
+        <img id="lightbox-image" src="assets/img/screens/thumb/romance.webp" alt="" decoding="async">
+        <button class="lightbox-nav" type="button" id="lightbox-next" aria-label="下一张截图">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </button>
+      </div>
+      <div class="lightbox-caption-wrap">
+        <p id="lightbox-caption"></p>
+        <p class="lightbox-meta"><span id="lightbox-counter" aria-live="polite"></span><span>部署实例 · 2026-12-18</span></p>
+      </div>
+    </div>
+  </dialog>
+
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

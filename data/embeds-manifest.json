@@ -1,0 +1,50 @@
+{
+  "romance": {
+    "label": "恋爱冒险",
+    "file": "embeds/romance.html",
+    "cards": 12,
+    "covers_localized": 12,
+    "bytes": 82971,
+    "source": "raw/dom_romance.json"
+  },
+  "horror": {
+    "label": "恐怖合作",
+    "file": "embeds/horror.html",
+    "cards": 12,
+    "covers_localized": 12,
+    "bytes": 83206,
+    "source": "raw/dom_horror.json"
+  },
+  "management": {
+    "label": "经营模拟",
+    "file": "embeds/management.html",
+    "cards": 12,
+    "covers_localized": 12,
+    "bytes": 83707,
+    "source": "raw/dom_management.json"
+  },
+  "survival": {
+    "label": "生存建造",
+    "file": "embeds/survival.html",
+    "cards": 12,
+    "covers_localized": 12,
+    "bytes": 83707,
+    "source": "raw/dom_survival.json"
+  },
+  "actionrpg": {
+    "label": "动作角色扮演",
+    "file": "embeds/actionrpg.html",
+    "cards": 12,
+    "covers_localized": 12,
+    "bytes": 83468,
+    "source": "raw/dom_actionrpg.json"
+  },
+  "deckbuilder": {
+    "label": "卡牌策略",
+    "file": "embeds/deckbuilder.html",
+    "cards": 12,
+    "covers_localized": 12,
+    "bytes": 83426,
+    "source": "raw/dom_deckbuilder.json"
+  }
+}

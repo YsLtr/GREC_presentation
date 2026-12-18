@@ -1,0 +1,34 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "http://172.18.20.118:5001/api/recommend",
+    "json": {
+      "games": [
+        {
+          "appid": 264710,
+          "weight": 0.6
+        },
+        {
+          "appid": 242760,
+          "weight": 0.4
+        }
+      ],
+      "page": 1,
+      "per_page": 12
+    }
+  },
+  "status": 200,
+  "latency_ms": 580.1,
+  "response_headers": {
+    "Server": "Werkzeug/3.1.9 Python/3.10.12",
+    "Date": "Fri, 18 Dec 2026 02:49:17 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "8651",
+    "Set-Cookie": "device_id=device_308a6337-4513-48a4-a11b-18e165f566f3; Expires=Sun, 17 Jan 2027 02:49:17 GMT; Max-Age=2592000; Path=/",
+    "Access-Control-Allow-Origin": "*",
+    "Connection": "close"
+  },
+  "cookies_after": {
+    "device_id": "device_308a6337-4513-48a4-a11b-18e165f566f3"
+  }
+}

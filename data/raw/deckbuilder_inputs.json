@@ -1,0 +1,44 @@
+{
+  "646570": {
+    "request": {
+      "method": "GET",
+      "url": "http://172.18.20.118:5001/api/games",
+      "params": {
+        "q": "646570",
+        "limit": 10
+      }
+    },
+    "status": 200,
+    "latency_ms": 8.7,
+    "body": {
+      "games": [
+        {
+          "appid": 646570,
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg?t=1745019194",
+          "name": "Slay the Spire"
+        }
+      ]
+    }
+  },
+  "2379780": {
+    "request": {
+      "method": "GET",
+      "url": "http://172.18.20.118:5001/api/games",
+      "params": {
+        "q": "2379780",
+        "limit": 10
+      }
+    },
+    "status": 200,
+    "latency_ms": 7.7,
+    "body": {
+      "games": [
+        {
+          "appid": 2379780,
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2379780/7a85430784e4d613cdb0547414d8cf16ffa45747/header.jpg?t=1756911912",
+          "name": "Balatro"
+        }
+      ]
+    }
+  }
+}

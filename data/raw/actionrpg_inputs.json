@@ -1,0 +1,44 @@
+{
+  "1245620": {
+    "request": {
+      "method": "GET",
+      "url": "http://172.18.20.118:5001/api/games",
+      "params": {
+        "q": "1245620",
+        "limit": 10
+      }
+    },
+    "status": 200,
+    "latency_ms": 9.1,
+    "body": {
+      "games": [
+        {
+          "appid": 1245620,
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1748630546",
+          "name": "ELDEN RING"
+        }
+      ]
+    }
+  },
+  "367520": {
+    "request": {
+      "method": "GET",
+      "url": "http://172.18.20.118:5001/api/games",
+      "params": {
+        "q": "367520",
+        "limit": 10
+      }
+    },
+    "status": 200,
+    "latency_ms": 7.8,
+    "body": {
+      "games": [
+        {
+          "appid": 367520,
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg?t=1695270428",
+          "name": "Hollow Knight"
+        }
+      ]
+    }
+  }
+}

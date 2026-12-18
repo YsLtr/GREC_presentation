@@ -1,0 +1,64 @@
+{
+  "page1": {
+    "request": {
+      "method": "POST",
+      "url": "http://172.18.20.118:5001/api/recommend",
+      "json": {
+        "games": [
+          {
+            "appid": 324160,
+            "weight": 0.7
+          },
+          {
+            "appid": 1144400,
+            "weight": 0.3
+          }
+        ],
+        "per_page": 12,
+        "page": 1
+      }
+    },
+    "status": 200,
+    "latency_ms": 533.5,
+    "response_headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.10.12",
+      "Date": "Fri, 18 Dec 2026 02:50:43 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "8024",
+      "Set-Cookie": "device_id=device_151686da-7149-4f02-a009-9a48ba9b333d; Expires=Sun, 17 Jan 2027 02:50:43 GMT; Max-Age=2592000; Path=/",
+      "Access-Control-Allow-Origin": "*",
+      "Connection": "close"
+    }
+  },
+  "page2": {
+    "request": {
+      "method": "POST",
+      "url": "http://172.18.20.118:5001/api/recommend",
+      "json": {
+        "games": [
+          {
+            "appid": 324160,
+            "weight": 0.7
+          },
+          {
+            "appid": 1144400,
+            "weight": 0.3
+          }
+        ],
+        "per_page": 12,
+        "page": 2
+      }
+    },
+    "status": 200,
+    "latency_ms": 532.6,
+    "response_headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.10.12",
+      "Date": "Fri, 18 Dec 2026 02:50:45 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "8355",
+      "Access-Control-Allow-Origin": "*",
+      "Connection": "close"
+    }
+  },
+  "wait_between_requests_s": 1.3
+}

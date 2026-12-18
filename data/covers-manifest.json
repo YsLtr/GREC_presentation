@@ -1,0 +1,977 @@
+{
+  "324160": {
+    "appid": 324160,
+    "name": "CLANNAD",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/324160/header.jpg?t=1711546691",
+    "path": "assets/img/games/324160.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 18374,
+    "roles": [
+      "input"
+    ]
+  },
+  "2399220": {
+    "appid": 2399220,
+    "name": "NUKITASHI",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399220/51723d97e4699bb656d2b82095a9aaf19c0ac81e/header.jpg?t=1754042988",
+    "path": "assets/img/games/2399220.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25816,
+    "roles": [
+      "romance"
+    ]
+  },
+  "1829980": {
+    "appid": 1829980,
+    "name": "Café Stella and the Reaper's Butterflies",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1829980/77ebfe9ad2a36c9d9c27c3cfa2832250295fd85e/header.jpg?t=1752127870",
+    "path": "assets/img/games/1829980.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 27718,
+    "roles": [
+      "romance"
+    ]
+  },
+  "2786680": {
+    "appid": 2786680,
+    "name": "Knowledge, or know Lady",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2786680/header.jpg?t=1756116902",
+    "path": "assets/img/games/2786680.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 24048,
+    "roles": [
+      "romance"
+    ]
+  },
+  "897220": {
+    "appid": 897220,
+    "name": "Summer Pockets",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/897220/header.jpg?t=1732683225",
+    "path": "assets/img/games/897220.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 35528,
+    "roles": [
+      "romance"
+    ]
+  },
+  "1144400": {
+    "appid": 1144400,
+    "name": "Senren＊Banka",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144400/header.jpg?t=1752128014",
+    "path": "assets/img/games/1144400.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 31958,
+    "roles": [
+      "input"
+    ]
+  },
+  "2614070": {
+    "appid": 2614070,
+    "name": "NUKITASHI 2",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2614070/header.jpg?t=1754042989",
+    "path": "assets/img/games/2614070.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 19606,
+    "roles": [
+      "romance"
+    ]
+  },
+  "1230140": {
+    "appid": 1230140,
+    "name": "ATRI -My Dear Moments-",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/header.jpg?t=1736225576",
+    "path": "assets/img/games/1230140.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 31154,
+    "roles": [
+      "romance"
+    ]
+  },
+  "739630": {
+    "appid": 739630,
+    "name": "Phasmophobia",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg?t=1755018414",
+    "path": "assets/img/games/739630.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 10876,
+    "roles": [
+      "input"
+    ]
+  },
+  "2258770": {
+    "appid": 2258770,
+    "name": "The Shell Part I: Inferno",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2258770/header.jpg?t=1737508970",
+    "path": "assets/img/games/2258770.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 15670,
+    "roles": [
+      "romance"
+    ]
+  },
+  "583090": {
+    "appid": 583090,
+    "name": "SeaBed",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/583090/header.jpg?t=1732731242",
+    "path": "assets/img/games/583090.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 24040,
+    "roles": [
+      "romance"
+    ]
+  },
+  "1277930": {
+    "appid": 1277930,
+    "name": "Riddle Joker",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1277930/header.jpg?t=1752127901",
+    "path": "assets/img/games/1277930.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 34994,
+    "roles": [
+      "romance"
+    ]
+  },
+  "589530": {
+    "appid": 589530,
+    "name": "Hakuoki: Kyoto Winds",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/589530/header.jpg?t=1730839650",
+    "path": "assets/img/games/589530.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25484,
+    "roles": [
+      "romance"
+    ]
+  },
+  "1156990": {
+    "appid": 1156990,
+    "name": "Return to Shironagasu Island",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1156990/header.jpg?t=1743423069",
+    "path": "assets/img/games/1156990.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 23316,
+    "roles": [
+      "romance"
+    ]
+  },
+  "1929610": {
+    "appid": 1929610,
+    "name": "Demonologist",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929610/header.jpg?t=1751279240",
+    "path": "assets/img/games/1929610.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 15104,
+    "roles": [
+      "horror"
+    ]
+  },
+  "602960": {
+    "appid": 602960,
+    "name": "Barotrauma",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/602960/header.jpg?t=1750262405",
+    "path": "assets/img/games/602960.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 37220,
+    "roles": [
+      "horror",
+      "survival"
+    ]
+  },
+  "3241660": {
+    "appid": 3241660,
+    "name": "R.E.P.O.",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/1ea445e044a2d5b09cfa8291350b63ebed6e5741/header.jpg?t=1750949552",
+    "path": "assets/img/games/3241660.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 17316,
+    "roles": [
+      "horror"
+    ]
+  },
+  "2208570": {
+    "appid": 2208570,
+    "name": "Dark Hours",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208570/85c688c6bced75c3a4385758638e4c988f61a1d4/header.jpg?t=1756458801",
+    "path": "assets/img/games/2208570.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 10190,
+    "roles": [
+      "horror"
+    ]
+  },
+  "615530": {
+    "appid": 615530,
+    "name": "Love, Money, Rock'n'Roll",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/615530/header.jpg?t=1748442614",
+    "path": "assets/img/games/615530.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 28942,
+    "roles": [
+      "romance"
+    ]
+  },
+  "2737070": {
+    "appid": 2737070,
+    "name": "Crime Simulator",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2737070/header.jpg?t=1754993321",
+    "path": "assets/img/games/2737070.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 14908,
+    "roles": [
+      "horror"
+    ]
+  },
+  "3176060": {
+    "appid": 3176060,
+    "name": "Emissary Zero",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3176060/24364d74d56334dcb9b93031603a4ba107ecf0d7/header.jpg?t=1753538138",
+    "path": "assets/img/games/3176060.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 20890,
+    "roles": [
+      "horror"
+    ]
+  },
+  "1966720": {
+    "appid": 1966720,
+    "name": "Lethal Company",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg?t=1750273815",
+    "path": "assets/img/games/1966720.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 22022,
+    "roles": [
+      "input"
+    ]
+  },
+  "2242760": {
+    "appid": 2242760,
+    "name": "The Escape: Together",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2242760/header.jpg?t=1755941865",
+    "path": "assets/img/games/2242760.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 6712,
+    "roles": [
+      "horror"
+    ]
+  },
+  "2695940": {
+    "appid": 2695940,
+    "name": "PANICORE",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2695940/ae7913a03788c22d396b39f99cdea71d017a469d/header.jpg?t=1747322023",
+    "path": "assets/img/games/2695940.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 16568,
+    "roles": [
+      "horror"
+    ]
+  },
+  "2764750": {
+    "appid": 2764750,
+    "name": "The Other Side",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2764750/header.jpg?t=1752375584",
+    "path": "assets/img/games/2764750.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 3404,
+    "roles": [
+      "horror"
+    ]
+  },
+  "945360": {
+    "appid": 945360,
+    "name": "Among Us",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/header.jpg?t=1746224720",
+    "path": "assets/img/games/945360.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 19734,
+    "roles": [
+      "horror"
+    ]
+  },
+  "2197890": {
+    "appid": 2197890,
+    "name": "Paranormal Cleanup",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2197890/57fc44b70aec2940c644c5399c8f36c8fca77391/header.jpg?t=1748642528",
+    "path": "assets/img/games/2197890.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 22396,
+    "roles": [
+      "horror"
+    ]
+  },
+  "619540": {
+    "appid": 619540,
+    "name": "Darkwater",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/619540/468c5b29c2c811db086524b998b843ad7299c7af/header_alt_assets_0.jpg?t=1755022970",
+    "path": "assets/img/games/619540.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 18162,
+    "roles": [
+      "horror"
+    ]
+  },
+  "666140": {
+    "appid": 666140,
+    "name": "My Time at Portia",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/666140/header.jpg?t=1744872501",
+    "path": "assets/img/games/666140.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 26654,
+    "roles": [
+      "management"
+    ]
+  },
+  "1649080": {
+    "appid": 1649080,
+    "name": "Two Point Campus",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1649080/header.jpg?t=1733396649",
+    "path": "assets/img/games/1649080.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 23152,
+    "roles": [
+      "management"
+    ]
+  },
+  "1239080": {
+    "appid": 1239080,
+    "name": "Door Kickers 2: Task Force North",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239080/header.jpg?t=1739392511",
+    "path": "assets/img/games/1239080.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 27014,
+    "roles": [
+      "management"
+    ]
+  },
+  "535930": {
+    "appid": 535930,
+    "name": "Two Point Hospital",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/535930/header.jpg?t=1726486228",
+    "path": "assets/img/games/535930.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 27344,
+    "roles": [
+      "input"
+    ]
+  },
+  "362620": {
+    "appid": 362620,
+    "name": "Software Inc.",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/362620/header.jpg?t=1745827285",
+    "path": "assets/img/games/362620.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 30176,
+    "roles": [
+      "management"
+    ]
+  },
+  "493340": {
+    "appid": 493340,
+    "name": "Planet Coaster",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/493340/header.jpg?t=1725377481",
+    "path": "assets/img/games/493340.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 33328,
+    "roles": [
+      "input"
+    ]
+  },
+  "1282730": {
+    "appid": 1282730,
+    "name": "Loop Hero",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282730/header.jpg?t=1751489185",
+    "path": "assets/img/games/1282730.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 31952,
+    "roles": [
+      "management"
+    ]
+  },
+  "239820": {
+    "appid": 239820,
+    "name": "Game Dev Tycoon",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239820/header.jpg?t=1737607927",
+    "path": "assets/img/games/239820.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 19420,
+    "roles": [
+      "management"
+    ]
+  },
+  "1602000": {
+    "appid": 1602000,
+    "name": "Hotel Architect",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602000/014699f1eca212ce95394916c7f30510fe964e3f/header_alt_assets_3.jpg?t=1756832099",
+    "path": "assets/img/games/1602000.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 34186,
+    "roles": [
+      "management"
+    ]
+  },
+  "569480": {
+    "appid": 569480,
+    "name": "Kingdoms and Castles",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/569480/8d81f621d1d7a7ec4ca34e21d658f89bad8b2929/header.jpg?t=1743536979",
+    "path": "assets/img/games/569480.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 34250,
+    "roles": [
+      "management"
+    ]
+  },
+  "242920": {
+    "appid": 242920,
+    "name": "Banished",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242920/header.jpg?t=1667584747",
+    "path": "assets/img/games/242920.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 29498,
+    "roles": [
+      "management"
+    ]
+  },
+  "1326470": {
+    "appid": 1326470,
+    "name": "Sons Of The Forest",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+    "path": "assets/img/games/1326470.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 11078,
+    "roles": [
+      "survival"
+    ]
+  },
+  "264710": {
+    "appid": 264710,
+    "name": "Subnautica",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg?t=1751944840",
+    "path": "assets/img/games/264710.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25948,
+    "roles": [
+      "input"
+    ]
+  },
+  "418240": {
+    "appid": 418240,
+    "name": "Shadow Tactics: Blades of the Shogun",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418240/header.jpg?t=1749228498",
+    "path": "assets/img/games/418240.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 24078,
+    "roles": [
+      "management"
+    ]
+  },
+  "1149620": {
+    "appid": 1149620,
+    "name": "Gas Station Simulator",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149620/02e5880b4eb2a8d6224f2261c8b6979398e5dda7/header.jpg?t=1756277404",
+    "path": "assets/img/games/1149620.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 26646,
+    "roles": [
+      "management"
+    ]
+  },
+  "641990": {
+    "appid": 641990,
+    "name": "The Escapists 2",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/641990/header.jpg?t=1726561627",
+    "path": "assets/img/games/641990.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 27380,
+    "roles": [
+      "management"
+    ]
+  },
+  "2080690": {
+    "appid": 2080690,
+    "name": "Sunkenland",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2080690/header.jpg?t=1748457033",
+    "path": "assets/img/games/2080690.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25716,
+    "roles": [
+      "survival"
+    ]
+  },
+  "242760": {
+    "appid": 242760,
+    "name": "The Forest",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242760/header.jpg?t=1699381053",
+    "path": "assets/img/games/242760.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 17172,
+    "roles": [
+      "input"
+    ]
+  },
+  "1967630": {
+    "appid": 1967630,
+    "name": "Survival: Fountain of Youth",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1967630/header.jpg?t=1747829204",
+    "path": "assets/img/games/1967630.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 19740,
+    "roles": [
+      "survival"
+    ]
+  },
+  "313120": {
+    "appid": 313120,
+    "name": "Stranded Deep",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/313120/header.jpg?t=1727731485",
+    "path": "assets/img/games/313120.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 8984,
+    "roles": [
+      "survival"
+    ]
+  },
+  "1324130": {
+    "appid": 1324130,
+    "name": "Stranded: Alien Dawn",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1324130/header.jpg?t=1756301285",
+    "path": "assets/img/games/1324130.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 32398,
+    "roles": [
+      "survival"
+    ]
+  },
+  "1713350": {
+    "appid": 1713350,
+    "name": "Project Castaway",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1713350/header.jpg?t=1742583319",
+    "path": "assets/img/games/1713350.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 19502,
+    "roles": [
+      "survival"
+    ]
+  },
+  "2075580": {
+    "appid": 2075580,
+    "name": "Under A New Sun",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2075580/header.jpg?t=1756729988",
+    "path": "assets/img/games/2075580.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 14592,
+    "roles": [
+      "survival"
+    ]
+  },
+  "1641960": {
+    "appid": 1641960,
+    "name": "Forever Skies",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1641960/5afd7a74cd852f48c07294a9a2a1a2801af87aeb/header.jpg?t=1756725748",
+    "path": "assets/img/games/1641960.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 31566,
+    "roles": [
+      "survival"
+    ]
+  },
+  "1245620": {
+    "appid": 1245620,
+    "name": "ELDEN RING",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1748630546",
+    "path": "assets/img/games/1245620.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 15832,
+    "roles": [
+      "input"
+    ]
+  },
+  "846770": {
+    "appid": 846770,
+    "name": "DYSMANTLE",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/846770/header.jpg?t=1730985288",
+    "path": "assets/img/games/846770.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 21184,
+    "roles": [
+      "survival"
+    ]
+  },
+  "768200": {
+    "appid": 768200,
+    "name": "Smalland: Survive the Wilds",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/768200/f9a8448a46296ce7b77eda64c988326ad2efd651/header_alt_assets_4.jpg?t=1755189428",
+    "path": "assets/img/games/768200.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 31422,
+    "roles": [
+      "survival"
+    ]
+  },
+  "1203620": {
+    "appid": 1203620,
+    "name": "Enshrouded",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/e67cd0b0a988dd61beaf0c9f0782ba0dcc23e0fa/header.jpg?t=1753813743",
+    "path": "assets/img/games/1203620.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25002,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "105600": {
+    "appid": 105600,
+    "name": "Terraria",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1731252354",
+    "path": "assets/img/games/105600.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 32262,
+    "roles": [
+      "actionrpg",
+      "deckbuilder"
+    ]
+  },
+  "367520": {
+    "appid": 367520,
+    "name": "Hollow Knight",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg?t=1695270428",
+    "path": "assets/img/games/367520.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 24768,
+    "roles": [
+      "input"
+    ]
+  },
+  "1184370": {
+    "appid": 1184370,
+    "name": "Pathfinder: Wrath of the Righteous - Enhanced Edition",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1184370/header.jpg?t=1750967452",
+    "path": "assets/img/games/1184370.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 20844,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "1369630": {
+    "appid": 1369630,
+    "name": "ENDER LILIES: Quietus of the Knights",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1369630/header.jpg?t=1713433509",
+    "path": "assets/img/games/1369630.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 23672,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "2218970": {
+    "appid": 2218970,
+    "name": "Plains of Pain",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218970/057914aa1f764408127bdce54685452e0677d2ca/header.jpg?t=1753451304",
+    "path": "assets/img/games/2218970.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 29484,
+    "roles": [
+      "survival"
+    ]
+  },
+  "374320": {
+    "appid": 374320,
+    "name": "DARK SOULS™ III",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg?t=1748630784",
+    "path": "assets/img/games/374320.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 24648,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "2784470": {
+    "appid": 2784470,
+    "name": "9 Kings",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2784470/696583b4634bfd2777a516cfc59b752f06150c62/header.jpg?t=1755248616",
+    "path": "assets/img/games/2784470.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 29978,
+    "roles": [
+      "actionrpg",
+      "deckbuilder"
+    ]
+  },
+  "2622380": {
+    "appid": 2622380,
+    "name": "ELDEN RING NIGHTREIGN",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2622380/header.jpg?t=1753977256",
+    "path": "assets/img/games/2622380.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 21032,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "1174180": {
+    "appid": 1174180,
+    "name": "Red Dead Redemption 2",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1720558643",
+    "path": "assets/img/games/1174180.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 23814,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "1086940": {
+    "appid": 1086940,
+    "name": "Baldur's Gate 3",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1748346026",
+    "path": "assets/img/games/1086940.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 28102,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "250900": {
+    "appid": 250900,
+    "name": "The Binding of Isaac: Rebirth",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/250900/header.jpg?t=1731977365",
+    "path": "assets/img/games/250900.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 13318,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "292030": {
+    "appid": 292030,
+    "name": "The Witcher 3: Wild Hunt",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/ad9240e088f953a84aee814034c50a6a92bf4516/header.jpg?t=1756366569",
+    "path": "assets/img/games/292030.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25160,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "646570": {
+    "appid": 646570,
+    "name": "Slay the Spire",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg?t=1745019194",
+    "path": "assets/img/games/646570.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 24032,
+    "roles": [
+      "input"
+    ]
+  },
+  "814380": {
+    "appid": 814380,
+    "name": "Sekiro™: Shadows Die Twice - GOTY Edition",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg?t=1754933982",
+    "path": "assets/img/games/814380.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 20460,
+    "roles": [
+      "actionrpg"
+    ]
+  },
+  "998740": {
+    "appid": 998740,
+    "name": "Ring of Pain",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/998740/header.jpg?t=1754979057",
+    "path": "assets/img/games/998740.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25984,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "2187290": {
+    "appid": 2187290,
+    "name": "Wall World",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2187290/header.jpg?t=1755517063",
+    "path": "assets/img/games/2187290.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 29052,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "2379780": {
+    "appid": 2379780,
+    "name": "Balatro",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2379780/7a85430784e4d613cdb0547414d8cf16ffa45747/header.jpg?t=1756911912",
+    "path": "assets/img/games/2379780.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 21174,
+    "roles": [
+      "input"
+    ]
+  },
+  "2026820": {
+    "appid": 2026820,
+    "name": "Die in the Dungeon",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2026820/header.jpg?t=1755863842",
+    "path": "assets/img/games/2026820.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 19136,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "1811990": {
+    "appid": 1811990,
+    "name": "Wildfrost",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811990/3a7b21978b77eea47d91214ce3bc7f7e861fe986/header_alt_assets_2.jpg?t=1753370798",
+    "path": "assets/img/games/1811990.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 46832,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "2103140": {
+    "appid": 2103140,
+    "name": "Magicraft",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2103140/c67d87d288165604423bcac5f3857d555f9dabd9/header.jpg?t=1756888314",
+    "path": "assets/img/games/2103140.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25850,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "1830970": {
+    "appid": 1830970,
+    "name": "The Last Flame",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1830970/header.jpg?t=1740882789",
+    "path": "assets/img/games/1830970.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 35808,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "1815570": {
+    "appid": 1815570,
+    "name": "Aces & Adventures",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1815570/header.jpg?t=1731955791",
+    "path": "assets/img/games/1815570.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 34378,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "3553210": {
+    "appid": 3553210,
+    "name": "Auto Rogue",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3553210/110782b30af43c4a40e036fcbd00fcaab6a87bb4/header.jpg?t=1748424098",
+    "path": "assets/img/games/3553210.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 25610,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "2564520": {
+    "appid": 2564520,
+    "name": "Lost in Random: The Eternal Die",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2564520/af9d8114bbb142043fe17162e341ef04b9faf73a/header.jpg?t=1756905281",
+    "path": "assets/img/games/2564520.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 19230,
+    "roles": [
+      "deckbuilder"
+    ]
+  },
+  "3333700": {
+    "appid": 3333700,
+    "name": "The Royal Writ",
+    "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333700/0a5dc22c52d71db15651d9b461bac1e354402059/header.jpg?t=1756160949",
+    "path": "assets/img/games/3333700.webp",
+    "width": 460,
+    "height": 215,
+    "bytes": 30942,
+    "roles": [
+      "deckbuilder"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "739630": {
+    "request": {
+      "method": "GET",
+      "url": "http://172.18.20.118:5001/api/games",
+      "params": {
+        "q": "739630",
+        "limit": 10
+      }
+    },
+    "status": 200,
+    "latency_ms": 12.1,
+    "body": {
+      "games": [
+        {
+          "appid": 739630,
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg?t=1755018414",
+          "name": "Phasmophobia"
+        }
+      ]
+    }
+  },
+  "1966720": {
+    "request": {
+      "method": "GET",
+      "url": "http://172.18.20.118:5001/api/games",
+      "params": {
+        "q": "1966720",
+        "limit": 10
+      }
+    },
+    "status": 200,
+    "latency_ms": 10.3,
+    "body": {
+      "games": [
+        {
+          "appid": 1966720,
+          "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg?t=1750273815",
+          "name": "Lethal Company"
+        }
+      ]
+    }
+  }
+}
