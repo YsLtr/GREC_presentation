@@ -94,4 +94,4 @@ Contrast was checked against the actual surfaces. The main page and each embedde
 - Skill output: `../MASTER.md` (generated 2026-12-18).
 - Live Steam reference details: `docs/visual-reference.md`.
 - Page implementation: `index.html`, `src/index.template.html`, `assets/css/main.css`, `assets/js/main.js`.
-- Test evidence: `docs/data-test-notes.md`, `docs/additional-api-tests.md`, `docs/site-qa.md`.
+- Test evidence: `test-record.html`.

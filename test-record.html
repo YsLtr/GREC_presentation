@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a21">
+  <meta name="description" content="GREC 合并测试记录：首轮接口实测、补充接口实测与页面展示测试，包含六类推荐、限流、缓存、复现性、边界请求、交互、响应式与无障碍检查结果。">
+  <title>GREC 测试记录 · 接口、缓存、限流与页面展示</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/test-record.css">
+</head>
+<body class="record-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html#top" aria-label="GREC 展示页，返回首页">
+        <span class="brand-mark" aria-hidden="true">G<span class="brand-mark-dot"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">GREC</span>
+          <span class="brand-sub">测试记录</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-small" href="index.html">返回展示页</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="测试记录目录">
+    <div class="container section-nav-inner">
+      <a href="#summary">概要</a>
+      <a href="#environment">环境</a>
+      <a href="#api-first">首轮接口</a>
+      <a href="#api-supplement">补充接口</a>
+      <a href="#page-display">页面展示</a>
+      <a href="#findings">结论</a>
+      <a href="#reproduce">复现</a>
+      <span class="nav-note">TEST RECORD · 2026-12-18</span>
+    </div>
+  </nav>
+
+  <main id="main" class="record-main">
+    <section class="record-cover" id="summary" aria-labelledby="record-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container record-cover-inner">
+        <div class="record-cover-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> TEST RECORD <span class="eyebrow-version">V2.7 · f888880</span></p>
+          <h1 id="record-title">
+            <span class="record-title-grec">GREC</span>
+            <span class="record-title-cn">测试记录</span>
+          </h1>
+          <p class="record-lead">本页合并 2026-12-18 执行的首轮接口实测、补充接口实测与页面展示测试。接口测试对象是部署实例 http://172.18.20.118:5001。页面测试对象是本地静态展示页。下面的状态码、耗时、复现结果、截图与无障碍检查都来自实际执行。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="#api-first">查看首轮接口实测</a>
+            <a class="btn btn-ghost btn-large" href="#page-display">查看页面展示测试</a>
+          </div>
+        </div>
+
+        <div class="record-board" role="group" aria-label="测试轮次与结果">
+          <div class="record-board-head">
+            <span>测试轮次</span>
+            <span>结果</span>
+          </div>
+          <div class="record-board-row">
+            <span class="record-board-index" aria-hidden="true">01</span>
+            <div class="record-board-main">
+              <strong>首轮接口实测</strong>
+              <small>六组推荐 · 限流 · 分页</small>
+            </div>
+            <span class="status status--ok">通过</span>
+          </div>
+          <div class="record-board-row">
+            <span class="record-board-index" aria-hidden="true">02</span>
+            <div class="record-board-main">
+              <strong>补充接口实测</strong>
+              <small>缓存 · 复现性 · 边界 · CORS</small>
+            </div>
+            <span class="status status--warn">通过 · 观察 1</span>
+          </div>
+          <div class="record-board-row">
+            <span class="record-board-index" aria-hidden="true">03</span>
+            <div class="record-board-main">
+              <strong>页面展示测试</strong>
+              <small>交互 · 响应式 · 无障碍</small>
+            </div>
+            <span class="status status--ok">通过</span>
+          </div>
+          <div class="record-board-row">
+            <span class="record-board-index" aria-hidden="true">04</span>
+            <div class="record-board-main">
+              <strong>静态与数据检查</strong>
+              <small>本地引用 · 结构 · 数据一致性</small>
+            </div>
+            <span class="status status--ok">通过</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="record-metrics" aria-label="关键测试结果">
+          <div class="record-metric">
+            <dt>推荐结果复现一致</dt>
+            <dd>6 / 6</dd>
+          </div>
+          <div class="record-metric">
+            <dt>详情缓存命中前后</dt>
+            <dd>2790.9 <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden"> 到 </span> 9.9<span class="unit">ms</span></dd>
+          </div>
+          <div class="record-metric">
+            <dt>axe 违规 · 主页面 / 快照 / 本页</dt>
+            <dd>0</dd>
+          </div>
+          <div class="record-metric">
+            <dt>页面展示测试宽度</dt>
+            <dd>320–1440<span class="unit">px</span></dd>
+          </div>
+        </dl>
+        <p class="record-footnote">测试日期为 2026-12-18（Asia/Shanghai）。接口测试使用 Python requests；页面测试使用 Chrome、agent-browser-cli 与 axe-core 4.10.2。接口版本为 GREC v2.7，提交为 f888880。</p>
+      </div>
+    </section>
+
+    <section class="record-section record-section--environment" id="environment" aria-labelledby="environment-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>01</span> TEST ENVIRONMENT</p>
+          <h2 id="environment-title">测试环境与范围</h2>
+          <p class="section-lead">本记录覆盖三类测试。接口测试验证部署实例的返回、限流、缓存与边界。页面测试验证静态展示页的渲染、交互与可访问性。三类测试在同一天执行，结果在本页统一记录。</p>
+        </header>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="测试轮次">
+          <table class="data-table record-table">
+            <thead>
+              <tr>
+                <th scope="col">轮次</th>
+                <th scope="col">时间</th>
+                <th scope="col">对象</th>
+                <th scope="col">方法</th>
+                <th scope="col">结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>首轮接口实测</td>
+                <td>10:49:03–10:50:45</td>
+                <td>部署实例 HTTP API</td>
+                <td>Python requests；六组推荐、详情、限流与分页</td>
+                <td><span class="status status--ok">通过</span></td>
+              </tr>
+              <tr>
+                <td>补充接口实测</td>
+                <td>11:33:32–11:35:21</td>
+                <td>部署实例 HTTP API</td>
+                <td>Python requests；缓存、复现性、边界与 CORS</td>
+                <td><span class="status status--warn">通过 · 观察 1</span></td>
+              </tr>
+              <tr>
+                <td>页面展示测试</td>
+                <td>2026-12-18</td>
+                <td>本地展示页与内嵌快照</td>
+                <td>Chrome、agent-browser-cli、axe-core 与 check_site.py</td>
+                <td><span class="status status--ok">通过</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="record-env-grid">
+          <article class="record-card">
+            <h3>接口测试环境</h3>
+            <ul class="bullet-list bullet-list--tight">
+              <li>接口测试对象是已部署实例 <code>http://172.18.20.118:5001</code>，项目版本为 v2.7，提交为 f888880。</li>
+              <li>客户端使用 Python requests。耗时由 <code>time.perf_counter</code> 在请求前后计时，单位为毫秒，包含完整 HTTP 往返与服务器处理。</li>
+              <li>六组样本与六组复现请求各自使用独立 Session；<code>/api/recommend</code> 请求之间至少间隔 1.3 秒。</li>
+              <li>测试脚本只调用公开接口，没有修改部署服务与数据集。</li>
+            </ul>
+          </article>
+
+          <article class="record-card">
+            <h3>页面测试环境</h3>
+            <ul class="bullet-list bullet-list--tight">
+              <li>页面测试对象是本地 <code>http://127.0.0.1:8091/</code>。入口为 <code>index.html</code>，测试记录为本页 <code>test-record.html</code>。</li>
+              <li>浏览器为 Chrome，通过 <code>agent-browser-cli</code> 驱动。测试使用 CDP 设备指标覆盖视口，视口包括 1440×960、1024×768、768×1024、390×844、375×812 与 320×700。</li>
+              <li>移动端视口使用 DPR 2。无障碍审计使用 axe-core 4.10.2，静态检查使用 <code>scripts/check_site.py</code>。</li>
+              <li>浏览器自动化扩展与翻译扩展注入的悬浮层在审计前隐藏。这些悬浮层不属于站点代码，也不随站点分发。</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="record-source-note">首轮测试采集了六组推荐、六组批量详情、限流验证与分页验证。补充测试共发出 24 个 HTTP 请求：GET /api/games 5 次、POST /api/recommend 9 次、POST /api/game-details 8 次，以及 OPTIONS /api/recommend 2 次。页面测试覆盖展示页、六个内嵌快照、图库、灯箱和本记录页。</p>
+      </div>
+    </section>
+
+    <section class="record-section record-section--first" id="api-first" aria-labelledby="api-first-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>02</span> FIRST ROUND API</p>
+          <h2 id="api-first-title">首轮接口实测</h2>
+          <p class="section-lead">首轮测试在 2026-12-18 10:49:03 至 10:50:45 完成。六组输入各用独立会话请求第一页 12 条结果，然后批量获取详情。测试同时记录限流、分页与客户端耗时。</p>
+        </header>
+
+        <h3 class="record-subhead">测试输入</h3>
+        <p class="record-prose">六组输入游戏与权重如下。输入名称与封面通过 <code>GET /api/games?q=&lt;appid&gt;&amp;limit=10</code> 查询，并保存到结果文件。</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="首轮测试输入">
+          <table class="data-table record-table">
+            <thead>
+              <tr>
+                <th scope="col">组</th>
+                <th scope="col">标签</th>
+                <th scope="col">输入游戏 1</th>
+                <th scope="col">输入游戏 2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>romance</code></td><td>恋爱冒险</td><td>CLANNAD（appid 324160，权重 0.7）</td><td>Senren＊Banka（appid 1144400，权重 0.3）</td></tr>
+              <tr><td><code>horror</code></td><td>恐怖合作</td><td>Phasmophobia（appid 739630，权重 0.7）</td><td>Lethal Company（appid 1966720，权重 0.3）</td></tr>
+              <tr><td><code>management</code></td><td>经营模拟</td><td>Two Point Hospital（appid 535930，权重 0.7）</td><td>Planet Coaster（appid 493340，权重 0.3）</td></tr>
+              <tr><td><code>survival</code></td><td>生存建造</td><td>Subnautica（appid 264710，权重 0.6）</td><td>The Forest（appid 242760，权重 0.4）</td></tr>
+              <tr><td><code>actionrpg</code></td><td>动作角色扮演</td><td>ELDEN RING（appid 1245620，权重 0.7）</td><td>Hollow Knight（appid 367520，权重 0.3）</td></tr>
+              <tr><td><code>deckbuilder</code></td><td>卡牌策略</td><td>Slay the Spire（appid 646570，权重 0.7）</td><td>Balatro（appid 2379780，权重 0.3）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="record-subhead">六组结果</h3>
+        <p class="record-prose">每组推荐请求与批量详情请求都返回 HTTP 200。每组第一页包含 12 条推荐与 12 条详情记录。</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="首轮六组结果">
+          <table class="data-table record-table">
+            <thead>
+              <tr>
+                <th scope="col">组</th>
+                <th scope="col">推荐状态</th>
+                <th scope="col">第一页条数</th>
+                <th scope="col">total</th>
+                <th scope="col">total_pages</th>
+                <th scope="col">详情状态</th>
+                <th scope="col">详情条数</th>
+                <th scope="col">推荐耗时 (ms)</th>
+                <th scope="col">详情耗时 (ms)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>romance</code></td><td><span class="status status--ok">200</span></td><td>12</td><td>100</td><td>9</td><td><span class="status status--ok">200</span></td><td>12</td><td>536.7</td><td>8.5</td></tr>
+              <tr><td><code>horror</code></td><td><span class="status status--ok">200</span></td><td>12</td><td>100</td><td>9</td><td><span class="status status--ok">200</span></td><td>12</td><td>550.5</td><td>6.4</td></tr>
+              <tr><td><code>management</code></td><td><span class="status status--ok">200</span></td><td>12</td><td>100</td><td>9</td><td><span class="status status--ok">200</span></td><td>12</td><td>540.2</td><td>7513.8</td></tr>
+              <tr><td><code>survival</code></td><td><span class="status status--ok">200</span></td><td>12</td><td>100</td><td>9</td><td><span class="status status--ok">200</span></td><td>12</td><td>580.1</td><td>18336.5</td></tr>
+              <tr><td><code>actionrpg</code></td><td><span class="status status--ok">200</span></td><td>12</td><td>100</td><td>9</td><td><span class="status status--ok">200</span></td><td>12</td><td>541.3</td><td>25540.2</td></tr>
+              <tr><td><code>deckbuilder</code></td><td><span class="status status--ok">200</span></td><td>12</td><td>100</td><td>9</td><td><span class="status status--ok">200</span></td><td>12</td><td>529.6</td><td>26585.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="record-subhead">耗时概况</h3>
+        <div class="record-highlights">
+          <div class="record-highlight">
+            <strong>529.6–580.1 ms</strong>
+            <span>推荐请求耗时范围；平均 546.4 ms，中位数 540.8 ms。</span>
+          </div>
+          <div class="record-highlight">
+            <strong>6.4–26,585.0 ms</strong>
+            <span>批量详情请求耗时范围；平均 12,998.4 ms，中位数 12,925.1 ms。</span>
+          </div>
+        </div>
+        <figure class="record-chart">
+          <figcaption>六组批量详情请求耗时（毫秒）。条形长度按线性比例显示。</figcaption>
+          <div class="bar-chart" role="group" aria-label="六组批量详情请求耗时柱状图">
+            <div class="bar-row"><span class="bar-label">恋爱冒险</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.03%"></span></span><span class="bar-value">8.5 ms</span></div>
+            <div class="bar-row"><span class="bar-label">恐怖合作</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.02%"></span></span><span class="bar-value">6.4 ms</span></div>
+            <div class="bar-row"><span class="bar-label">经营模拟</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:28.26%"></span></span><span class="bar-value">7,513.8 ms</span></div>
+            <div class="bar-row"><span class="bar-label">生存建造</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:68.97%"></span></span><span class="bar-value">18,336.5 ms</span></div>
+            <div class="bar-row"><span class="bar-label">动作角色扮演</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:96.07%"></span></span><span class="bar-value">25,540.2 ms</span></div>
+            <div class="bar-row"><span class="bar-label">卡牌策略</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span><span class="bar-value">26,585.0 ms</span></div>
+          </div>
+          <p class="chart-note">每条耗时对应第一页 12 个 appid 的批量详情请求。补充测试已确认服务端存在可跨会话复用的详情缓存。</p>
+        </figure>
+
+        <details class="record-details">
+          <summary>查看六组第一页返回的 appid 顺序</summary>
+          <pre class="code-block" tabindex="0" aria-label="六组第一页 appid 顺序"><code>romance     1230140, 1829980, 2786680, 897220, 2399220, 2614070, 615530, 1277930, 1156990, 583090, 589530, 2258770
+horror      3241660, 602960, 1929610, 2695940, 2208570, 3176060, 2242760, 2737070, 2197890, 619540, 2764750, 945360
+management  1649080, 1239080, 362620, 1602000, 239820, 666140, 1282730, 242920, 569480, 1149620, 418240, 641990
+survival    1326470, 313120, 602960, 2080690, 846770, 768200, 1641960, 1324130, 1967630, 1713350, 2075580, 2218970
+actionrpg   2622380, 1203620, 1184370, 1369630, 2784470, 105600, 292030, 1086940, 1174180, 374320, 814380, 250900
+deckbuilder 2784470, 2103140, 1811990, 2187290, 998740, 1815570, 1830970, 2026820, 3553210, 3333700, 2564520, 105600</code></pre>
+        </details>
+
+        <h3 class="record-subhead">限流验证</h3>
+        <p class="record-prose">限流验证另开一个全新会话，使用单游戏请求体 <code>{"games": [{"appid": 324160, "weight": 1.0}], "page": 1, "per_page": 12}</code>。第一次请求返回 200，紧接着的第二次请求返回 429，等待 1.3 秒后的第三次请求恢复 200。</p>
+        <ol class="record-steps" aria-label="限流的三个连续请求">
+          <li class="record-step">
+            <span class="step-index">REQUEST 01</span>
+            <h4>新会话首请求</h4>
+            <span class="status status--ok">200</span>
+            <p>耗时 539.7 ms，返回推荐结果并下发 device_id Cookie。</p>
+          </li>
+          <li class="record-step">
+            <span class="step-index">REQUEST 02</span>
+            <h4>立即再次请求</h4>
+            <span class="status status--warn">429</span>
+            <p>距首次请求开始 0.5402 秒，耗时 14.3 ms，响应 error 为“请求过于频繁，请1s后重试”。</p>
+          </li>
+          <li class="record-step">
+            <span class="step-index">REQUEST 03</span>
+            <h4>等待 1.3 秒后请求</h4>
+            <span class="status status--ok">200</span>
+            <p>耗时 546.2 ms，间隔条件满足后恢复正常。</p>
+          </li>
+        </ol>
+        <pre class="code-block" tabindex="0" aria-label="1 秒间隔限流的响应体"><code>HTTP 429
+{"error": "请求过于频繁，请1s后重试"}</code></pre>
+
+        <h4 class="record-minihead">5 秒窗口与冷却</h4>
+        <p class="record-prose">随后再用一个全新会话发送 12 个请求。第 2 至第 9 个请求被 1 秒间隔规则拒绝；这些被拒请求仍被写入时间戳列表，第 10 个请求在窗口内达到 10 个时间戳并触发 5 秒冷却。第 11 个请求被冷却拒绝，第 12 个请求在冷却结束后恢复 200。</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="5 秒窗口与冷却突发测试">
+          <table class="data-table record-table--compact">
+            <thead>
+              <tr>
+                <th scope="col">请求</th>
+                <th scope="col">发送条件</th>
+                <th scope="col">状态</th>
+                <th scope="col">耗时 (ms)</th>
+                <th scope="col">响应或结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>新会话首请求</td><td><span class="status status--ok">200</span></td><td>539.0</td><td>返回推荐结果</td></tr>
+              <tr><td>2–9</td><td>1 秒内连续发送 8 次</td><td><span class="status status--warn">429</span></td><td>6.9–14.4</td><td>请1s后重试</td></tr>
+              <tr><td>10</td><td>第 9 次后空闲 1.2 秒，5 秒窗口达到 10 个时间戳</td><td><span class="status status--warn">429</span></td><td>14.4</td><td>请5s后重试，设置 5 秒冷却</td></tr>
+              <tr><td>11</td><td>冷却开始后 1.3 秒</td><td><span class="status status--warn">429</span></td><td>14.5</td><td>请4s后重试</td></tr>
+              <tr><td>12</td><td>冷却窗口到期后</td><td><span class="status status--ok">200</span></td><td>595.8</td><td>返回推荐结果</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="record-prose">第 2 至第 9 个请求各自返回“请1s后重试”。第 10 个请求开始，提示变为“请5s后重试”，随后变为“请4s后重试”。冷却结束后，第 12 个请求返回 200。</p>
+
+        <h3 class="record-subhead">分页验证</h3>
+        <p class="record-prose">分页验证使用 romance 组输入与全新会话。测试先请求 page=1，等待 1.3 秒后请求 page=2。两页都返回 200，均为 12 条，total 为 100，total_pages 为 9，两页之间没有重复的 appid。</p>
+        <div class="record-highlights">
+          <div class="record-highlight">
+            <strong>page 1</strong>
+            <span>200；533.5 ms；12 条；第 1 页。</span>
+          </div>
+          <div class="record-highlight">
+            <strong>page 2</strong>
+            <span>200；532.6 ms；12 条；与第 1 页重叠 0 个 appid。</span>
+          </div>
+        </div>
+        <details class="record-details">
+          <summary>查看分页验证的两页 appid 列表</summary>
+          <pre class="code-block" tabindex="0" aria-label="分页验证两页 appid 列表"><code>page 1  1230140, 1829980, 2786680, 897220, 2399220, 2614070, 615530, 1277930, 1156990, 583090, 589530, 2258770
+page 2  635940, 2734450, 1950570, 1277940, 3418570, 2983250, 2458490, 1680000, 3104270, 3149980, 3380520, 2322560</code></pre>
+        </details>
+
+        <h3 class="record-subhead">首轮观察</h3>
+        <ul class="bullet-list">
+          <li>六组响应的 total 都是 100，total_pages 都是 9；第 9 页最后一页包含 4 条推荐。</li>
+          <li>推荐响应先给出基础字段。价格、评价与评论数由详情接口补充。例如 romance 组 appid 583090 的详情返回价格“¥38.00”、评价“好评如潮”、评论数 1049。</li>
+          <li>详情请求耗时在组间波动很大。补充测试确认服务端存在缓存，前两组在 10 ms 内返回；补充测试已确认该端点存在跨会话缓存。</li>
+          <li>限流按 device_id Cookie 计数。每个全新 Session 的首个推荐请求返回 200，同一会话内紧接着的第二个请求才可能返回 429。</li>
+          <li>首轮采集的六组推荐、六组详情、分页与限流请求都收到了 JSON 响应。除预期的 429 外，没有出现其他 4xx 或 5xx 响应。</li>
+          <li>限流验证与突发验证共使用 15 个请求；六组采集的推荐请求之间均保持大于 1.2 秒的间隔。</li>
+        </ul>
+
+        <footer class="source-line">
+          <span>原始数据</span>
+          <a href="data/recommendations.json">data/recommendations.json</a>
+          <a href="data/raw/rate_limit_burst.json">data/raw/rate_limit_burst.json</a>
+          <a href="data/raw/pagination_romance.meta.json">data/raw/pagination_romance.meta.json</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="record-section record-section--supplement" id="api-supplement" aria-labelledby="api-supplement-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>03</span> SUPPLEMENTAL API</p>
+          <h2 id="api-supplement-title">补充接口实测</h2>
+          <p class="section-lead">补充测试在 2026-12-18 11:33:32 至 11:35:21 完成，共发出 24 个 HTTP 请求。测试覆盖详情缓存、六组结果复现、边界请求、CORS 预检与连续详情请求。</p>
+        </header>
+
+        <p class="record-prose">24 个请求按端点分为：GET /api/games 5 次、POST /api/recommend 9 次、POST /api/game-details 8 次、OPTIONS /api/recommend 2 次。9 次推荐请求都使用全新 Session，任意两次推荐请求之间至少间隔 1.3 秒。所有请求都收到了 HTTP 响应。</p>
+
+        <h3 class="record-subhead">详情缓存</h3>
+        <p class="record-prose">测试选取 570（Dota 2）、730（Counter-Strike 2）与 440（Team Fortress 2）。三个 appid 均不在六组推荐第一页中，名称通过 <code>GET /api/games?q=&lt;appid&gt;</code> 确认。测试在同一个 Session 中请求这组详情两次，再以全新 Session 请求一次。</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="详情缓存测试">
+          <table class="data-table record-table">
+            <thead>
+              <tr>
+                <th scope="col">调用</th>
+                <th scope="col">状态</th>
+                <th scope="col">耗时 (ms)</th>
+                <th scope="col">说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>同会话第 1 次</td><td><span class="status status--ok">200</span></td><td>2790.9</td><td>尚未进入缓存，需要访问 Steam 获取详情。</td></tr>
+              <tr><td>同会话第 2 次</td><td><span class="status status--ok">200</span></td><td>9.9</td><td>首次响应结束后等待 1.2 秒；响应内容与首次完全一致。</td></tr>
+              <tr><td>全新会话</td><td><span class="status status--ok">200</span></td><td>10.1</td><td>请求前后没有 Cookie；响应与首次完全一致。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="record-chart">
+          <figcaption>同一组 appid 的详情请求耗时（毫秒）。条形长度按线性比例显示。</figcaption>
+          <div class="bar-chart" role="group" aria-label="详情缓存测试耗时柱状图">
+            <div class="bar-row"><span class="bar-label">首次调用</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span><span class="bar-value">2,790.9 ms</span></div>
+            <div class="bar-row"><span class="bar-label">同会话第二次</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.35%"></span></span><span class="bar-value">9.9 ms</span></div>
+            <div class="bar-row"><span class="bar-label">全新会话</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.36%"></span></span><span class="bar-value">10.1 ms</span></div>
+          </div>
+          <p class="chart-note">首次调用耗时 2790.9 ms。第二次调用只耗时 9.9 ms，全新会话耗时 10.1 ms。两次命中缓存的响应都与首次成功响应一致。</p>
+        </figure>
+
+        <details class="record-details">
+          <summary>查看详情响应中的 appid 570 条目</summary>
+          <pre class="code-block" tabindex="0" aria-label="详情响应中 appid 570 的字段"><code>{
+  "570": {
+    "is_free": true,
+    "price": "免费",
+    "user_score_label": "特别好评",
+    "user_score_percentage": 0.8,
+    "total_reviews": 2850896,
+    "positive_reviews": 2280717,
+    "negative_reviews": 570179
+  }
+}</code></pre>
+        </details>
+
+        <p class="record-prose">服务端把每个 appid 的价格与评价放进进程内的 <code>steam_item_cache</code>。缓存读取逻辑位于 <code>app.py</code> 第 302 至 341 行，缓存键为 appid。完整获取时 TTL 使用 <code>CACHE_EXPIRY</code>，值为 24 小时；获取不完整时 TTL 为 300 秒。</p>
+
+        <h3 class="record-subhead">复现性</h3>
+        <p class="record-prose">六组输入分别使用全新 Session 再次请求 page=1、per_page=12。返回的 12 个 appid 与 <code>data/recommendations.json</code> 中的记录逐项比较，顺序、total 与 total_pages 全部一致。</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="六组推荐复现结果">
+          <table class="data-table record-table">
+            <thead>
+              <tr>
+                <th scope="col">组</th>
+                <th scope="col">状态</th>
+                <th scope="col">耗时 (ms)</th>
+                <th scope="col">appid 顺序与参考一致</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>romance</code></td><td><span class="status status--ok">200</span></td><td>556.4</td><td>是</td></tr>
+              <tr><td><code>horror</code></td><td><span class="status status--ok">200</span></td><td>523.3</td><td>是</td></tr>
+              <tr><td><code>management</code></td><td><span class="status status--ok">200</span></td><td>558.6</td><td>是</td></tr>
+              <tr><td><code>survival</code></td><td><span class="status status--ok">200</span></td><td>539.5</td><td>是</td></tr>
+              <tr><td><code>actionrpg</code></td><td><span class="status status--ok">200</span></td><td>542.1</td><td>是</td></tr>
+              <tr><td><code>deckbuilder</code></td><td><span class="status status--ok">200</span></td><td>527.9</td><td>是</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="record-prose">六次复现请求耗时 523.3 至 558.6 ms，平均 541.3 ms，中位数 540.8 ms。六组的推荐 appid 顺序与分页统计都完全一致。</p>
+
+        <h3 class="record-subhead">边界请求</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="边界请求结果">
+          <table class="data-table record-table--wide">
+            <thead>
+              <tr>
+                <th scope="col">编号</th>
+                <th scope="col">请求</th>
+                <th scope="col">输入</th>
+                <th scope="col">状态</th>
+                <th scope="col">耗时 (ms)</th>
+                <th scope="col">结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>C1</td><td><code>GET /api/games</code></td><td><code>q=324160</code></td><td><span class="status status--ok">200</span></td><td>13.2</td><td>1 条结果：CLANNAD</td></tr>
+              <tr><td>C2</td><td><code>GET /api/games</code></td><td><code>q=</code>，未传 limit</td><td><span class="status status--ok">200</span></td><td>389.2</td><td>10 条结果，默认 limit=10</td></tr>
+              <tr><td>C3</td><td><code>POST /api/recommend</code></td><td><code>{"games":[]}</code></td><td><span class="status status--warn">400</span></td><td>22.9</td><td><code>No games provided</code></td></tr>
+              <tr><td>C4</td><td><code>POST /api/recommend</code></td><td><code>{"appid":324160}</code>，缺少 weight</td><td><span class="status status--warn">400</span></td><td>15.6</td><td><code>Invalid game data at index 0: 'weight'</code></td></tr>
+              <tr><td>C5</td><td><code>POST /api/recommend</code></td><td>两个输入权重均为 0</td><td><span class="status status--warn">500</span></td><td>40.7</td><td><code>np.int64(-1)</code></td></tr>
+              <tr><td>C6</td><td><code>POST /api/game-details</code></td><td><code>{"appids":[]}</code></td><td><span class="status status--warn">400</span></td><td>14.7</td><td><code>No appids provided</code></td></tr>
+              <tr><td>C7</td><td><code>OPTIONS /api/recommend</code></td><td>Origin 与 Access-Control-Request-Method</td><td><span class="status status--ok">200</span></td><td>8.3</td><td>预检成功，响应体为空</td></tr>
+              <tr><td>C8</td><td><code>OPTIONS /api/recommend</code></td><td>追加 content-type 请求头</td><td><span class="status status--ok">200</span></td><td>24.1</td><td>返回 Allow-Headers</td></tr>
+              <tr><td>C9</td><td><code>POST /api/game-details</code> ×3</td><td>同一会话连续请求 <code>[570,730]</code></td><td><span class="status status--ok">200</span> ×3</td><td>6.1 / 11.2 / 8.7</td><td>两次均返回详情，没有 429</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="record-minihead">空查询与参数错误</h4>
+        <p class="record-prose">按 appid 搜索返回 200 与一条 CLANNAD 记录。空查询返回 200 与默认 10 条结果。空 games 请求返回 400 与 <code>No games provided</code>；缺少 weight 返回 400 与 <code>Invalid game data at index 0: 'weight'</code>；空 appids 返回 400 与 <code>No appids provided</code>。</p>
+        <details class="record-details">
+          <summary>查看空查询返回的 10 个默认结果</summary>
+          <p class="record-prose">Counter-Strike、Team Fortress Classic、Day of Defeat、Deathmatch Classic、Half-Life: Opposing Force、Ricochet、Half-Life、Counter-Strike: Condition Zero、Half-Life: Blue Shift、Half-Life 2: Demo。</p>
+        </details>
+
+        <h4 class="record-minihead">CORS 预检</h4>
+        <p class="record-prose">只带 Origin 与 Access-Control-Request-Method 的预检返回 200，响应体为空。响应头包含 <code>Access-Control-Allow-Origin: http://example.test</code>、<code>Access-Control-Allow-Methods: GET, OPTIONS, POST</code> 与 <code>Allow: POST, HEAD, GET, OPTIONS</code>。追加 <code>Access-Control-Request-Headers: content-type</code> 后，响应新增 <code>Access-Control-Allow-Headers: content-type</code>。</p>
+        <p class="record-prose">普通 GET 与 POST 响应的 <code>Access-Control-Allow-Origin</code> 为 <code>*</code>，预检响应则回显请求的 Origin。</p>
+
+        <h4 class="record-minihead">连续详情请求</h4>
+        <p class="record-prose">测试在同一个全新 Session 中连续 3 次调用 <code>POST /api/game-details</code>，请求体为 <code>{"appids":[570,730]}</code>。三次请求都返回 200，耗时分别为 6.1、11.2 与 8.7 ms。测试没有出现 429，Session 中也没有 device_id Cookie。结果与 <code>/api/game-details</code> 未挂限流装饰器的实现一致。</p>
+
+        <div class="callout callout--wide record-callout--warn">
+          <p class="callout-title">边界实测：权重全 0 返回 HTTP 500</p>
+          <p>两个输入游戏 <code>324160</code> 与 <code>1144400</code> 的 weight 都为 0 时，推荐请求返回 HTTP 500，耗时 40.7 ms，响应体为 <code>{"error":"np.int64(-1)"}</code>。这不是 400 校验错误，而是一次服务端异常。</p>
+          <pre class="code-block" tabindex="0" aria-label="权重全 0 请求的响应"><code>HTTP 500
+{"error":"np.int64(-1)"}</code></pre>
+          <p>源码中的两个通道都执行 <code>weights = weights / np.sum(weights)</code>。权重全为 0 时，归一化会除以 0 并产生 NaN。查询向量异常后，FAISS 返回 -1 索引，协同推荐路径再用该索引查字典，触发字典查找异常。HTTP 500 与响应体是本次实测值。异常的代码路径与响应中的 np.int64(-1) 一致。</p>
+          <p>建议在权重归一化前校验权重为有限非负数且总和大于 0，并对非法输入返回明确的 400 错误。</p>
+        </div>
+
+        <h3 class="record-subhead">补充发现</h3>
+        <ul class="bullet-list">
+          <li>详情缓存已实测确认。对 570、730、440 的首次详情请求耗时 2790.9 ms，同会话第二次为 9.9 ms，全新会话为 10.1 ms，三次响应内容一致。</li>
+          <li>六组推荐结果在全新会话中逐项复现，appid 顺序、total 与 total_pages 全部一致。</li>
+          <li>边界测试确认了 200、400 与 500 三类状态。空 games、缺少 weight 与空 appids 都返回 400，并返回对应错误信息。</li>
+          <li><code>/api/game-details</code> 不触发推荐限流。连续 3 次请求全部返回 200，且没有下发 device_id Cookie。</li>
+          <li>权重全 0 的 500 响应是当前部署的例外路径。测试已记录错误文本与耗时，并给出输入校验修复方向。</li>
+        </ul>
+
+        <footer class="source-line">
+          <span>原始数据</span>
+          <a href="data/additional-tests.json">data/additional-tests.json</a>
+          <a href="data/recommendations.json">data/recommendations.json</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="record-section record-section--page" id="page-display" aria-labelledby="page-display-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>04</span> PAGE DISPLAY</p>
+          <h2 id="page-display-title">页面展示测试</h2>
+          <p class="section-lead">页面展示测试在本地静态服务上执行。检查范围包括页面资源与字体、文档结构、交互、响应式布局、截图加载、控制台输出、无障碍与本测试记录页。</p>
+        </header>
+
+        <h3 class="record-subhead">测试对象与工具</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="页面展示测试环境">
+          <table class="data-table record-table">
+            <thead>
+              <tr>
+                <th scope="col">项目</th>
+                <th scope="col">取值或工具</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>本地服务</td><td><code>python3 -m http.server 8091 --bind 127.0.0.1</code></td></tr>
+              <tr><td>展示页地址</td><td><code>http://127.0.0.1:8091/</code></td></tr>
+              <tr><td>主要页面</td><td><code>index.html</code>；六个内嵌快照位于 <code>embeds/</code>；本记录页为 <code>test-record.html</code>。</td></tr>
+              <tr><td>浏览器</td><td>Chrome，通过 <code>agent-browser-cli</code> 驱动</td></tr>
+              <tr><td>测试视口</td><td>1440×960；1024×768；768×1024；390×844；375×812；320×700。移动视口使用 DPR 2。</td></tr>
+              <tr><td>无障碍工具</td><td>axe-core 4.10.2；测试时注入，不随页面分发。</td></tr>
+              <tr><td>静态检查</td><td><code>python3 scripts/check_site.py</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="record-prose">页面交互使用浏览器自动化执行。标签切换、键盘操作、图库筛选、灯箱关闭与焦点返回都通过点击或键盘事件触发。视口检查读取页面内容宽度与视口宽度，确认没有页面级横向滚动。测试前隐藏浏览器自动化扩展与翻译扩展注入的悬浮层；这些悬浮层不属于站点代码。</p>
+
+        <h3 class="record-subhead">页面测试用例</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="页面展示测试用例与结果">
+          <table class="data-table record-table">
+            <thead>
+              <tr>
+                <th scope="col">编号</th>
+                <th scope="col">类别</th>
+                <th scope="col">测试内容</th>
+                <th scope="col">方法与证据</th>
+                <th scope="col">结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>PD-01</code></td><td>资源与字体</td><td>四个字体文件全部加载完成；首次加载的外部资源数量为 0。</td><td>读取 <code>document.fonts</code> 与 <code>performance.getEntriesByType('resource')</code>。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-02</code></td><td>静态检查</td><td>本地引用、重复 ID、图片 alt、按钮 type、标题层级、页面数据与 JSON 的一致性。</td><td><code>python3 scripts/check_site.py</code></td><td><span class="status status--ok">通过</span>（566 项）</td></tr>
+              <tr><td><code>PD-03</code></td><td>标签与快照</td><td>六个标签依次切换；每个面板显示 12 张卡片、12 张本地封面与一条静态提示条；破损封面为 0。</td><td>逐项点击标签并检查 iframe 文档。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-04</code></td><td>标签键盘</td><td>按 ArrowRight 后，焦点与选中项从 romance 切换到 horror。</td><td>键盘事件与 DOM 检查。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-05</code></td><td>首屏封面跳转</td><td>点击 management 封面后，选中项与面板切换，页面滚动到 <code>#live-test</code>。</td><td>点击、滚动位置与导航高亮检查。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-06</code></td><td>章节导航</td><td>滚动到 performance 章节后，<code>#performance</code> 对应的导航项获得 <code>aria-current</code>。</td><td>滚动与 DOM 属性检查。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-07</code></td><td>图库筛选</td><td>全部、桌面结果、移动端与交互长页四种筛选分别显示 10、6、2、2 张；live region 同步更新。</td><td>依次点击筛选按钮并读取可见数量。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-08</code></td><td>桌面灯箱</td><td>打开、ArrowRight 切换、Escape 关闭、按钮关闭与焦点返回都通过。</td><td>键盘与鼠标事件、<code>activeElement</code> 检查。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-09</code></td><td>移动端灯箱</td><td>390×844 下对话框 374×474、图片 353×236，完整位于视口内；关闭后页面滚动锁定清除。</td><td>CDP 移动视口与元素边界检查。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-10</code></td><td>响应式</td><td>320、375、390、768、1024、1440 像素宽度下均无页面级横向滚动。</td><td>视口覆盖与 <code>scrollWidth</code> 检查。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-11</code></td><td>图库加载</td><td>滚动到图库后 10/10 张图片加载完成，破损图片为 0。</td><td>读取图片的 <code>complete</code> 与 <code>naturalWidth</code>。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-12</code></td><td>控制台</td><td>页面加载与交互过程中捕获到的 console error 为 0。</td><td>浏览器 console 监听。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-13</code></td><td>主页面无障碍</td><td>axe-core 在 1440×960 与 390×844 下均为 0 违规。</td><td>axe-core 4.10.2。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-14</code></td><td>内嵌快照无障碍</td><td>六个 iframe 快照分别审计，违规数均为 0。</td><td>对每个 iframe 文档注入 axe 并执行审计。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-15</code></td><td>测试记录页</td><td>本页在桌面与移动端无横向滚动，TOC 锚点定位有效，首次外部资源为 0，axe 违规为 0。</td><td>浏览器自动化、锚点检查与 axe-core。</td><td><span class="status status--ok">通过</span></td></tr>
+              <tr><td><code>PD-16</code></td><td>测试记录入口</td><td>主导航与正文中的测试记录链接都指向 <code>test-record.html</code>；旧 Markdown 记录链接已替换。</td><td>DOM 与 <code>check_site.py</code> 检查。</td><td><span class="status status--ok">通过</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="record-subhead">页面展示截图</h3>
+        <p class="record-prose">以下截图来自本次测试。桌面截图使用 1440×960 视口，移动端截图使用 390×844 视口与 DPR 2。点击图片可在新窗口中打开原始文件。</p>
+        <div class="record-gallery record-gallery--wide">
+          <figure class="record-shot">
+            <a href="docs/preview/desktop-top.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/desktop-top.png" alt="GREC 展示页桌面端首屏，包含 GREC 标题、四个推荐封面与统计条" width="1440" height="960" loading="lazy" decoding="async"></a>
+            <figcaption><strong>展示页桌面首屏</strong>1440×960；标题、实测封面、操作按钮与统计条。</figcaption>
+          </figure>
+          <figure class="record-shot">
+            <a href="docs/preview/desktop-samples.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/desktop-samples.png" alt="GREC 展示页六类实测区域，包含输入游戏、前五名结果和嵌入的结果页" width="1440" height="960" loading="lazy" decoding="async"></a>
+            <figcaption><strong>六类实测区域</strong>1440×960；输入、前 5 名结果、观察、动态标签与静态快照。</figcaption>
+          </figure>
+          <figure class="record-shot">
+            <a href="docs/preview/record-desktop.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/record-desktop.png" alt="GREC 测试记录页面桌面端首屏，包含测试轮次面板与关键结果" width="1440" height="960" loading="lazy" decoding="async"></a>
+            <figcaption><strong>测试记录页桌面首屏</strong>1440×960；三轮测试状态、关键指标与目录入口。</figcaption>
+          </figure>
+        </div>
+        <div class="record-gallery record-gallery--mobile">
+          <figure class="record-shot">
+            <a href="docs/preview/mobile-top.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/mobile-top.png" alt="GREC 展示页移动端首屏，标题与按钮纵向排列" width="780" height="1688" loading="lazy" decoding="async"></a>
+            <figcaption><strong>展示页移动端首屏</strong>390×844，DPR 2；两列封面与纵向操作按钮。</figcaption>
+          </figure>
+          <figure class="record-shot">
+            <a href="docs/preview/record-mobile.png" target="_blank" rel="noopener noreferrer"><img src="docs/preview/record-mobile.png" alt="GREC 测试记录页移动端首屏，测试轮次面板纵向排列" width="780" height="1688" loading="lazy" decoding="async"></a>
+            <figcaption><strong>测试记录页移动端首屏</strong>390×844，DPR 2；测试轮次面板与关键指标纵向排列。</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="record-subhead">本记录页自检</h3>
+        <p class="record-prose">本页与展示页使用同一套本地字体、配色与组件。页面包含一个 h1、顺序标题、带名称的目录导航与带名称的表格滚动区域。全部本地资源都通过静态检查，首次加载不产生外部资源请求。</p>
+        <p class="record-prose">在 1440×960 与 390×844 两个视口下，本页没有页面级横向滚动。目录中的七个锚点都指向本页现有章节。axe-core 在这两个视口下均为 0 违规。上方的测试记录页截图由本次测试采集。</p>
+
+        <h3 class="record-subhead">无障碍处理</h3>
+        <ul class="bullet-list">
+          <li>主页面使用单一 h1、跳转链接、语义章节、带标签的 tablist 与 tabpanel、带标题的 iframe、原生 dialog、可见焦点样式与 44 px 触控目标。</li>
+          <li>内嵌快照移除了脚本，禁用了搜索与权重控件，并给搜索框、权重滑块与移除按钮添加了可访问名称。原始页面的内容区域获得 main 角色，静态提示条获得 region 角色。</li>
+          <li>内嵌快照的评分徽章与评论数提高了颜色对比度，关于区域的内联链接加上了下划线，权重滑块的显示值按页面标签同步。</li>
+          <li>axe-core 检查的主页面、六个内嵌快照与本记录页都没有违规。主页面测试覆盖 1440×960 与 390×844。</li>
+        </ul>
+
+        <footer class="source-line">
+          <span>页面测试文件</span>
+          <a href="scripts/check_site.py">scripts/check_site.py</a>
+          <a href="data/screenshots-manifest.json">data/screenshots-manifest.json</a>
+          <a href="docs/preview/">docs/preview/</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="record-section record-section--findings" id="findings" aria-labelledby="findings-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>05</span> FINDINGS</p>
+          <h2 id="findings-title">结论与发现</h2>
+          <p class="section-lead">三轮测试覆盖了推荐接口、缓存、限流、边界输入与展示页呈现。主要结论如下。</p>
+        </header>
+
+        <div class="record-findings">
+          <article class="record-finding">
+            <span class="finding-index">01</span>
+            <h3>六组推荐结果稳定复现</h3>
+            <p>六组输入分别使用全新 Session 重新请求 page=1、per_page=12。返回的 12 个 appid 顺序、total 与 total_pages 与首次记录完全一致。</p>
+            <p>在相同输入和相同参数下，当前部署实例的推荐顺序可以直接复现。</p>
+          </article>
+          <article class="record-finding">
+            <span class="finding-index">02</span>
+            <h3>详情缓存已实测命中</h3>
+            <p>对 570、730、440 的首次详情请求耗时 2790.9 ms。1.2 秒后的同会话请求耗时 9.9 ms，全新 Session 耗时 10.1 ms，响应内容一致。</p>
+            <p>缓存位于服务端进程内，与客户端 Cookie 无关。完整数据的 TTL 为 24 小时，不完整数据的 TTL 为 300 秒。</p>
+          </article>
+          <article class="record-finding">
+            <span class="finding-index">03</span>
+            <h3>限流按代码规则生效</h3>
+            <p>1 秒间隔验证返回 200、429、200。5 秒窗口验证中，第 10 个请求触发 5 秒冷却并返回“请5s后重试”，冷却结束后恢复 200。</p>
+            <p>429 响应在 6.9 至 14.5 ms 内返回，请求没有进入推荐计算。详情接口未挂限流装饰器，连续 3 次请求都返回 200。</p>
+          </article>
+          <article class="record-finding">
+            <span class="finding-index">04</span>
+            <h3>页面展示测试通过</h3>
+            <p>六个结果标签、筛选、灯箱、键盘操作、移动端布局与图库加载均已实际执行。320 至 1440 像素宽度下没有页面级横向滚动。</p>
+            <p>主页面在 1440×960 与 390×844 下的 axe-core 违规数为 0，六个内嵌快照的 axe-core 违规数也为 0。页面加载与交互过程中控制台错误为 0。</p>
+          </article>
+          <article class="record-finding">
+            <span class="finding-index">05</span>
+            <h3>静态检查与本地资源通过</h3>
+            <p>静态检查覆盖本地引用、结构、可访问属性与数据一致性，共 566 项通过。首次加载的外部资源为 0，字体、封面、截图、CSS 与 JavaScript 都来自仓库。</p>
+            <p>这张测试记录页本身也通过结构、锚点、响应式与无障碍检查。</p>
+          </article>
+          <article class="record-finding record-finding--warn">
+            <span class="finding-index">06</span>
+            <h3>全零权重请求返回 HTTP 500</h3>
+            <p>两个输入游戏的 weight 都为 0 时，/api/recommend 返回 500 与 {"error":"np.int64(-1)"}。输入校验没有在归一化前检查权重总和与符号。</p>
+            <p>建议为权重增加有限非负数与总和校验，并让非法输入返回明确的 400 响应。</p>
+          </article>
+        </div>
+
+        <div class="callout callout--wide">
+          <p class="callout-title">后续建议</p>
+          <ul class="bullet-list bullet-list--tight">
+            <li>在权重归一化前检查每个权重为有限非负数，并要求总和大于 0。</li>
+            <li>可以把当前页的 appid 合并为一次批量详情请求，减少每页 12 次请求。</li>
+            <li>可以为 /api/game-details 增加限流或队列，避免详情接口绕过推荐接口的限流。</li>
+          </ul>
+        </div>
+
+        <footer class="source-line">
+          <span>相关记录</span>
+          <a href="test-record.html#api-first">首轮接口实测</a>
+          <a href="test-record.html#api-supplement">补充接口实测</a>
+          <a href="test-record.html#page-display">页面展示测试</a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="record-section record-section--reproduce" id="reproduce" aria-labelledby="reproduce-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span>06</span> REPRODUCE</p>
+          <h2 id="reproduce-title">复现与原始数据</h2>
+          <p class="section-lead">展示页与测试记录都是静态文件。接口测试脚本会访问已部署实例，页面检查脚本只读取本地文件。以下命令都在仓库根目录执行。</p>
+        </header>
+
+        <pre class="code-block" tabindex="0" aria-label="复现命令"><code># 启动本地展示页与测试记录
+python3 -m http.server 8080
+
+# 安装开发依赖
+python3 -m pip install -r requirements-dev.txt
+
+# 静态检查（本地文件，无需网络）
+python3 scripts/check_site.py
+
+# 部署实例实测（访问 http://172.18.20.118:5001）
+python3 scripts/verify_deployment.py --base-url http://172.18.20.118:5001</code></pre>
+
+        <h3 class="record-subhead">文件索引</h3>
+        <div class="record-link-grid">
+          <a class="record-link" href="data/recommendations.json">
+            <strong>data/recommendations.json</strong>
+            <span>首轮六组完整推荐响应、详情、限流、分页与耗时。</span>
+          </a>
+          <a class="record-link" href="data/additional-tests.json">
+            <strong>data/additional-tests.json</strong>
+            <span>缓存、复现性、边界、CORS 与连续详情请求的完整结构化结果。</span>
+          </a>
+          <a class="record-link" href="scripts/verify_deployment.py">
+            <strong>scripts/verify_deployment.py</strong>
+            <span>可重复运行的部署验证脚本，核对六组复现、缓存、边界与限流。</span>
+          </a>
+          <a class="record-link" href="scripts/check_site.py">
+            <strong>scripts/check_site.py</strong>
+            <span>本地页面的引用、结构、可访问属性与数据一致性检查。</span>
+          </a>
+          <a class="record-link" href="docs/preview/">
+            <strong>docs/preview/</strong>
+            <span>展示页、实测区域、移动端与测试记录页的截图预览。</span>
+          </a>
+          <a class="record-link" href="raw/">
+            <strong>raw/</strong>
+            <span>从部署实例抓取的原始截图、DOM 与采集元数据。</span>
+          </a>
+          <a class="record-link" href="data/covers-manifest.json">
+            <strong>data/covers-manifest.json</strong>
+            <span>81 个游戏封面的 appid、名称、来源 URL 与本地路径。</span>
+          </a>
+          <a class="record-link" href="data/raw/">
+            <strong>data/raw/</strong>
+            <span>首轮六组推荐、详情、限流与分页的原始 JSON 响应及元数据。</span>
+          </a>
+        </div>
+
+        <p class="record-source-note">原 docs/data-test-notes.md 与 docs/additional-api-tests.md 已合并到本页。原 docs/site-qa.md 的页面自检内容也已并入页面展示测试章节。原始 JSON 数据、浏览器抓取文件与测试脚本继续保留在仓库中。</p>
+        <p class="record-footer-note">测试记录版本：2026-12-18。接口目标：http://172.18.20.118:5001。展示页入口：index.html。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand" href="index.html" aria-label="GREC 展示页，返回首页">
+        <span class="brand-mark" aria-hidden="true">G<span class="brand-mark-dot"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">GREC</span>
+          <span class="brand-sub">测试记录</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="footer-top-link" href="index.html">返回展示页</a>
+        <a class="footer-top-link" href="#top">返回顶部</a>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>GREC 测试记录 · 2026-12-18 · 接口目标 http://172.18.20.118:5001</p>
+      <p>本页合并首轮接口、补充接口与页面展示测试。原始数据与测试脚本保留在仓库中。</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

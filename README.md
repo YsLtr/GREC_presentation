@@ -2,7 +2,7 @@
 
 GREC 是一个基于向量嵌入与评论信号的 Steam 游戏推荐系统。这个仓库是它的独立静态展示页，用来呈现六类真实推荐结果、接口与数据实现细节、部署实测记录，以及界面与截图。
 
-展示页本身不需要后端，也不需要构建工具。所有游戏封面、截图、静态嵌入页面和字体都保存在仓库内。
+展示页本身不需要后端，也不需要构建工具。所有游戏封面、截图、静态嵌入页面和字体都保存在仓库内。首轮接口、补充接口与页面展示测试已合并为 [测试记录](test-record.html)。
 
 ![GREC 展示页桌面端首屏](docs/preview/desktop-top.png)
 
@@ -27,9 +27,13 @@ python3 -m http.server 8080
 8. **实现观察**：按提交 `f888880` 核对源码，列出文档差异、实测边界与继续迭代的方向。
 9. **复现与来源**：本地运行方式、项目链接、数据来源和素材说明。
 
+合并后的 [测试记录](test-record.html) 包含首轮接口实测、补充接口实测、页面展示测试、结论与复现命令。原首轮、补充与页面自检 Markdown 页面已合并到该页。
+
 ![六类实测区域](docs/preview/desktop-samples.png)
 
 <img src="docs/preview/mobile-top.png" alt="GREC 展示页移动端首屏" width="300">
+
+![GREC 测试记录页首屏](docs/preview/record-desktop.png)
 
 ## 实测与测试
 
@@ -64,6 +68,7 @@ python3 -m http.server 8080
 
 可重复执行的验证脚本与原始记录：
 
+- [`test-record.html`](test-record.html)：合并后的测试记录，包含首轮接口实测、补充接口实测、页面展示测试、结论与复现步骤。
 - [`scripts/verify_deployment.py`](scripts/verify_deployment.py)：自动核对六组复现性、详情缓存、边界响应、CORS、连续详情请求与 1 秒限流序列。运行方式：
 
   ```bash
@@ -71,8 +76,6 @@ python3 -m http.server 8080
   python3 scripts/verify_deployment.py
   ```
 
-- [`docs/data-test-notes.md`](docs/data-test-notes.md)：六组数据采集、限流、分页、耗时与原始响应说明。
-- [`docs/additional-api-tests.md`](docs/additional-api-tests.md)：缓存命中、复现性、边界、CORS 与权重全 0 的补充实测。
 - [`data/recommendations.json`](data/recommendations.json)、[`data/additional-tests.json`](data/additional-tests.json)：完整响应、请求体、状态码与耗时。
 - [`data/raw/`](data/raw/)：首轮测试原始 JSON 响应。
 
@@ -84,8 +87,8 @@ python3 -m http.server 8080
 - axe-core 4.10.2 审计：主页面在 1440×960 与 390×844 下均无违规；六个内嵌快照均无违规。
 - 控制台未捕获错误；首次加载的外部资源为 0，所有 CSS、JS、字体、封面与截图都来自本地。
 - 桌面灯箱的 Escape、按钮关闭、ArrowRight 切换与焦点返回均通过；移动端灯箱完整位于视口内。
-- `scripts/check_site.py` 通过 449 项静态引用、结构、数据一致性与可访问性检查。
-- 详情见 [`docs/site-qa.md`](docs/site-qa.md)。
+- `scripts/check_site.py` 通过 566 项静态引用、结构、跨页锚点、数据一致性与可访问性检查。
+- 合并后的测试记录页本身也在 1440×960 与 390×844 下通过布局与 axe-core 检查；详情见 [测试记录 · 页面展示测试](test-record.html#page-display)。
 
 ## 设计与参考
 
@@ -99,13 +102,15 @@ python3 -m http.server 8080
 ```text
 GREC_presentation/
 ├── index.html                    # 展示页入口
-├── src/index.template.html       # 页面模板
+├── test-record.html              # 合并后的测试记录页
+├── src/index.template.html       # 展示页模板
 ├── scripts/
 │   ├── build_index.py            # 从模板与数据生成 index.html
-│   ├── check_site.py             # 本地引用、结构、数据一致性检查
+│   ├── check_site.py             # 本地引用、跨页锚点、结构与数据检查
 │   └── verify_deployment.py      # 部署实例实测脚本
 ├── assets/
 │   ├── css/main.css
+│   ├── css/test-record.css       # 测试记录页样式
 │   ├── js/main.js
 │   ├── fonts/                    # 字体子集与许可
 │   └── img/
@@ -119,9 +124,8 @@ GREC_presentation/
 │   ├── covers-manifest.json
 │   └── raw/                      # 首轮 API 原始响应
 ├── raw/                          # 浏览器抓取原始截图与 DOM
-├── docs/                         # 实测记录、设计参考、截图清单
+├── docs/                         # 技术说明、设计参考、截图预览
 ├── design-system/                # skill 输出与页面覆盖
-├── docs/preview/                 # README 使用的展示页截图
 └── requirements-dev.txt
 ```
 
@@ -135,7 +139,7 @@ python3 scripts/build_index.py
 python3 scripts/check_site.py
 ```
 
-`build_index.py` 读取 `data/recommendations.json`、`data/covers-manifest.json`、`data/screenshots-manifest.json`，并将实测结果写入六个面板、验证摘要、截图画廊和耗时图表。
+`build_index.py` 读取 `data/recommendations.json`、`data/covers-manifest.json`、`data/screenshots-manifest.json`，并将实测结果写入六个面板、验证摘要、截图画廊和耗时图表。`test-record.html` 是直接维护的静态测试记录页，不依赖构建步骤。
 
 字体已按当前页面文字生成子集。修改中文文案后，如新增文字在自托管子集中缺失，浏览器会自动回退到本地 Noto Sans 字体；如需保持完全自托管，请重新生成字体子集。
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static checks for the GREC showcase: references, structure, and measured data."""
+"""Static checks for the GREC showcase, test record, references and measured data."""
 from __future__ import annotations
 
 import json
@@ -11,8 +11,11 @@ from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
+RECORD = ROOT / "test-record.html"
+EMBED_DIR = ROOT / "embeds"
 ISSUES: list[str] = []
 CHECKS = 0
+_HTML_IDS: dict[Path, set[str]] = {}
 
 
 def fail(message: str) -> None:
@@ -29,16 +32,11 @@ def text_of(element) -> str:
     return " ".join("".join(element.itertext()).split())
 
 
-def local_path(reference: str, base_dir: Path) -> Path | None:
-    if not reference:
-        return None
-    reference = reference.strip()
-    if reference.startswith(("#", "http://", "https://", "//", "mailto:", "tel:", "data:", "javascript:")):
-        return None
-    reference = reference.split("#", 1)[0].split("?", 1)[0]
-    if not reference:
-        return None
-    return (base_dir / unquote(reference)).resolve()
+def html_ids(path: Path) -> set[str]:
+    path = path.resolve()
+    if path not in _HTML_IDS:
+        _HTML_IDS[path] = set(html.fromstring(path.read_text(encoding="utf-8")).xpath("//*[@id]/@id"))
+    return _HTML_IDS[path]
 
 
 def check_local_reference(reference: str, base_dir: Path, source: str, ids: set[str]) -> None:
@@ -48,13 +46,21 @@ def check_local_reference(reference: str, base_dir: Path, source: str, ids: set[
         fail(f"{source}: empty reference")
         return
     reference = reference.strip()
-    if reference.startswith("#"):
-        if reference[1:] and reference[1:] not in ids and reference[1:] not in DOC_IDS:
-            fail(f"{source}: missing fragment target {reference}")
+    if reference.startswith(("http://", "https://", "//", "mailto:", "tel:", "data:", "javascript:")):
         return
-    path = local_path(reference, base_dir)
-    if path is not None and not path.exists():
+    path_part, _, fragment = reference.partition("#")
+    if not path_part:
+        if fragment and unquote(fragment) not in ids:
+            fail(f"{source}: missing fragment target #{fragment}")
+        return
+    path_part = path_part.split("?", 1)[0]
+    target = (base_dir / unquote(path_part)).resolve()
+    if not target.exists():
         fail(f"{source}: missing local target {reference}")
+        return
+    if fragment and target.suffix.lower() in {".html", ".htm"}:
+        if unquote(fragment) not in html_ids(target):
+            fail(f"{source}: missing cross-page fragment {reference}")
 
 
 def check_external_resources(tree, source: str) -> None:
@@ -76,23 +82,21 @@ def check_external_resources(tree, source: str) -> None:
             fail(f"{source}: external iframe ({value[:90]})")
 
 
-def check_common_page(tree, source: str) -> None:
+def check_page(tree, source: str, base_dir: Path) -> None:
     global CHECKS
-    # IDs and fragment targets
     ids = [e.get("id") for e in tree.xpath("//*[@id]")]
     for value in sorted({x for x in ids if ids.count(x) > 1}):
         fail(f"{source}: duplicate id {value}")
     id_set = set(ids)
-    # Content references
+    # Local content references
     for element in tree.xpath("//a[@href]"):
-        check_local_reference(element.get("href"), source == "index.html" and ROOT or ROOT / "embeds", source, id_set)
+        check_local_reference(element.get("href"), base_dir, source, id_set)
     for element in tree.xpath("//img[@src]"):
-        check_local_reference(element.get("src"), source == "index.html" and ROOT or ROOT / "embeds", source, id_set)
+        check_local_reference(element.get("src"), base_dir, source, id_set)
     for element in tree.xpath("//iframe[@src or @data-src]"):
         value = element.get("src") or element.get("data-src")
-        check_local_reference(value, ROOT, source, id_set)
-        title = (element.get("title") or "").strip()
-        if not title:
+        check_local_reference(value, base_dir, source, id_set)
+        if not (element.get("title") or "").strip():
             fail(f"{source}: iframe without a title")
     for element in tree.xpath("//use[@href]"):
         target = (element.get("href") or "").lstrip("#")
@@ -135,6 +139,7 @@ def check_data() -> None:
     tree = html.fromstring(INDEX.read_text(encoding="utf-8"))
 
     tabs = tree.xpath('//button[@role="tab"]')
+    CHECKS += 1
     if len(tabs) != 6:
         fail(f"index.html: expected 6 sample tabs, found {len(tabs)}")
     tab_ids = {tab.get("id") for tab in tabs}
@@ -152,7 +157,7 @@ def check_data() -> None:
             continue
         panel = panel[0]
         if index == 0 and panel.get("hidden") is not None:
-            fail(f"index.html: the first panel should be visible")
+            fail("index.html: the first panel should be visible")
         top = xp_class(panel, "top-result")
         if len(top) != 5:
             fail(f"index.html: panel-{slug} has {len(top)} top results, expected 5")
@@ -176,9 +181,9 @@ def check_data() -> None:
             target = iframe[0].get("src") or iframe[0].get("data-src")
             if target != f"embeds/{slug}.html":
                 fail(f"index.html: panel-{slug} iframe target {target}")
-            if (panel.xpath(".//iframe")[0].get("src") is not None) != (index == 0):
+            if (iframe[0].get("src") is not None) != (index == 0):
                 fail(f"index.html: panel-{slug} initial src state is wrong")
-        embed_file = ROOT / "embeds" / f"{slug}.html"
+        embed_file = EMBED_DIR / f"{slug}.html"
         if not embed_file.exists():
             fail(f"missing {embed_file}")
             continue
@@ -194,7 +199,7 @@ def check_data() -> None:
             src = img.get("src") or ""
             if not src.startswith("../assets/img/games/") or not (ROOT / "embeds" / src).resolve().exists():
                 fail(f"embeds/{slug}.html: non-local game cover {src[:90]}")
-        check_common_page(embed, f"embeds/{slug}.html")
+        check_page(embed, f"embeds/{slug}.html", EMBED_DIR)
         check_headings(embed, f"embeds/{slug}.html")
 
     # Gallery data
@@ -217,8 +222,7 @@ def check_data() -> None:
             fail(f"index.html: missing gallery image {full}")
         if not link.get("data-title") or not link.get("data-caption"):
             fail(f"index.html: gallery image {full} lacks a title or caption")
-    screen_map = {item["slug"]: item for item in screens["items"]}
-    for slug, item in screen_map.items():
+    for item in screens["items"]:
         for key in ("thumb", "full"):
             path = ROOT / item[key]
             if not path.exists():
@@ -227,38 +231,91 @@ def check_data() -> None:
         if item.get("source_png") and not source_png.exists():
             fail(f"screenshots-manifest: missing raw source {item['source_png']}")
 
-    # Test links/data
-    for relative in ("docs/data-test-notes.md", "docs/additional-api-tests.md", "data/additional-tests.json"):
+    # Legacy records are merged into one rendered page.
+    legacy_hrefs = tree.xpath(
+        '//a[contains(@href,"docs/data-test-notes.md") or contains(@href,"docs/additional-api-tests.md") or contains(@href,"docs/site-qa.md")]'
+    )
+    CHECKS += 1
+    if legacy_hrefs:
+        fail("index.html: legacy Markdown test-record links remain")
+    if not tree.xpath('//nav[contains(@class,"section-nav")]//a[@href="test-record.html"]'):
+        fail('index.html: missing navigation link to test-record.html')
+    if not (ROOT / "test-record.html").exists():
+        fail("missing test-record.html")
+
+    # Merged test record page.
+    record_tree = html.fromstring(RECORD.read_text(encoding="utf-8"))
+    check_page(record_tree, "test-record.html", ROOT)
+    check_headings(record_tree, "test-record.html")
+    required_record_ids = {
+        "summary", "environment", "api-first", "api-supplement", "page-display", "findings", "reproduce"
+    }
+    CHECKS += 1
+    missing_ids = sorted(required_record_ids - set(record_tree.xpath("//*[@id]/@id")))
+    if missing_ids:
+        fail(f"test-record.html: missing section ids {missing_ids}")
+    for label in ("首轮接口实测", "补充接口实测", "页面展示测试"):
+        CHECKS += 1
+        if label not in record_tree.text_content():
+            fail(f"test-record.html: missing section title {label}")
+    record_legacy = record_tree.xpath(
+        '//a[contains(@href,"data-test-notes.md") or contains(@href,"additional-api-tests.md") or contains(@href,"site-qa.md")]'
+    )
+    CHECKS += 1
+    if record_legacy:
+        fail("test-record.html: legacy Markdown link remains")
+
+    for relative in ("data/recommendations.json", "data/additional-tests.json", "scripts/verify_deployment.py"):
         if not (ROOT / relative).exists():
-            fail(f"missing test record {relative}")
+            fail(f"missing test artifact {relative}")
+
+
+def local_path(reference: str, base_dir: Path) -> Path | None:
+    if not reference:
+        return None
+    reference = reference.strip()
+    if reference.startswith(("#", "http://", "https://", "//", "mailto:", "tel:", "data:", "javascript:")):
+        return None
+    reference = reference.split("#", 1)[0].split("?", 1)[0]
+    if not reference:
+        return None
+    return (base_dir / unquote(reference)).resolve()
 
 
 def check_css_fonts() -> None:
     global CHECKS
-    css_path = ROOT / "assets" / "css" / "main.css"
-    css = css_path.read_text(encoding="utf-8")
-    for match in re.finditer(r"url\((['\"]?)([^)'\"]+)\1\)", css):
-        reference = match.group(2)
-        CHECKS += 1
-        if reference.startswith(("data:", "http://", "https://", "//")):
-            fail(f"assets/css/main.css: external or embedded URL {reference[:90]}")
-            continue
-        path = (css_path.parent / reference).resolve()
-        if not path.exists():
-            fail(f"assets/css/main.css: missing referenced file {reference}")
-    if "@import" in css:
-        fail("assets/css/main.css: unexpected @import")
+    for css_path in sorted((ROOT / "assets" / "css").glob("*.css")):
+        css = css_path.read_text(encoding="utf-8")
+        for match in re.finditer(r"url\((['\"]?)([^)'\"]+)\1\)", css):
+            reference = match.group(2)
+            CHECKS += 1
+            if reference.startswith(("data:", "http://", "https://", "//")):
+                fail(f"assets/css/{css_path.name}: external or embedded URL {reference[:90]}")
+                continue
+            path = (css_path.parent / reference).resolve()
+            if not path.exists():
+                fail(f"assets/css/{css_path.name}: missing referenced file {reference}")
+        if "@import" in css:
+            fail(f"assets/css/{css_path.name}: unexpected @import")
 
 
 def main() -> None:
-    global DOC_IDS
-    index_text = INDEX.read_text(encoding="utf-8")
-    if re.search(r"\{\{[A-Z_]+\}\}", index_text):
-        fail("index.html: unresolved template placeholder")
-    tree = html.fromstring(index_text)
-    DOC_IDS = {e.get("id") for e in tree.xpath("//*[@id]") if e.get("id")}
-    check_common_page(tree, "index.html")
-    check_headings(tree, "index.html")
+    for html_path, source, base_dir in (
+        (INDEX, "index.html", ROOT),
+        (RECORD, "test-record.html", ROOT),
+    ):
+        if not html_path.exists():
+            fail(f"missing {source}")
+            continue
+        text = html_path.read_text(encoding="utf-8")
+        if re.search(r"\{\{[A-Z_]+\}\}", text):
+            fail(f"{source}: unresolved template placeholder")
+        if re.search(r"CHECK_COUNT_PLACEHOLDER", text):
+            fail(f"{source}: unresolved check-count placeholder")
+        tree = html.fromstring(text)
+        check_page(tree, source, base_dir)
+        check_headings(tree, source)
+
     check_css_fonts()
     check_data()
 
@@ -267,9 +324,8 @@ def main() -> None:
         for issue in ISSUES:
             print(f"  - {issue}")
         raise SystemExit(1)
-    print(f"OK: {CHECKS} checks passed; no broken local references, duplicate ids, missing alt text, bad headings or data mismatches.")
+    print(f"OK: {CHECKS} checks passed; local references, cross-page anchors, structure, alt text, headings and data are consistent.")
 
 
-DOC_IDS: set[str] = set()
 if __name__ == "__main__":
     main()

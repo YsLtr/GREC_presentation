@@ -75,6 +75,7 @@
       <a href="#gallery">截图</a>
       <a href="#notes">观察</a>
       <a href="#sources">复现</a>
+      <a class="nav-report-link" href="test-record.html">测试记录</a>
       <span class="nav-note">独立静态展示项目</span>
     </div>
   </nav>
@@ -190,7 +191,7 @@
         <div class="verify-band">
           <div class="verify-intro">
             <p class="panel-kicker">ADDITIONAL VERIFICATION</p>
-            <p>补充测试覆盖了结果复现、详情缓存、跨会话复用与限流序列。<span class="nowrap">边界请求</span>的完整状态码记录在 <a href="docs/additional-api-tests.md">补充测试记录</a> 中。</p>
+            <p>补充测试覆盖了结果复现、详情缓存、跨会话复用与限流序列。<span class="nowrap">边界请求</span>的完整状态码与页面展示测试记录在 <a href="test-record.html">测试记录</a> 中。</p>
           </div>
           <dl class="verify-grid">
             <div><dt>推荐结果复现</dt><dd>6 / 6 组一致</dd></div>
@@ -200,7 +201,7 @@
           </dl>
         </div>
 
-        <p class="section-footnote">六组推荐请求与详情请求都返回 HTTP 200。每组响应的 total 为 100，total_pages 为 9；分页验证中，第 1 页与第 2 页没有重叠的 appid。六组输入使用全新会话再次请求后，12 个 appid 的顺序与首次记录逐项一致。完整的请求耗时、限流验证与原始响应记录见 <a href="docs/data-test-notes.md">首轮测试记录</a> 与 <a href="docs/additional-api-tests.md">补充测试记录</a>。</p>
+        <p class="section-footnote">六组推荐请求与详情请求都返回 HTTP 200。每组响应的 total 为 100，total_pages 为 9；分页验证中，第 1 页与第 2 页没有重叠的 appid。六组输入使用全新会话再次请求后，12 个 appid 的顺序与首次记录逐项一致。完整的请求耗时、限流验证、原始响应与页面展示测试见 <a href="test-record.html">测试记录</a>。</p>
       </div>
     </section>
 
@@ -840,8 +841,9 @@
 
         <footer class="source-line">
           <span>数据与源码依据</span>
-          <a href="docs/data-test-notes.md">docs/data-test-notes.md</a>
-          <a href="docs/additional-api-tests.md">docs/additional-api-tests.md</a>
+          <a href="test-record.html#api-first">test-record.html · 首轮接口实测</a>
+          <a href="test-record.html#api-supplement">test-record.html · 补充接口实测</a>
+          <a href="test-record.html#page-display">test-record.html · 页面展示测试</a>
           <a href="https://github.com/YsLtr/GREC/blob/f888880/app.py#L358-L363" target="_blank" rel="noopener noreferrer">app.py:358–363</a>
           <a href="https://github.com/YsLtr/GREC/blob/f888880/recommendation_system.py#L30-L135" target="_blank" rel="noopener noreferrer">recommendation_system.py:30–135</a>
           <a href="https://github.com/YsLtr/GREC/blob/f888880/vector_index.py#L12-L33" target="_blank" rel="noopener noreferrer">vector_index.py:12–33</a>
@@ -1062,12 +1064,8 @@
                 <span>六组完整响应、详情、限流与耗时</span>
               </li>
               <li>
-                <a href="docs/data-test-notes.md">接口测试记录 <span class="file-tag">MD</span></a>
-                <span>请求方法、状态码、耗时和原始响应说明</span>
-              </li>
-              <li>
-                <a href="docs/additional-api-tests.md">补充测试记录 <span class="file-tag">MD</span></a>
-                <span>缓存命中、复现性与边界请求的实测结果</span>
+                <a href="test-record.html">测试记录 <span class="file-tag">HTML</span></a>
+                <span>首轮接口、补充接口与页面展示测试的合并记录</span>
               </li>
               <li>
                 <a href="data/screenshots-manifest.json">截图清单 <span class="file-tag">JSON</span></a>
